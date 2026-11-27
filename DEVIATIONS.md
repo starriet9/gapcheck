@@ -53,4 +53,4 @@ Entries are numbered in the order they are written and are never removed. A devi
 - Decided: after model outputs were seen.
 - Affects: reporting (how the page shows the numbers; no scoring code changes)
 - Effect on results: none. No number, interval or verdict is computed differently; `src/gapcheck/score.py` and the score file are unchanged. The only numeric change on the page is the rounding of exact halves in the last decimal.
-- Commit: <to be filled>
+- Commit: `b2369df` (the code); `RESULTS.md`, Figure 1 and the rebuilt page that this code wrote: `e3c6f03`
