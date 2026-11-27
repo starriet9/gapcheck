@@ -216,7 +216,11 @@ C1 and C3a pairs, C0 case against the edited case:
 
 L1 is shown the last three values of each lab code, so its latest-entry rate is not comparable with the agents'. A latest entry does not show that the entry supports the claim. The pair measures re-read the same outputs as C1 and C3a accuracy; they are not new evidence.
 
-## 8. Read with these limits
+## 8. Post hoc, not pre-specified (DEVIATIONS D-4)
+
+What the wrong answers on C5 look like. Of A2's 26 wrong answers on C5, all 26 cite the moved value as recorded; in 24, every input the answer key's row needs matches the answer key and the status is still wrong (rule misapplied; L1 10 of 13, A1 22 of 42); 25 passed every verifier check, which does not check which row applies. The categories were fixed before any C5 answer was read: [results/run1_c5_posthoc/REPORT.md](results/run1_c5_posthoc/REPORT.md).
+
+## 9. Read with these limits
 
 - The verifier checks provenance and arithmetic only. A2's final answers pass its checks or are forced, by construction, so A2's check results are not independent evidence that its answers are grounded. Whether every needed fact is cited, is the latest value, and supports the claim is not measured.
 - H1 to H3 compare designs. None sets an absolute level a system must reach.

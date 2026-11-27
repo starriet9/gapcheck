@@ -44,7 +44,7 @@ One pre-registered run: 798 cases from 260 synthetic patients, five systems, tem
 | One sentence added to a note (C3a) | rule on structured data (R0) 0 of 80 (0.0%, 95% CI 0.0 to 0.0, single-point interval); keyword rule (R1) 58 of 80 (72.5%, 95% CI 62.5 to 81.3) | 72 of 80 (90.0%, 95% CI 82.5 to 96.3) | 72 of 80 (90.0%, 95% CI 82.5 to 96.3); forced fallbacks: 1 |
 | A deciding input deleted (C1) | answer key, correct by construction (not scored) | 78 of 79 (98.7%, 95% CI 96.2 to 100.0) | 78 of 79 (98.7%, 95% CI 96.2 to 100.0); forced fallbacks: 0 |
 
-Weakest condition for the agent with a code verifier (A2): C5 one value moved across a threshold, 99 of 125 (79.2%, 95% CI 72.1 to 86.1), forced fallbacks: 1; A1 on the same cases: 83 of 125 (66.4%, 95% CI 56.2 to 75.8).
+Weakest condition for the agent with a code verifier (A2): C5 one value moved across a threshold, 99 of 125 (79.2%, 95% CI 72.1 to 86.1), forced fallbacks: 1; A1 on the same cases: 83 of 125 (66.4%, 95% CI 56.2 to 75.8). What its 26 wrong answers there look like (post hoc, not pre-specified; `DEVIATIONS.md` D-4): all 26 cite the moved value as recorded; in 24, every input the answer key's row needs matches the answer key and the status is still wrong; 25 passed every verifier check, which does not check which row applies ([report](results/run1_c5_posthoc/REPORT.md)).
 
 **Primary outcome** (exact-status accuracy averaged over the eight conditions): agent with a code verifier (A2) 89.9% (95% CI 87.5 to 92.2); whole record in one prompt (L1) 91.3% (95% CI 88.8 to 93.6); agent before the verifier (A1) 88.4% (95% CI 85.8 to 91.0).
 

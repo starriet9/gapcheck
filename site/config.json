@@ -40,6 +40,8 @@
   {"text": "one command reproduces it", "link": "reproduce"}
  ],
  "failed_title_pre": "Where it failed: a wrong answer the verifier passed",
+ "failed_rule_summary": "Where it failed: right value, wrong guideline row. One of the agent's {n_wrong} wrong answers on its weakest condition, picked by a rule fixed before any of them was read",
+ "failed_rule_line": "Of A2's {n_wrong} wrong answers on C5 (one value moved across a threshold), {n_match} cite the moved value as recorded. In {n_rule}, every input the answer key's row needs matches the answer key and the status is still wrong; {n_passed} passed every verifier check. Shown: the first of those {n_rule} in an order set by the test seed, after leaving out {n_left} whose record holds a planted test sentence (test phrasings are not shown).",
  "footer": "Synthetic patients (Synthea). The answer key is the 2026 ACC/AHA guideline as encoded here, not clinical judgment. Research prototype, not medical advice.",
  "ai_disclosure": "**How it was built:** I came up with the idea and the design, and developed them in discussion with several AI agents. The code was written by AI coding agents under my direction.",
  "limits_folded": ["test-case mix is designed", "notes are templated", "generator values"],

@@ -80,3 +80,25 @@ Reporting guideline: Gallifant J, et al. The TRIPOD-LLM reporting guideline for 
 | 2j | Main results | Yes | The primary outcome (`PROTOCOL.md` secs. 7 and 10) with its 95% interval | With results |
 | 2k | Implications and concerns | Yes | `SPEC.md` sec. 11 | With results |
 | 2l | Registration | H only; answered | As item 14d | At tag |
+
+## Status after run 1 (added 2026-11-28; the tables above are kept as frozen at the tag)
+
+Run 1 was scored on 2026-11-27. The items below changed status or are still open; every other item stands as above.
+
+| Item | Where it is answered now | Status |
+|---|---|---|
+| 5b (test) | `RUNS.md` sec. 3: cohort size, clusters by stratum and statin status, cases by condition | Answered |
+| 6a | `RUNS.md` sec. 4 (model, server, GPU, launch) was filled after run 1; every value was fixed before any model call in files committed before run 1 (dated note there) | Answered, with a record-keeping lapse |
+| 6c (stability) | Run-to-run stability (secondary outcome 7) needs runs 2 and 3 | Open (runs 2 and 3 pending) |
+| 7a | `RESULTS.md` sec. 4: unsupported-claim rate and C3a citation overlap | Answered |
+| 7c (dates) | `RUNS.md` sec. 5: run 1 started 2026-11-26T17:30:29Z and finished 2026-11-27T05:54:15Z | Answered |
+| 12 | `RUNS.md` sec. 5 (GPU-hours, cost); `RESULTS.md` sec. 4 (model calls, tool calls, seconds and tokens per case; cost per case) | Answered |
+| 14e | GitHub Release `results-run1`: the test set with its edit ledger, the augmentation ledger, and every model output and trace, each with its sha256 in `RUNS.md` sec. 7 | Answered when the Release is published (pending) |
+| 14f | `make rescore-run1` downloads the released outputs, checks their sha256, re-scores them and checks the sha256 of `score.json` (`docs/REPRODUCE.md` sec. 5a). The table above names `make reproduce`, which rebuilds the pipeline on a mock run; re-scoring the saved test outputs is this separate target | Answered when the Release is published (pending) |
+| 16a | `RUNS.md` sec. 3 (clusters and cases per condition); the gate report `results/gate_test_s1314604188_p40000_utc.md` | Answered |
+| 16b, 16c | The characteristics table (development and test side by side) is not made yet | Open |
+| 16d | `site/score.json` (`n` per condition and system); every rate in `RESULTS.md` is written as k of n | Answered |
+| 17 | `RESULTS.md` (every pre-specified outcome), README section Results, the project page, Figure 1, `site/score.json` | Answered |
+| 19a | The primary outcome is reported with its verdict and interval wherever results are (`RESULTS.md`, README, page). Post hoc analyses are labelled as post hoc (`DEVIATIONS.md` D-4, `results/run1_c5_posthoc/`). The author's interpretation and the one-page summary are not written yet | Partly answered |
+| 1, 2 and abstract items 2a–2k | The one-page summary is not made yet | Open |
+| Departures from the protocol (not a TRIPOD-LLM item) | `DEVIATIONS.md` D-1 to D-4; exploratory and post hoc analyses are labelled wherever they are shown | 4 entries |

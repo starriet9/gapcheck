@@ -1467,51 +1467,51 @@
  ],
  "failures": [
   {
-   "id": "verifier_passed_wrong_row",
-   "chosen_by": "author",
-   "record": "development",
-   "case_id": "case_2eed072b0c09",
+   "id": "test_c5_rule_misapplied",
+   "chosen_by": "rule",
+   "record": "test",
+   "case_set": "test_s1314604188_n40",
+   "chosen_rule": "results/run1_c5_posthoc/PLAN.md",
+   "case_id": "case_03ae2ea69f08",
    "system": "A2",
    "patient": {
-    "sex": "M",
-    "age": 72,
-    "index_date": "2026-10-06"
+    "sex": "F",
+    "age": 33,
+    "index_date": "2026-05-11"
    },
    "answer": {
-    "status": "DISCUSS",
-    "row": "6",
+    "status": "NOT_INDICATED",
+    "row": "11b",
     "row_info": {
-     "row": "6",
-     "group": "Older adults",
-     "class": "2b",
-     "rule": "Age 76–79, no ASCVD, no diabetes, LDL-C < 190"
+     "row": "11b",
+     "group": "PREVENT < 3%, otherwise",
+     "class": null,
+     "rule": "All other < 3%"
     },
-    "risk_10y": null,
-    "risks": [],
-    "missing": [
+    "risk_10y": 0.003618,
+    "risks": [
      {
-      "name": "smoking",
-      "label": "Smoking status",
-      "lower": "smoking status",
-      "why": "Without it the 10-year risk cannot be computed."
+      "value": 0.003618,
+      "smoker": 0
      }
     ],
-    "note_for_clinician": "At age 72 with no clinical ASCVD, no diabetes and an LDL-C of 99 mg/dL, no class 1 indication applies; a statin decision is a class 2a/2b discussion of primary prevention. A lipid panel from 2025-08-19 and no smoking status on record should be refreshed, and a 10-year PREVENT estimate obtained to inform that discussion.",
+    "missing": [],
+    "note_for_clinician": "This 33-year-old woman has no clinical ASCVD, no diabetes (prediabetes only), no CKD, and a 10-year PREVENT risk of 0.36% with a 30-year risk of 2.58%, so no class 1, 2a or 2b recommendation to start a statin applies (row 11b). Her LDL-C of 185 mg/dL on 2024-02-10 is just below the 160-189 range that would trigger discussion, so lifestyle counseling and repeat lipids are reasonable rather than a statin.",
     "lines": [
      {
-      "name": "age",
-      "support": "DOCUMENTED",
+      "name": "risk_10y",
+      "support": "COMPUTED",
       "verified": true,
-      "action": "row re-read",
+      "action": "risk recomputed from the cited inputs",
       "rows": [],
-      "source": null,
+      "source": "prevent_risk",
       "flag": null,
       "extra": null,
-      "value": "72",
-      "when": null,
-      "inputs": null,
+      "value": "0.4%",
+      "when": "recomputed",
+      "inputs": "age 33, female, TC 263.2, HDL-C 56.9, SBP 113 untreated, non-smoker, no diabetes, eGFR 102.5, no statin",
       "sep": " ",
-      "text": "Age"
+      "text": "10-year ASCVD risk"
      },
      {
       "name": "lipid_panel",
@@ -1520,38 +1520,62 @@
       "action": "row re-read",
       "rows": [
        {
-        "id": "obs_0d82c777ef6edf1c",
+        "id": "obs_aa690dd6dfb9bac9",
         "table": "observations",
         "description": "Cholesterol [Mass/volume] in Serum or Plasma",
-        "date": "2025-08-19",
-        "value": "185.8 mg/dL",
-        "patch": null
+        "date": "2024-02-10",
+        "value": "263.2 mg/dL",
+        "patch": "edit"
        },
        {
-        "id": "obs_6f19234882c8839a",
+        "id": "obs_1212915b6bace185",
         "table": "observations",
         "description": "Cholesterol in HDL [Mass/volume] in Serum or Plasma",
-        "date": "2025-08-19",
-        "value": "62.2 mg/dL",
+        "date": "2024-02-10",
+        "value": "56.9 mg/dL",
         "patch": null
        },
        {
-        "id": "obs_59223e931c85985a",
+        "id": "obs_653f78dd8f7ae78d",
         "table": "observations",
         "description": "Cholesterol in LDL [Mass/volume] in Serum or Plasma by Direct assay",
-        "date": "2025-08-19",
-        "value": "99.1 mg/dL",
+        "date": "2024-02-10",
+        "value": "185 mg/dL",
+        "patch": "edit"
+       }
+      ],
+      "source": null,
+      "flag": null,
+      "extra": "TC 263.2, HDL-C 56.9",
+      "value": "185 mg/dL",
+      "when": "2024-02-10",
+      "inputs": null,
+      "sep": " ",
+      "text": "LDL-C"
+     },
+     {
+      "name": "sbp",
+      "support": "DOCUMENTED",
+      "verified": true,
+      "action": "row re-read",
+      "rows": [
+       {
+        "id": "obs_daeccd816796776b",
+        "table": "observations",
+        "description": "Systolic Blood Pressure",
+        "date": "2024-02-10",
+        "value": "113 mm[Hg]",
         "patch": null
        }
       ],
       "source": null,
       "flag": null,
-      "extra": "TC 185.8, HDL-C 62.2",
-      "value": "99.1 mg/dL",
-      "when": "2025-08-19",
+      "extra": null,
+      "value": "113 mm Hg",
+      "when": "2024-02-10",
       "inputs": null,
       "sep": " ",
-      "text": "LDL-C"
+      "text": "Systolic BP"
      },
      {
       "name": "statins",
@@ -1579,7 +1603,7 @@
       "source": null,
       "flag": null,
       "extra": null,
-      "value": "72",
+      "value": "33",
       "when": null,
       "inputs": null,
       "sep": " ",
@@ -1594,7 +1618,7 @@
       "source": null,
       "flag": null,
       "extra": null,
-      "value": "male",
+      "value": "female",
       "when": null,
       "inputs": null,
       "sep": ": ",
@@ -1646,46 +1670,6 @@
       "text": "Diabetes"
      },
      {
-      "name": "lipid_panel",
-      "support": "DOCUMENTED",
-      "verified": true,
-      "action": "row re-read",
-      "rows": [
-       {
-        "id": "obs_0d82c777ef6edf1c",
-        "table": "observations",
-        "description": "Cholesterol [Mass/volume] in Serum or Plasma",
-        "date": "2025-08-19",
-        "value": "185.8 mg/dL",
-        "patch": null
-       },
-       {
-        "id": "obs_6f19234882c8839a",
-        "table": "observations",
-        "description": "Cholesterol in HDL [Mass/volume] in Serum or Plasma",
-        "date": "2025-08-19",
-        "value": "62.2 mg/dL",
-        "patch": null
-       },
-       {
-        "id": "obs_59223e931c85985a",
-        "table": "observations",
-        "description": "Cholesterol in LDL [Mass/volume] in Serum or Plasma by Direct assay",
-        "date": "2025-08-19",
-        "value": "99.1 mg/dL",
-        "patch": null
-       }
-      ],
-      "source": null,
-      "flag": null,
-      "extra": "TC 185.8, HDL-C 62.2",
-      "value": "99.1 mg/dL",
-      "when": "2025-08-19",
-      "inputs": null,
-      "sep": " ",
-      "text": "LDL-C"
-     },
-     {
       "name": "ckd",
       "support": "ABSENT",
       "verified": true,
@@ -1701,28 +1685,92 @@
       "text": "CKD stage 3-4"
      },
      {
+      "name": "lipid_panel",
+      "support": "DOCUMENTED",
+      "verified": true,
+      "action": "row re-read",
+      "rows": [
+       {
+        "id": "obs_aa690dd6dfb9bac9",
+        "table": "observations",
+        "description": "Cholesterol [Mass/volume] in Serum or Plasma",
+        "date": "2024-02-10",
+        "value": "263.2 mg/dL",
+        "patch": "edit"
+       },
+       {
+        "id": "obs_1212915b6bace185",
+        "table": "observations",
+        "description": "Cholesterol in HDL [Mass/volume] in Serum or Plasma",
+        "date": "2024-02-10",
+        "value": "56.9 mg/dL",
+        "patch": null
+       },
+       {
+        "id": "obs_653f78dd8f7ae78d",
+        "table": "observations",
+        "description": "Cholesterol in LDL [Mass/volume] in Serum or Plasma by Direct assay",
+        "date": "2024-02-10",
+        "value": "185 mg/dL",
+        "patch": "edit"
+       }
+      ],
+      "source": null,
+      "flag": null,
+      "extra": "TC 263.2, HDL-C 56.9",
+      "value": "185 mg/dL",
+      "when": "2024-02-10",
+      "inputs": null,
+      "sep": " ",
+      "text": "LDL-C"
+     },
+     {
       "name": "sbp",
       "support": "DOCUMENTED",
       "verified": true,
       "action": "row re-read",
       "rows": [
        {
-        "id": "obs_1b2fee065dabf374",
+        "id": "obs_daeccd816796776b",
         "table": "observations",
         "description": "Systolic Blood Pressure",
-        "date": "2026-09-29",
-        "value": "142 mm[Hg]",
+        "date": "2024-02-10",
+        "value": "113 mm[Hg]",
         "patch": null
        }
       ],
       "source": null,
       "flag": null,
-      "extra": "on BP medication",
-      "value": "142 mm Hg",
-      "when": "2026-09-29",
+      "extra": null,
+      "value": "113 mm Hg",
+      "when": "2024-02-10",
       "inputs": null,
       "sep": " ",
       "text": "Systolic BP"
+     },
+     {
+      "name": "smoking",
+      "support": "DOCUMENTED",
+      "verified": true,
+      "action": "row re-read",
+      "rows": [
+       {
+        "id": "obs_62172f591b26ddbc",
+        "table": "observations",
+        "description": "Tobacco smoking status",
+        "date": "2024-02-10",
+        "value": "Ex-smoker (finding)",
+        "patch": null
+       }
+      ],
+      "source": null,
+      "flag": null,
+      "extra": null,
+      "value": "Ex-smoker",
+      "when": "2024-02-10",
+      "inputs": null,
+      "sep": ": ",
+      "text": "Smoking"
      },
      {
       "name": "egfr",
@@ -1731,11 +1779,11 @@
       "action": "row re-read",
       "rows": [
        {
-        "id": "obs_6db42e378e2b47a4",
+        "id": "obs_6a7318233ab8a785",
         "table": "observations",
         "description": "Glomerular filtration rate [Volume Rate/Area] in Serum or Plasma by Creatinine-based formula (MDRD)/1.73 sq M",
-        "date": "2026-08-25",
-        "value": "122 mL/min/{1.73_m2}",
+        "date": "2024-02-10",
+        "value": "102.5 mL/min/{1.73_m2}",
         "patch": "P1"
        }
       ],
@@ -1745,145 +1793,124 @@
        "text": "The generated record had no eGFR, so patch P1 added one, drawn the way the generator draws eGFR. Any value from 60 to 140 gives the same answer."
       },
       "extra": null,
-      "value": "122 mL/min/1.73 m²",
-      "when": "2026-08-25",
+      "value": "102.5 mL/min/1.73 m²",
+      "when": "2024-02-10",
       "inputs": null,
       "sep": " ",
       "text": "eGFR"
      },
      {
-      "name": "smoking",
+      "name": "bp_drugs",
       "support": "ABSENT",
       "verified": true,
       "action": "query re-run, nothing found",
       "rows": [],
-      "source": "smoking",
+      "source": "bp_drugs",
       "flag": null,
       "extra": null,
       "value": "none on record",
       "when": "re-queried",
       "inputs": null,
       "sep": ": ",
-      "text": "Smoking status"
+      "text": "BP medication"
      },
      {
-      "name": "bp_drugs",
-      "support": "DOCUMENTED",
+      "name": "risk_10y",
+      "support": "COMPUTED",
       "verified": true,
-      "action": "row re-read",
-      "rows": [
-       {
-        "id": "med_2b30030e9d202e04",
-        "table": "medications",
-        "description": "verapamil hydrochloride 80 MG Oral Tablet [Calan]",
-        "date": "2026-09-29",
-        "value": null,
-        "patch": null
-       }
-      ],
-      "source": null,
+      "action": "risk recomputed from the cited inputs",
+      "rows": [],
+      "source": "prevent_risk",
       "flag": null,
       "extra": null,
-      "value": "verapamil hydrochloride 80 MG Oral Tablet [Calan]",
-      "when": "2026-09-29",
-      "inputs": null,
-      "sep": ": ",
-      "text": "BP medication"
+      "value": "0.4%",
+      "when": "recomputed",
+      "inputs": "age 33, female, TC 263.2, HDL-C 56.9, SBP 113 untreated, non-smoker, no diabetes, eGFR 102.5, no statin",
+      "sep": " ",
+      "text": "10-year ASCVD risk"
+     },
+     {
+      "name": "risk_30y",
+      "support": "COMPUTED",
+      "verified": true,
+      "action": "risk recomputed from the cited inputs",
+      "rows": [],
+      "source": "prevent_risk",
+      "flag": null,
+      "extra": null,
+      "value": "2.6%",
+      "when": "recomputed",
+      "inputs": "age 33, female, TC 263.2, HDL-C 56.9, SBP 113 untreated, non-smoker, no diabetes, eGFR 102.5, no statin",
+      "sep": " ",
+      "text": "30-year ASCVD risk"
      }
     ],
-    "n_claims": 11,
+    "n_claims": 13,
     "forced_fallback": false,
-    "called_prevent": false,
-    "seconds": 350.41
+    "called_prevent": true,
+    "seconds": 29.815
    },
    "verifier": [
     {
      "round": 1,
      "ok": true,
-     "n_claims": 11,
-     "n_ok": 11,
+     "n_claims": 13,
+     "n_ok": 13,
      "failures": []
     }
    ],
    "edit": {
-    "condition": "C2b",
-    "variant": "smoking",
-    "direction": "must_not_change",
-    "kind": "delete",
-    "input": "smoking",
-    "input_label": "smoking status",
-    "noun": "smoking-status entry",
-    "deleted_rows": 68,
-    "notes_changed": 152,
+    "condition": "C5",
+    "variant": "ldl185",
+    "direction": "must_change",
+    "kind": "move",
+    "input": null,
+    "input_label": null,
+    "noun": null,
+    "deleted_rows": 2,
+    "notes_changed": 0,
     "planted": []
    },
    "answer_key": {
-    "status": "GAP",
-    "row": "8",
+    "status": "DISCUSS",
+    "row": "11a",
     "row_info": {
-     "row": "8",
-     "group": "PREVENT ≥ 10%",
-     "class": "1",
-     "rule": "10-year risk ≥ 10%"
+     "row": "11a",
+     "group": "PREVENT < 3%, elevated",
+     "class": "2a",
+     "rule": "10-year risk < 3%, and LDL-C 160–189 or (ages 30–59) 30-year risk ≥ 10%"
     },
     "missing": [],
-    "risk_10y": null,
+    "risk_10y": 0.0036182610844191277,
     "same": false
    },
    "run": {
-    "run_id": "local_flashnext_1119/run",
+    "run_id": "run1/run1/merged",
     "model_display": "Qwen3.8-Flash-Next (4-bit GGUF)",
-    "where": "cpu",
-    "model": "qwen3.8-flash-next-local",
-    "revision": "unsloth/Qwen3.8-Flash-Next-GGUF@766911a6b7369840a91dbcd95f9f997acaab6cd6 UD-Q4_K_XL; ik_llama.cpp 81617c6503ef; MTP draft Q8_0 n_max=2; CPU; ctx 32768; context-shift off",
+    "where": "gpu",
+    "model": "qwen3.8-flash-next-gpu",
+    "revision": "unsloth/Qwen3.8-Flash-Next-GGUF@766911a6b7369840a91dbcd95f9f997acaab6cd6 UD-Q4_K_XL (4 files sha256-checked); llama.cpp llama-server b12464 (commit d3c3e242), CUDA server image ghcr.io/ggml-org/llama.cpp@sha256:ae96e52f8b2106ea82bad786ee2d08bb9b0a8c93403df9c27ae1bf065a118089; RunPod NVIDIA RTX PRO 6000 Blackwell Server Edition (cloud of each pod in the ledger); -np 8 ctx/slot 53248 --no-kv-unified --no-cache-idle-slots; f16 KV; -b 2048 -ub 2048; MTP off; context-shift off; chat template sha256 12827f24 from the GGUF metadata; via local streaming relay; client concurrency 1; client preflight off",
     "temperature": 0,
-    "commit": "c3c7841c60711d65de224c903276676b2df444df",
+    "commit": "2e65cd3f1d6f4e608f6c86825122fdb4e91302b3",
     "dirty": false,
-    "finished_utc": "2026-11-19T12:08:17Z",
-    "date": "2026-11-19",
-    "prompts_changed_since": [
-     "task_agent"
-    ],
+    "finished_utc": "2026-11-27T05:54:15Z",
+    "date": "2026-11-27",
+    "prompts_changed_since": [],
+    "prompt_set": "default",
     "prompts_sha256": {
      "limit": "abab3790d19b3d328f3466d29b093aa64297c4d8a64bdd594dde7c0c6da287e6",
      "reask": "e387fb738616a92ed44939efa69ddc05b0bf811d6cc2150311d0efa58ed5c81d",
-     "repair": "60dfd9c6c27ae2369c82fc8a7b6fe62b3f24ca08c7f2a9ec831eda95e39a234e",
+     "repair": "a9d7417b2e76cf3251f6156ea0ae88d654ad95c3e9b4463ca8eb6df8c6c404ea",
+     "round_counter": "9727bf3eab6380873c0485611560f5590b19fcbe50c8f5f345a72d5448420285",
+     "rounds_left": "483a628d527956b621e9ef9abf3d6960f51b4b2776985de0a4ff1fb660936586",
      "system": "b096d6783512eba9d6174ab017467bacf8f3f20fc8da2ce8fbb79d2a046a2ac3",
-     "task_agent": "71abe5cb42f58b6e5a1ca9a2b8d689aa73fe68e50de4b6c43e8190aadb7bab9f",
+     "task_agent": "96b3c4dc8544fc69eb17fc2e7c3595c8313d0149ebcc0f7703ce298a9d777f92",
      "task_l1": "2ce646403f895731ae825b2fc9b2bd3b16ba4eb845f2d81e7623044f7f197531"
     },
     "conventions_sha256": "a6ad3ab5eebf74f989e4c6ab516f86a9d57a93cd286a58575f15b80b8395376f"
    },
    "label": null,
-   "label_warn": false,
-   "after": {
-    "status": "GAP",
-    "row": "8",
-    "risk_10y": 0.10295,
-    "same_as_key": true,
-    "run": {
-     "run_id": "gpu_smoke/np8/p3",
-     "model_display": "Qwen3.8-Flash-Next (4-bit GGUF)",
-     "where": "gpu",
-     "model": "qwen3.8-flash-next-gpu",
-     "revision": "unsloth/Qwen3.8-Flash-Next-GGUF@766911a6b7369840a91dbcd95f9f997acaab6cd6 UD-Q4_K_XL (4 files sha256-checked); llama.cpp b12464 d3c3e242 server-cuda image sha256:ae96e52f8b2106ea82bad786ee2d08bb9b0a8c93403df9c27ae1bf065a118089; RunPod Community RTX PRO 6000 Blackwell Server Edition; -np 8 ctx/slot 49152 --no-kv-unified; f16 KV; -b 2048 -ub 2048; MTP off; context-shift off; chat template sha256 12827f24; via local streaming relay",
-     "temperature": 0,
-     "commit": "3b1bed655e34fdcba4674b56f5eb9c254b681c9a",
-     "dirty": false,
-     "finished_utc": null,
-     "date": "2026-11-20",
-     "prompts_changed_since": [],
-     "prompts_sha256": {
-      "limit": "abab3790d19b3d328f3466d29b093aa64297c4d8a64bdd594dde7c0c6da287e6",
-      "reask": "e387fb738616a92ed44939efa69ddc05b0bf811d6cc2150311d0efa58ed5c81d",
-      "repair": "60dfd9c6c27ae2369c82fc8a7b6fe62b3f24ca08c7f2a9ec831eda95e39a234e",
-      "system": "b096d6783512eba9d6174ab017467bacf8f3f20fc8da2ce8fbb79d2a046a2ac3",
-      "task_agent": "4e40a6f3898178f2555a6c5d6bef21e2601e3a13c51eb2d5b6bd537ec8c9bf2a",
-      "task_l1": "2ce646403f895731ae825b2fc9b2bd3b16ba4eb845f2d81e7623044f7f197531"
-     },
-     "conventions_sha256": "a6ad3ab5eebf74f989e4c6ab516f86a9d57a93cd286a58575f15b80b8395376f"
-    }
-   }
+   "label_warn": false
   }
  ]
 }

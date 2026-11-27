@@ -450,8 +450,16 @@ def patient_view(case_dir: str, case: dict) -> dict:
 
 
 # ---------------------------------------------------------------- main
+def case_set(case_dir: str) -> tuple[str, dict, str]:
+    """(case_dir, cases by id, sha256 of the case set's manifest)."""
+    by_id = {c["case_id"]: c for c in CS.read_cases(case_dir)}
+    return case_dir, by_id, hashlib.sha256((Path(case_dir) / "manifest.json").read_bytes()).hexdigest()
+
+
 def build_item(spec: dict, case_dir: str, by_id: dict, runs: dict, case_sha: str,
                cmap: dict) -> dict:
+    if spec.get("case_set"):   # an entry from another case set (a test-run failure)
+        case_dir, by_id, case_sha = case_set(str(ROOT / spec["case_set"]))
     case = by_id.get(spec["case_id"])
     if case is None:
         raise SystemExit(f"card: {spec['case_id']} is not in the case set")
@@ -464,10 +472,14 @@ def build_item(spec: dict, case_dir: str, by_id: dict, runs: dict, case_sha: str
             first = {r["case_id"]: r for r in read_jsonl(f)}.get(case["case_id"])
     item = {"id": spec["id"], "chosen_by": spec.get("chosen_by", "author"),
             "record": spec.get("record", "development"),
+            **({"case_set": Path(case_dir).name} if spec.get("case_set") else {}),
+            **({"chosen_rule": spec["chosen_rule"]} if spec.get("chosen_rule") else {}),
             "case_id": case["case_id"], "system": system,
             "patient": patient_view(case_dir, case),
             **build_answer(case_dir, case, run, rec, first),
             "run": run_meta(run, spec.get("where"), cmap)}
+    if item["record"] == "test" and item["edit"]["planted"]:
+        raise SystemExit(f"card: {case['case_id']} holds a planted test sentence; it cannot be shown (D-4)")
     st = item["answer"]["status"]
     if "label_by_status" in spec:
         item["label"] = spec["label_by_status"].get(st, spec["label_otherwise"])
@@ -499,20 +511,26 @@ def main() -> None:
     ap.add_argument("--runs", default="data/runs")
     ap.add_argument("--out", default="site/card.json")
     ap.add_argument("--commit-map")
+    ap.add_argument("--keep-tabs", action="store_true",
+                    help="keep the tabs of the existing --out file and rebuild only the failures "
+                         "(the development case set the tabs were built from has since been rebuilt)")
     a = ap.parse_args()
     pick = json.loads((ROOT / a.pick).read_text())
-    case_dir = str(ROOT / pick["case_set"])
-    by_id = {c["case_id"]: c for c in CS.read_cases(case_dir)}
-    case_sha = hashlib.sha256((Path(case_dir) / "manifest.json").read_bytes()).hexdigest()
+    case_dir, by_id, case_sha = case_set(str(ROOT / pick["case_set"]))
     runs = find_runs(ROOT / a.runs if not Path(a.runs).is_absolute() else Path(a.runs))
     cmap = load_commit_map(a.commit_map)
-    tabs = [build_item(t, case_dir, by_id, runs, case_sha, cmap) for t in pick["tabs"]]
+    p = ROOT / a.out if not Path(a.out).is_absolute() else Path(a.out)
+    if a.keep_tabs:
+        old = json.loads(p.read_text())
+        tabs, set_name, set_sha = old["tabs"], old["case_set"], old["case_set_manifest_sha256"]
+    else:
+        tabs = [build_item(t, case_dir, by_id, runs, case_sha, cmap) for t in pick["tabs"]]
+        set_name, set_sha = Path(case_dir).name, case_sha
     fails = [build_item(t, case_dir, by_id, runs, case_sha, cmap) for t in pick.get("failures", [])]
     out = {"schema": 2, "generator": "scripts/site_card.py",
-           "case_set": Path(case_dir).name, "case_set_manifest_sha256": case_sha,
+           "case_set": set_name, "case_set_manifest_sha256": set_sha,
            "checks": {str(k): v for k, v in CHECKS.items()},
            "tabs": tabs, "failures": fails}
-    p = ROOT / a.out if not Path(a.out).is_absolute() else Path(a.out)
     p.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
     for t in tabs + fails:
         print(f"{t['id']}: {t['case_id']} {t['system']} {t['answer']['status']} "

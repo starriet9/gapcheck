@@ -474,6 +474,22 @@ def missing_block(t: dict) -> str:
     return "".join(out)
 
 
+MOVE_TEXT = {   # C5 variants (src/gapcheck/edits.py): what was moved, and the twin on the other side of the cut
+    "ldl185": "the latest LDL-C was raised to 185 mg/dL, with total cholesterol by the same amount; its twin record, "
+              "at 195 mg/dL, falls on the other side of 190 and has another answer",
+    "ldl195": "the latest LDL-C was raised to 195 mg/dL, with total cholesterol by the same amount; its twin record, "
+              "at 185 mg/dL, falls on the other side of 190 and has another answer",
+    "near3_below_sbp": "systolic BP was moved so that the 10-year risk lands just below 3%; its twin lands just above "
+                       "and has another answer",
+    "near3_above_sbp": "systolic BP was moved so that the 10-year risk lands just above 3%; its twin lands just below "
+                       "and has another answer",
+    "near5_below_sbp": "systolic BP was moved so that the 10-year risk lands just below 5%; its twin lands just above "
+                       "and has another answer",
+    "near5_above_sbp": "systolic BP was moved so that the 10-year risk lands just above 5%; its twin lands just below "
+                       "and has another answer",
+}
+
+
 def edit_text(ed: dict) -> str:
     must = {"must_not_change": " The answer must not change.",
             "must_change": " The answer must change."}.get(ed.get("direction"), "")
@@ -485,7 +501,7 @@ def edit_text(ed: dict) -> str:
         p = ed["planted"][0]
         return f"Test edit: one sentence was added to a note on purpose: “{p['text']}”{must}"
     if ed["kind"] == "move":
-        return f"Test edit: one value was moved across a threshold.{must}"
+        return f"Test edit: {MOVE_TEXT.get(ed.get('variant'), 'one value was moved across a threshold')}."
     return "Unedited record."
 
 
@@ -511,7 +527,9 @@ def prov_text(t: dict) -> str:
         bits.append(f"with an earlier version of the {join_and(names)} prompt")
     if r.get("dirty"):
         bits.append("from code that was not yet committed")
-    return f"{kind}. " + ", ".join(bits) + ". Example chosen by the author."
+    how = ("Chosen by a rule fixed before any wrong answer was read, not by hand." if t.get("chosen_rule")
+           else "Example chosen by the author.")
+    return f"{kind}. " + ", ".join(bits) + f". {how}"
 
 
 def who(p: dict) -> str:
@@ -576,6 +594,21 @@ def card_html(card: dict, spec_p1: str) -> str:
             f'<div class="tabs" role="tablist" aria-label="Example alerts">{tab_html}</div>{panels}</div>')
 
 
+POSTHOC_DIR = "results/run1_c5_posthoc"
+
+
+def posthoc(fails: list[dict]) -> dict | None:
+    """The post hoc C5 file (D-4), when every failure entry was chosen by its rule and is that rule's pick."""
+    p = ROOT / POSTHOC_DIR / "c5_posthoc.json"
+    if not fails or not all(f.get("chosen_rule") for f in fails) or not p.exists():
+        return None
+    ph = json.loads(p.read_text())
+    chosen = ph["example"]["chosen"]
+    if [f["case_id"] for f in fails] != [chosen]:
+        raise SystemExit(f"site_build: the failure entry is not the rule's pick ({chosen})")
+    return ph
+
+
 def failure_html(t: dict, spec_p1: str, tabs: list[dict] = ()) -> str:
     """A folded 'where it failed' entry built from a real trace (site/card.json failures)."""
     a, k = t["answer"], t["answer_key"]
@@ -608,8 +641,10 @@ def failure_html(t: dict, spec_p1: str, tabs: list[dict] = ()) -> str:
         tab = next((x for x in tabs if x["case_id"] == t["case_id"]
                     and x["run"]["run_id"] == af["run"]["run_id"]), None)
         s4 += f" (the \u201c{tab['label']}\u201d example above)." if tab else "."
+    note = (f'<p class="small">Its note to the clinician:</p><blockquote>{e(a["note_for_clinician"])}</blockquote>'
+            if a.get("note_for_clinician") else "")
     return (f'<p class="small">{e(who(t["patient"]))}. {e(edit_text(t["edit"]))}</p>'
-            f'<p>{e(s1 + s2 + s3 + s4)}</p>'
+            f'<p>{e(s1 + s2 + s3 + s4)}</p>{note}'
             f'<p class="prov">{e(prov_text(t))}</p>')
 
 
@@ -1043,8 +1078,26 @@ def build(out_dir: Path, res_p: Path | None = None) -> Path:
     fails_body = "".join(failure_html(t, spec_p1, card["tabs"]) for t in fails)
     if results:
         svg = fig1.render(results, inline=True)
-        fail_fold = (f'<details class="sub"><summary>Where it failed: {len(fails)} record{"s" if len(fails) != 1 else ""}</summary>'
-                     f'{fails_body}</details>' if fails else "")
+        ph = posthoc(fails)
+        if ph:
+            ex = ph["example"]
+            rule = [c for c in ph["cases"] if not c["systems"]["A2"]["correct"]
+                    and c["systems"]["A2"].get("category") == ex["category"]]
+            n_left = sum(1 for c in rule if c["smoking_twin"])
+            if len(rule) - n_left != len(ex["order"]):    # the text below says only the smoking twins were left out
+                raise SystemExit("site_build: the example pool is not the category less its smoking twins")
+            nm = ph["moved_value_use"]["A2"]["matches|wrong"]
+            n = {"n_wrong": ph["a2_wrong"], "n_match": f"all {nm}" if nm == ph["a2_wrong"] else nm,
+                 "n_rule": len(rule), "n_passed": ph["a2_wrong_verifier_passed"], "n_left": n_left}
+            line = (f'<p class="small">{e(cfg["failed_rule_line"].format(**n))} '
+                    f'<a href="{e(repo.blob(POSTHOC_DIR + "/PLAN.md"))}">The rule</a> · '
+                    f'<a href="{e(repo.blob(POSTHOC_DIR + "/REPORT.md"))}">all {n["n_wrong"]} wrong answers</a> · '
+                    f'post hoc, not pre-specified (<a href="{e(repo.blob("DEVIATIONS.md"))}">D-4</a>).</p>')
+            summ = cfg["failed_rule_summary"].format(**n)
+        else:
+            line, summ = "", f'Where it failed: {len(fails)} record{"s" if len(fails) != 1 else ""}'
+        fail_fold = (f'<details class="sub"><summary>{e(summ)}</summary>{line}{fails_body}</details>'
+                     if fails else "")
         test_body = results_block(results, user, svg, cfg, fields, run_end.date() if run_end else None,
                                   fail_fold, spec_conditions(spec),
                                   results_url=repo.blob("RESULTS.md") if tracked("RESULTS.md") else None)

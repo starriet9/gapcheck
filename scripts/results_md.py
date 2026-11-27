@@ -86,6 +86,7 @@ def main():
     ap.add_argument("--exploratory", required=True)
     ap.add_argument("--c1", required=True)
     ap.add_argument("--status", required=True, help="run status.json (case-queue wall time)")
+    ap.add_argument("--posthoc", help="results/run1_c5_posthoc/c5_posthoc.json (post hoc, DEVIATIONS D-4)")
     ap.add_argument("--score-path-shown", default="site/score.json")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
@@ -357,8 +358,26 @@ def main():
       "as C1 and C3a accuracy; they are not new evidence.")
     w("")
 
+    if a.posthoc:
+        PH = json.load(open(a.posthoc))
+        w("## 8. Post hoc, not pre-specified (DEVIATIONS D-4)")
+        w("")
+        bc = PH["by_category"]
+        nw = {s: sum(bc[s].values()) for s in bc}
+        nm = PH["moved_value_use"]["A2"]["matches|wrong"]
+        w(f"What the wrong answers on C5 look like. Of A2's {PH['a2_wrong']} wrong answers on C5, "
+          f"{'all ' + str(nm) if nm == PH['a2_wrong'] else nm} cite the moved value as recorded; in "
+          f"{bc['A2'].get('rule', 0)}, every input the answer key's row needs matches the answer key and the status "
+          f"is still wrong (rule misapplied; L1 {bc['L1'].get('rule', 0)} of {nw['L1']}, "
+          f"A1 {bc['A1'].get('rule', 0)} of {nw['A1']}); {PH['a2_wrong_verifier_passed']} passed every verifier "
+          f"check, which does not check which row applies. The categories were fixed before any C5 answer was read: "
+          f"[results/run1_c5_posthoc/REPORT.md](results/run1_c5_posthoc/REPORT.md).")
+        w("")
+        lim_n = 9
+    else:
+        lim_n = 8
     # limits
-    w("## 8. Read with these limits")
+    w(f"## {lim_n}. Read with these limits")
     w("")
     for t in [
         "The verifier checks provenance and arithmetic only. A2's final answers pass its checks or are forced, by construction, so A2's check results are not independent evidence that its answers are grounded. Whether every needed fact is cited, is the latest value, and supports the claim is not measured.",

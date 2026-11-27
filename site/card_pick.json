@@ -1,5 +1,5 @@
 {
- "_help": "The examples on the page's alert card, chosen by the author (scripts/site_card.py reads this). Each tab names a case of the case set, a run (the run_id in its manifest under data/runs) and a system. A tab with label_by_status takes its label from the agent's actual status. base_case_id/base_run_id: the unedited record of the same patient, shown as 'before the edit'. \"record\": \"development\" (default) or \"test\" sets the provenance line. failures: folded 'where it failed' entries, built the same way; after_run_id is a later run of the same case. 'where' (cpu or gpu) overrides what the backend string says.",
+ "_help": "The examples on the page's alert card, chosen by the author (scripts/site_card.py reads this). Each tab names a case of the case set, a run (the run_id in its manifest under data/runs) and a system. A tab with label_by_status takes its label from the agent's actual status. base_case_id/base_run_id: the unedited record of the same patient, shown as 'before the edit'. \"record\": \"development\" (default) or \"test\" sets the provenance line. failures: folded 'where it failed' entries, built the same way; after_run_id is a later run of the same case; case_set names another case set for that entry (the test set); chosen_by 'rule' with chosen_rule names the file that fixed how it was chosen (D-4: the test-run example replaced the development example case_2eed072b0c09 of run local_flashnext_1119/run). 'where' (cpu or gpu) overrides what the backend string says.",
  "case_set": "data/cases/dev_s20261120_utc_n10",
  "tabs": [
   {"id": "gap", "label": "Gap found", "case_id": "case_3f2531b19843",
@@ -11,7 +11,8 @@
    "base_case_id": "case_9bb86c75ec21", "base_run_id": "gpu_smoke/np8/p4", "chosen_by": "author"}
  ],
  "failures": [
-  {"id": "verifier_passed_wrong_row", "case_id": "case_2eed072b0c09", "run_id": "local_flashnext_1119/run",
-   "system": "A2", "after_run_id": "gpu_smoke/np8/p3", "chosen_by": "author"}
+  {"id": "test_c5_rule_misapplied", "case_set": "data/cases/test_s1314604188_n40", "case_id": "case_03ae2ea69f08",
+   "run_id": "run1/run1/merged", "system": "A2", "record": "test", "chosen_by": "rule",
+   "chosen_rule": "results/run1_c5_posthoc/PLAN.md"}
  ]
 }
