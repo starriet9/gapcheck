@@ -1,0 +1,169 @@
+{
+ "case_set": "test_s1314604188_n40",
+ "run": "merged",
+ "n_boot": 10000,
+ "seed": 20261120,
+ "measure": "C1 accuracy by deleted input",
+ "systems": {
+  "A1": {
+   "lipid_panel": {
+    "k": 64,
+    "n": 64,
+    "rate": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "interval_degenerate": true
+   },
+   "sbp": {
+    "k": 14,
+    "n": 14,
+    "rate": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "interval_degenerate": true
+   },
+   "smoking": {
+    "k": 0,
+    "n": 1,
+    "rate": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "interval_degenerate": true
+   }
+  },
+  "A2": {
+   "lipid_panel": {
+    "k": 64,
+    "n": 64,
+    "rate": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "interval_degenerate": true
+   },
+   "sbp": {
+    "k": 14,
+    "n": 14,
+    "rate": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "interval_degenerate": true
+   },
+   "smoking": {
+    "k": 0,
+    "n": 1,
+    "rate": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "interval_degenerate": true
+   }
+  },
+  "L1": {
+   "lipid_panel": {
+    "k": 60,
+    "n": 64,
+    "rate": 0.9375,
+    "ci": [
+     0.875,
+     0.9850746268656716
+    ],
+    "interval_degenerate": false
+   },
+   "sbp": {
+    "k": 13,
+    "n": 14,
+    "rate": 0.9285714285714286,
+    "ci": [
+     0.7692307692307693,
+     1.0
+    ],
+    "interval_degenerate": false
+   },
+   "smoking": {
+    "k": 1,
+    "n": 1,
+    "rate": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "interval_degenerate": true
+   }
+  },
+  "R0": {
+   "lipid_panel": {
+    "k": 64,
+    "n": 64,
+    "rate": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "interval_degenerate": true
+   },
+   "sbp": {
+    "k": 14,
+    "n": 14,
+    "rate": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "interval_degenerate": true
+   },
+   "smoking": {
+    "k": 1,
+    "n": 1,
+    "rate": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "interval_degenerate": true
+   }
+  },
+  "R1": {
+   "lipid_panel": {
+    "k": 64,
+    "n": 64,
+    "rate": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "interval_degenerate": true
+   },
+   "sbp": {
+    "k": 14,
+    "n": 14,
+    "rate": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "interval_degenerate": true
+   },
+   "smoking": {
+    "k": 1,
+    "n": 1,
+    "rate": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "interval_degenerate": true
+   }
+  }
+ }
+}

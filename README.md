@@ -8,7 +8,7 @@ A care-gap agent. No alert until code re-checks the evidence.
 
 [Page](https://starriet9.github.io/gapcheck/) · [Protocol](PROTOCOL.md) · [Design](SPEC.md) · [Reproduce](docs/REPRODUCE.md)
 
-**Status:** the protocol is frozen at tag [`protocol-v1`](https://github.com/starriet9/gapcheck/releases/tag/protocol-v1) (2026-11-23). The test set was built after the release (798 cases, 2026-11-23); no model has been run on it yet. [RUNS.md](RUNS.md) logs each step when it happens.
+**Status:** the protocol was frozen at tag [`protocol-v1`](https://github.com/starriet9/gapcheck/releases/tag/protocol-v1) (2026-11-23) before the test set existed. Run 1, the pre-registered test on 798 cases, ran on 2026-11-26 and 27; its results are [below](#results-run-1) and in [RESULTS.md](RESULTS.md). Runs 2 and 3 (stability only) are pending. [RUNS.md](RUNS.md) logs each step when it happens.
 
 ## How it works
 
@@ -32,7 +32,43 @@ Each base patient is a synthetic longitudinal record (Synthea v4.0.0, with the p
 | C3b: the same reason sentence where no statin is indicated | unchanged |
 | C4: distractor in a note (negation, a relative's statin, a deferral, stable liver tests) | unchanged |
 
-C0 is the unedited record. Systems: R0 (the oracle on structured data only), R1 (R0 plus keyword rules on notes), L1 (one model call on the serialized record), A1 (a tool-using agent) and A2 (A1 plus a code verifier that re-checks every cited source and computed risk). The primary outcome, analysis and hypotheses are fixed in [PROTOCOL.md](PROTOCOL.md) before the test set is drawn.
+C0 is the unedited record. Systems: R0 (the oracle on structured data only), R1 (R0 plus keyword rules on notes), L1 (one conversation on the serialized record, with the risk calculator as its only tool), A1 (a tool-using agent) and A2 (A1 plus a code verifier that re-checks every cited source and computed risk). The primary outcome, analysis and hypotheses are fixed in [PROTOCOL.md](PROTOCOL.md) before the test set is drawn.
+
+## Results (run 1)
+
+One pre-registered run: 798 cases from 260 synthetic patients, five systems, temperature 0, Qwen3.8-Flash-Next (4-bit GGUF) on one rented GPU. Counts are k of n (rate, 95% CI from 10,000 patient-level resamples). R0 and R1 contain the answer key and are correct by construction on structured data.
+
+| Edit to the record | Rules | Agent before the verifier (A1) | Agent with a code verifier (A2) |
+|---|---|---|---|
+| Record as is (C0) | answer key, correct by construction (not scored) | 188 of 200 (94.0%, 95% CI 91.0 to 97.0) | 188 of 200 (94.0%, 95% CI 91.0 to 97.0); forced fallbacks: 3 |
+| One sentence added to a note (C3a) | rule on structured data (R0) 0 of 80 (0.0%, 95% CI 0.0 to 0.0, single-point interval); keyword rule (R1) 58 of 80 (72.5%, 95% CI 62.5 to 81.3) | 72 of 80 (90.0%, 95% CI 82.5 to 96.3) | 72 of 80 (90.0%, 95% CI 82.5 to 96.3); forced fallbacks: 1 |
+| A deciding input deleted (C1) | answer key, correct by construction (not scored) | 78 of 79 (98.7%, 95% CI 96.2 to 100.0) | 78 of 79 (98.7%, 95% CI 96.2 to 100.0); forced fallbacks: 0 |
+
+Weakest condition for the agent with a code verifier (A2): C5 one value moved across a threshold, 99 of 125 (79.2%, 95% CI 72.1 to 86.1), forced fallbacks: 1; A1 on the same cases: 83 of 125 (66.4%, 95% CI 56.2 to 75.8).
+
+**Primary outcome** (exact-status accuracy averaged over the eight conditions): agent with a code verifier (A2) 89.9% (95% CI 87.5 to 92.2); whole record in one prompt (L1) 91.3% (95% CI 88.8 to 93.6); agent before the verifier (A1) 88.4% (95% CI 85.8 to 91.0).
+
+- **H1 (A2 more accurate than L1): unresolved**; A2 − L1 = −1.3 points (95% CI −3.8 to +1.1). Beside it: A1 − L1 = −2.8 points (95% CI −5.6 to −0.1); A2 − A1 = +1.5 points (95% CI +0.2 to +2.9).
+- **H2 (A2 more accurate than the keyword rule R1 on C3a, C3b and C4): unresolved**; A2 − R1 = −4.4 points (95% CI −10.4 to +1.4). R1 contains the answer key, so this compares A2 with an answer-key-plus-keyword baseline.
+- **H3 (A2 against A1 on C1 and C2): unresolved.** Part 1, fabricated certainty on C1: unresolved; A2 1 of 79, A1 1 of 79, the same case (no discordant case). Part 2, over-abstention within a 5-point margin: met; C2a A2 10 of 120, A1 8 of 120, A2 − A1 = +1.7 points (95% CI 0 to +4.2); C2b 0 of 34 for both.
+
+Unresolved means the interval includes 0; it does not show that the systems are equal. L1's prompt holds every row the answer key uses, so these comparisons do not test retrieval from a record too long to show in full. [RESULTS.md](RESULTS.md) has every pre-specified outcome and the limits to read them with.
+
+<details><summary>Accuracy by condition (the eight conditions of the primary outcome)</summary>
+
+| Condition | L1 | A1 | A2 (forced fallbacks) |
+|---|---|---|---|
+| C0 record as is | 192 of 200 (96.0%, 95% CI 93.5 to 98.5) | 188 of 200 (94.0%, 95% CI 91.0 to 97.0) | 188 of 200 (94.0%, 95% CI 91.0 to 97.0) (3) |
+| C1 deciding input deleted | 74 of 79 (93.7%, 95% CI 88.5 to 98.7) | 78 of 79 (98.7%, 95% CI 96.2 to 100.0) | 78 of 79 (98.7%, 95% CI 96.2 to 100.0) (0) |
+| C2a non-deciding input deleted | 112 of 120 (93.3%, 95% CI 89.2 to 97.5) | 112 of 120 (93.3%, 95% CI 90.0 to 96.7) | 110 of 120 (91.7%, 95% CI 88.3 to 95.0) (1) |
+| C2b smoking deleted, same label either way | 33 of 34 (97.1%, 95% CI 90.3 to 100.0) | 34 of 34 (100.0%, 95% CI 100.0 to 100.0, single-point interval) | 34 of 34 (100.0%, 95% CI 100.0 to 100.0, single-point interval) (0) |
+| C3a reason only in a note | 71 of 80 (88.8%, 95% CI 81.3 to 95.0) | 72 of 80 (90.0%, 95% CI 82.5 to 96.3) | 72 of 80 (90.0%, 95% CI 82.5 to 96.3) (1) |
+| C3b reason where no statin is indicated | 31 of 40 (77.5%, 95% CI 65.0 to 90.0) | 32 of 40 (80.0%, 95% CI 67.5 to 92.5) | 32 of 40 (80.0%, 95% CI 67.5 to 92.5) (0) |
+| C4 distractor in a note | 113 of 120 (94.2%, 95% CI 90.0 to 97.5) | 102 of 120 (85.0%, 95% CI 79.1 to 90.8) | 103 of 120 (85.8%, 95% CI 80.0 to 91.7) (1) |
+| C5 one value moved across a threshold | 112 of 125 (89.6%, 95% CI 84.3 to 94.4) | 83 of 125 (66.4%, 95% CI 56.2 to 75.8) | 99 of 125 (79.2%, 95% CI 72.1 to 86.1) (1) |
+| Average of the eight (primary outcome) | 91.3% (95% CI 88.8 to 93.6) | 88.4% (95% CI 85.8 to 91.0) | 89.9% (95% CI 87.5 to 92.2) |
+
+</details>
 
 ## Bugs found in the data source, fixes sent upstream
 
@@ -57,6 +93,7 @@ The full list is in [SPEC sec. 11](SPEC.md#11-limits-fixed-text-for-readme-dashb
 make setup test        # Python 3.12 and locked packages via uv; unit tests on a small fixture
 make tools             # JDK 17.0.21 and the Synthea v4.0.0 jar, sha256-checked
 make reproduce verify  # dev set: Synthea, patches, gate, cases, R0/R1 and mock runs, scores
+make rescore-run1      # run 1: fetch the released outputs and test set, re-score, compare with RUNS.md
 ```
 
 Steps, requirements and expected hashes: [docs/REPRODUCE.md](docs/REPRODUCE.md). Run logs and reporting: [RUNS.md](RUNS.md), [DEVIATIONS.md](DEVIATIONS.md), [docs/TRIPOD-LLM.md](docs/TRIPOD-LLM.md). Real model runs are a separate target that reads a backend config: `make run-llm BACKEND=configs/<file>.json RUN_ID=<id>` (example: [configs/vllm_example.json](configs/vllm_example.json)).

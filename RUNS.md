@@ -169,11 +169,15 @@ Entry format: date; run; commit; what failed; which case ids had no output; how 
 
 | Field | Value |
 |---|---|
-| Scoring commit | pending |
+| Scoring commit | `2e65cd3`, scored by `gpu/session.py` at 2026-11-27T05:55:36Z when run 1 was complete; `src/gapcheck/score.py` and `scripts/score_runs.py` unchanged since the tag |
 | Command | `python scripts/score_runs.py --cases <test set> --run <run 1> --gpu-hours <billed pod hours> --usd-per-hour <rate>`, run by `gpu/session.py` when run 1 is complete |
-| `score.json` sha256 | pending |
-| Figure 1 file and sha256 | pending |
+| `score.json` sha256 | `572ae4a2f7852f785cd66fa1704209b1ad2bddf97c8c98aaafbc2201eba4c2ba` (`run1/merged/score.json`; the same file is `site/score.json`) |
+| Figure 1 file and sha256 | `site/figures/figure1.svg` `562fc12cb8847c4c9688569d068164df3b65299573b92faaaf433a279e6299f9`, drawn by `scripts/figure1.py` from `site/score.json`; its numbers: `site/figures/figure1_table.csv` `5fa402aeb97dee6bf0581336b2a4adfd86faebe6e750bdb860c31feb910e902a` |
+| Exploratory measures (sec. 3a item 8) and C1 by deleted input (item 4), output and sha256 | `results/run1_exploratory.json` `071c6c652ddcd44b5fe537d60afda249de3e09d044357a2b6b03a2fff1a987c4`; `results/run1_c1_by_input.json` `4dd233595e9a7868280e7b2e79e807258daa5b624b1736b2a2a1ff6dc618ae76`; both by the scripts committed before any model call, run on 2026-11-27 (UTC) |
+| Released with the results (`PROTOCOL.md` sec. 15) | GitHub Release `results-run1` (upload pending): `gapcheck-run1-outputs.tar.gz` (16,350,258 bytes, sha256 `fffe7313064454ab0c8508537fffd6f6a963045e88680c1a928d9ba766703218`), the files `run1/RELEASE.txt` lists; `gapcheck-run1-testset.tar.gz` (20,704,791 bytes, sha256 `3df80b68d5f6cfb6ece39f623e37929f5500939a1143cb72e9ba63899ed4ed5c`), the test set with its edit ledger; `gapcheck-run1-augmentation-ledger.csv.gz` (10,996,692 bytes, sha256 `166bbacf74b865e00e36aca9060e200f938fde6054eb335153a8c3fb924b13a1`; the CSV inside, sha256 `9f94554c30c8dbaead88ce8675dd07b37d1a0802fecc01a13f958bb3e56c6997`), the augmentation ledger of the test population. In the released `session.json` and `logs/timeline.txt` the key file's path is replaced by "<key file of the second RunPod account>" (5 places); nothing else differs. `make rescore-run1` checks the first two, re-scores the outputs and checks the `score.json` sha256 above |
 | Date the results were first published | pending |
+
+- 2026-11-28: reporting and release code changed after run 1 was scored (`PROTOCOL.md` sec. 12; `DEVIATIONS.md` D-3, commit <to be filled>): the results page shows the verdict words, A1's primary outcome and an interval with every rate, as sec. 10 requires; `RESULTS.md` and `make rescore-run1` were added. The scorer, the score file and every number are unchanged.
 
 ## 8. Development-set runs before the release
 
