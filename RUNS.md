@@ -2,7 +2,7 @@
 
 Append-only log for `PROTOCOL.md` (secs. 11, 13 and 14). Times are UTC. A `pending` field is filled once, when the event happens, in its own commit; nothing else is edited afterwards. Corrections are added as new dated lines, not by rewriting.
 
-**Status (2026-11-23): protocol released at tag `protocol-v1`; test seed derived; test set built. No test run.**
+**Status (2026-11-28): protocol released at tag `protocol-v1`; test seed derived; test set built; run 1 complete (798 of 798 cases) and scored. Runs 2 and 3 pending.**
 
 ## 1. Protocol release
 
@@ -130,14 +130,16 @@ Chosen by the rule in `PROTOCOL.md` sec. 6. Filled before run 1.
 
 | Field | Value |
 |---|---|
-| Model repository, revision, file sha256 | pending |
-| Serving engine, version or commit, image digest | pending |
-| GPU, provider and tier | pending |
-| Context length served; `context_limit`; `chars_per_token` | pending |
-| Launch command (as run) | pending |
-| Client concurrency | pending |
+| Model repository, revision, file sha256 | `unsloth/Qwen3.8-Flash-Next-GGUF@766911a6b7369840a91dbcd95f9f997acaab6cd6`, UD-Q4_K_XL, the 4 files and sha256 of `PROTOCOL.md` sec. 6. `gpu/pod_start.sh` starts the server only after all 4 files match; the server started (2026-11-26T17:28:05Z) and reported the first file as its model (`results/calibration_1.json` of run 1). The pod's own hash log was not collected (sec. 6) |
+| Serving engine, version or commit, image digest | llama.cpp `llama-server` b12464 (commit `d3c3e242`), image `ghcr.io/ggml-org/llama.cpp@sha256:ae96e52f8b2106ea82bad786ee2d08bb9b0a8c93403df9c27ae1bf065a118089`. The server reported build `b12464-d3c3e242c` and the chat template sha256 `12827f24b742ea4e80cdc12dbcf9622227056b9f797252a3149263d4f9aaadce` (9,993 bytes) |
+| GPU, provider and tier | NVIDIA RTX PRO 6000 Blackwell Server Edition (96 GB), RunPod, Community cloud: one pod, created 2026-11-26T17:00:00Z, terminated 2026-11-27T05:54:21Z, USD 1.7105 per hour (GPU and disk). Second RunPod account (sec. 3a item 10). GPU driver and CUDA versions not recorded (sec. 6) |
+| Context length served; `context_limit`; `chars_per_token` | 53,248 tokens per slot, 8 slots, as the server reported; `context_limit` 49,152; `chars_per_token` 2.26 (sec. 3a item 3). Largest L1 prompt counted by the server: 42,286 tokens, plus 4,096 for the output, below 53,248 |
+| Launch command (as run) | Runner: `python gpu/session.py --cases data/cases/test_s1314604188_n40 --run-dir data/runs/run1 --config results/run1_context49152.json --cap 45 --go --protocol-tag protocol-v1 --runner-fix --cloud COMMUNITY --max-hourly 1.8`, with `GAPCHECK_RUNPOD_KEY_FILE` set to the second account's key file, at 2026-11-26T16:36:41Z. It stopped before creating a pod (no GPU in stock; no cost), and `gpu/wait_launch.sh` started the same command with `--resume` and without `--runner-fix` at 16:59:53Z. Server on the pod, built by `gpu/pod_start.sh` at the run commit from the run 1 settings (8 slots, 53,248 per slot, `--no-cache-idle-slots`): `llama-server -m <file 1> --alias qwen3.8-flash-next-gpu --host 0.0.0.0 --port 8080 -ngl 999 -fa on -np 8 -c 425984 --no-kv-unified -b 2048 -ub 2048 -ctk f16 -ctv f16 --fit off --jinja --chat-template-file <template extracted from file 1> --reasoning-format deepseek --chat-template-kwargs '{"reasoning_effort": "medium"}' --temp 1 --top-p 0.95 --top-k 20 --min-p 0 --repeat-penalty 1 --presence-penalty 0 --predict 8192 --seed 1 --no-context-shift --cache-ram 8192 --metrics --no-webui --no-cache-idle-slots`. The sampling values on this line are server defaults: every request sends temperature 0, seed 1, `max_tokens` 4096 and `enable_thinking: false` (`backend_run1.json` of run 1). The server's own start line was not collected (sec. 6) |
+| Client concurrency | 1 (one request at a time) |
 | Determinism check at temperature 0 (cases repeated; differing final statuses) | Before the tag, on development cases (GPU smoke test, 2026-11-20; `PROTOCOL.md` sec. 6): 4 cases run twice with one request at a time, 0 differing: the 12 final outputs (L1, A1, A2) and the 8 model traces were identical. With requests sent concurrently to the same server, 2 to 4 of 20 statuses differed between runs. Run 1 sends one request at a time and repeats no test case: a repeat would be a model call on the test set outside run 1 |
-| Prompts and conventions page sha256 (must equal `PROTOCOL.md` sec. 5) | pending |
+| Prompts and conventions page sha256 (must equal `PROTOCOL.md` sec. 5) | Equal: the run 1 manifest records the 8 prompt files and the conventions page (`a6ad3ab5eebf74f989e4c6ab516f86a9d57a93cd286a58575f15b80b8395376f`) with the sha256 of `PROTOCOL.md` sec. 5 |
+
+Filled on 2026-11-28, after run 1. The line above the table says "Filled before run 1"; that was missed. Every value was fixed before any model call in files committed before run 1: `PROTOCOL.md` sec. 6 and `configs/run1.json` (tag `protocol-v1`), `results/run1_context49152.json` (`e4cdbd5`, 2026-11-24) and `gpu/` at the run commit `2e65cd3`. The values the server reported come from run 1's own files.
 
 ## 5. Runs
 
@@ -145,17 +147,23 @@ Each run writes a `manifest.json` (git commit, clean-tree flag, prompt and conve
 
 | Run | Role | Systems | Temperature, seed | Started | Finished | Commit | Run manifest sha256 | Status |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Primary analysis | R0, R1, L1, A1, A2 | 0, seed 1 | – | – | – | – | pending |
+| 1 | Primary analysis | R0, R1, L1, A1, A2 | 0, seed 1 | 2026-11-26T17:30:29Z | 2026-11-27T05:54:15Z | `2e65cd3` | `ad5ceeda7dc755584b8f70d637496d1091388a87403cce9d12fabc563a33eb1c` (`run1/merged/manifest.json`) | complete, scored |
 | 2 | Stability only | L1, A1, A2 | per protocol, seed 2 | – | – | – | – | pending |
 | 3 | Stability only | L1, A1, A2 | per protocol, seed 3 | – | – | – | – | pending |
 
 Per run, after it finishes: cases with an output per system; schema-invalid outputs; backend errors; forced fallbacks; tool-call parser failures; GPU-hours and cost.
+
+- Run 1 (recorded 2026-11-28). Every case has a record for every system: 798 of 798, none exhausted. No valid output after the one re-ask (scored incorrect): L1 11, A1 1, A2 1. Backend errors: one HTTP 502 on one case, which was run again (sec. 6). Forced fallbacks: A2 7 (C0 3, C2a 1, C3a 1, C4 1, C5 1). Tool-call parser failures: 0 for L1, A1 and A2. GPU: 12.906 billed hours on one pod at USD 1.7105 per hour, USD 22.08 in all, or 58.2 GPU-seconds and USD 0.028 per case; the first 0.5 hour was the model download and checks before the first case. Case-queue wall time: 12.40 hours (not a cost). The harness limit of sec. 3a item 9 did not occur: no exhausted record.
 
 ## 6. Crashes and resumed runs
 
 None as of 2026-11-24.
 
 Entry format: date; run; commit; what failed; which case ids had no output; how the run was resumed. Cases with a usable record for every system are never run again; any other attempt is run again from its start (`PROTOCOL.md` sec. 11).
+
+- 2026-11-26; run 1; `2e65cd3`; the first session stopped before creating a pod: the GPU was not in stock on the Community cloud, and the runner does not switch cloud on its own. No pod, no cost, no model call. `gpu/wait_launch.sh` waited for stock and started the session again with `--resume` at 16:59:53Z.
+- 2026-11-26; run 1; `2e65cd3`; one case, `case_dcf6fe024185`: its first attempt ended at 17:45:15Z when a model request got HTTP 502 after 5 seconds, an error page from RunPod's proxy ("Waiting for service to respond"); it was 1 of 10,560 model requests in the run (the relay's log). The attempt's partial records are kept in `run1/aborted/case_dcf6fe024185.20261127T024515.rc1/` (the directory name is in the runner's local time, UTC+9). The case was run again from its start, and the second attempt completed for all three LLM systems. No case lacks an output. The cause of the 502 is not known: the server log was not collected (next entry).
+- 2026-11-27; run 1; `2e65cd3`; the pod's own log files were not collected. Missing from the record: the pod's hash log of the 4 model files (the server starts only after they match), the server log, including whether the server restarted during the run, and the GPU driver and CUDA versions. Every output, score and verdict is computed from files that were collected (the per-case records and the relay's request log); the missing files would only corroborate the model's identity and the server's state. Cause: before it terminates the pod, the runner copies the pod's log folder with RunPod's command endpoint (`gpu/collect.py`); on run 1 the copy failed ("pod logs collected: False", 05:54:18Z) and the files were lost with the pod. Tests on 2026-11-27 with throwaway pods (no model call) found why: the second account's API key did not have the "api.runpod.io/graphql" Read/Write permission, which RunPod's command endpoint needs besides `pods:write`, so every command returned HTTP 403 ("This API key cannot run commands on pods"); a key with that permission ran the same command. The runner's check for a failed server start uses the same endpoint (`gpu/session.py`, `pod_fatal`) and also failed without notice; the server started normally, so it had no effect. Fix before runs 2 and 3: the runner will log the status of every command call and test the command endpoint right after creating a pod (a runner fix, logged in `DEVIATIONS.md`).
 
 ## 7. Analysis outputs
 
