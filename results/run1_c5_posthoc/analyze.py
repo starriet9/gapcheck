@@ -61,6 +61,17 @@ CATEGORIES = (
     ("other", "Other"),
 )
 CAT = dict(CATEGORIES)
+# Changes after the script first ran on the test set (PLAN.md, "Changes after the script runs").
+CHANGES = (
+    "2026-11-28: one tag of category 9 added, \"the answer key's row, with another status\": the row given is the "
+    "answer key's, but the status is not that row's. The first run tagged these answers \"risk band right, other row "
+    "in it\" (A1 1, A2 1) and \"row given: 2\" (L1 1), which does not describe them. No category and no count of a "
+    "category changed. Before and after: \"risk band right, other row in it\" A1 9 to 8, A2 9 to 8; \"row given: 2\" "
+    "L1 1 to 0; the new tag A1 1, A2 1, L1 1.",
+    "2026-11-28: table 6 lists every answer whose status or row the repair changed, as PLAN.md says. The first run "
+    "listed only the answers that went from wrong to right or from right to wrong (16), and left out three that went "
+    "from one wrong answer to another. The counts of the 2x2 table did not change.",
+)
 VALUE_TOL, INPUT_TOL, RISK_TOL = 0.05, 0.5, 0.001     # the verifier's tolerances
 
 
@@ -177,7 +188,9 @@ def band(risk: float | None) -> set[str] | None:
     return {"8"} if risk >= 0.10 else {"9"} if risk >= 0.05 else {"10"} if risk >= 0.03 else {"11a", "11b"}
 
 
-def rule_tag(given, out: dict) -> str:
+def rule_tag(given, out: dict, key_row: str | None = None) -> str:
+    if given is not None and given == key_row:       # added after the first run (CHANGES)
+        return "the answer key's row, with another status"
     try:
         ldl = (doc_value(out, "ldl") or (None,))[0]
     except Ambiguous:
@@ -236,7 +249,7 @@ def classify(case: dict, rec: dict | None, key: dict, inp: dict, system: str) ->
         given = out.get("benefit_group")
         if not needs_risk or matches(key.get("risk"), (risk, RISK_TOL)):
             return {"category": "rule", "row_given": given, "risk_system": risk, "risk_key": key.get("risk"),
-                    "tag": rule_tag(given, out)}
+                    "tag": rule_tag(given, out, row)}
         return {"category": "other", "tag": "inputs match, risk differs", "risk_system": risk,
                 "risk_key": key.get("risk")}
     except Ambiguous as x:
@@ -374,9 +387,11 @@ def summarize(rows: list[dict], c0_correct: dict) -> dict:
     for r in rows:
         a1, a2 = r["systems"]["A1"]["correct"], r["systems"]["A2"]["correct"]
         a12[f"A1 {'right' if a1 else 'wrong'}, A2 {'right' if a2 else 'wrong'}"] += 1
-        if a1 != a2:
-            changed.append({"case_id": r["case_id"], "a2_correct": a2, "a1_category": r["systems"]["A1"].get("category"),
-                            "failed_checks": r["systems"]["A2"]["first_round_failed_checks"]})
+        s1, s2 = r["systems"]["A1"], r["systems"]["A2"]
+        if (s1["status"], s1["row_given"]) != (s2["status"], s2["row_given"]):     # changed by the repair (CHANGES)
+            changed.append({"case_id": r["case_id"], "a1_correct": a1, "a2_correct": a2,
+                            "a1": f"{s1['status']} (row {s1['row_given']})", "a2": f"{s2['status']} (row {s2['row_given']})",
+                            "a1_category": s1.get("category"), "failed_checks": s2["first_round_failed_checks"]})
     # the example (PLAN.md)
     pool_rows = [r for r in wrong["A2"] if r["systems"]["A2"]["verifier_passed"] and not r["smoking_twin"]]
     h = {r["case_id"]: hashlib.sha256((SEED_LABEL + r["case_id"]).encode("utf-8")).hexdigest() for r in pool_rows}
@@ -462,9 +477,11 @@ def render(sm: dict, rows: list[dict], summary: str) -> str:
     if sm["a1_to_a2"]["changed"]:
         L += ["", "Answers the repair changed, with the checks that failed in the first round:", ""]
         for ch in sm["a1_to_a2"]["changed"]:
-            way = "wrong to right" if ch["a2_correct"] else "right to wrong"
-            L.append(f"- `{ch['case_id']}`: {way}; A1's category: {CAT.get(ch['a1_category'], '–')}; "
-                     f"failed checks: {', '.join(map(str, ch['failed_checks'])) or 'none'}")
+            way = ("wrong to right" if ch["a2_correct"] and not ch["a1_correct"] else
+                   "right to wrong" if ch["a1_correct"] and not ch["a2_correct"] else
+                   "wrong to another wrong answer" if not ch["a1_correct"] else "right to another right answer")
+            L.append(f"- `{ch['case_id']}`: {ch['a1']} to {ch['a2']}, {way}; A1's category: "
+                     f"{CAT.get(ch['a1_category'], '–')}; failed checks: {', '.join(map(str, ch['failed_checks'])) or 'none'}")
     L += ["", "## 7. Every wrong A2 answer", "",
           "| Case | Moved value | Answer key | A2 | Category | Tag | Passed the verifier | Other side's label |",
           "|---|---|---|---|---|---|---|---|"]
@@ -475,6 +492,8 @@ def render(sm: dict, rows: list[dict], summary: str) -> str:
                      f"{e['status']} (row {e['row_given']}) | {CAT[e['category']]} | {e.get('tag') or ''} | "
                      f"{'yes' if e['verifier_passed'] else 'no'} | {'yes' if e['other_side_label'] else 'no'} |")
     ex = sm["example"]
+    if CHANGES:
+        L += ["", "## Changes after the first run", ""] + [f"- {c}" for c in CHANGES]
     L += ["", "## 8. The example on the page", "",
           f"Pool: A2's wrong answers on C5 that passed every verifier check, smoking twins excepted ({ex['pool_size']}): "
           + "; ".join(f"{CAT[c]} {n}" for c, n in sorted(ex["pool"].items(), key=lambda x: -x[1])) + ". "

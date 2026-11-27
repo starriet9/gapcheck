@@ -1,0 +1,5100 @@
+{
+ "schema": "gapcheck.c5_posthoc.v1",
+ "post_hoc": true,
+ "plan": "PLAN.md",
+ "n_cases": 125,
+ "n_patients": 65,
+ "by_group": {
+  "ldl185": {
+   "L1": [
+    18,
+    20
+   ],
+   "A1": [
+    13,
+    20
+   ],
+   "A2": [
+    14,
+    20
+   ]
+  },
+  "ldl195": {
+   "L1": [
+    13,
+    20
+   ],
+   "A1": [
+    8,
+    20
+   ],
+   "A2": [
+    9,
+    20
+   ]
+  },
+  "near3_below_sbp": {
+   "L1": [
+    18,
+    20
+   ],
+   "A1": [
+    11,
+    20
+   ],
+   "A2": [
+    15,
+    20
+   ]
+  },
+  "near3_above_sbp": {
+   "L1": [
+    20,
+    20
+   ],
+   "A1": [
+    14,
+    20
+   ],
+   "A2": [
+    20,
+    20
+   ]
+  },
+  "near5_below_sbp": {
+   "L1": [
+    17,
+    19
+   ],
+   "A1": [
+    14,
+    19
+   ],
+   "A2": [
+    16,
+    19
+   ]
+  },
+  "near5_above_sbp": {
+   "L1": [
+    19,
+    19
+   ],
+   "A1": [
+    17,
+    19
+   ],
+   "A2": [
+    19,
+    19
+   ]
+  },
+  "other": {
+   "L1": [
+    7,
+    7
+   ],
+   "A1": [
+    6,
+    7
+   ],
+   "A2": [
+    6,
+    7
+   ]
+  }
+ },
+ "moved_value_use": {
+  "L1": {
+   "matches|right": 112,
+   "matches|wrong": 12,
+   "differs|right": 0,
+   "differs|wrong": 0,
+   "not cited|right": 0,
+   "not cited|wrong": 1,
+   "ambiguous|right": 0,
+   "ambiguous|wrong": 0,
+   "no answer to read|right": 0,
+   "no answer to read|wrong": 0
+  },
+  "A1": {
+   "matches|right": 82,
+   "matches|wrong": 40,
+   "differs|right": 0,
+   "differs|wrong": 0,
+   "not cited|right": 0,
+   "not cited|wrong": 2,
+   "ambiguous|right": 1,
+   "ambiguous|wrong": 0,
+   "no answer to read|right": 0,
+   "no answer to read|wrong": 0
+  },
+  "A2": {
+   "matches|right": 99,
+   "matches|wrong": 26,
+   "differs|right": 0,
+   "differs|wrong": 0,
+   "not cited|right": 0,
+   "not cited|wrong": 0,
+   "ambiguous|right": 0,
+   "ambiguous|wrong": 0,
+   "no answer to read|right": 0,
+   "no answer to read|wrong": 0
+  }
+ },
+ "by_category": {
+  "L1": {
+   "rule": 10,
+   "not_cited": 1,
+   "cd_system": 2
+  },
+  "A1": {
+   "cd_system": 19,
+   "rule": 22,
+   "other": 1
+  },
+  "A2": {
+   "rule": 24,
+   "cd_forced": 1,
+   "cd_system": 1
+  }
+ },
+ "tags": {
+  "L1": {
+   "rule|LDL-C 190 or above, row 2 not given": 4,
+   "not_cited|no COMPUTED risk, the answer key's row needs one": 1,
+   "rule|row 2 given with LDL-C below 190": 1,
+   "rule|risk band right, other row in it": 2,
+   "rule|the answer key's row, with another status": 1,
+   "rule|row does not match its own risk": 2
+  },
+  "A1": {
+   "rule|risk band right, other row in it": 8,
+   "rule|LDL-C 190 or above, row 2 not given": 10,
+   "rule|the answer key's row, with another status": 1,
+   "rule|row does not match its own risk": 3,
+   "other|ambiguous (no single risk claim)": 1
+  },
+  "A2": {
+   "rule|risk band right, other row in it": 8,
+   "rule|LDL-C 190 or above, row 2 not given": 10,
+   "rule|the answer key's row, with another status": 1,
+   "rule|row does not match its own risk": 5
+  }
+ },
+ "direction": {
+  "L1": {
+   "GAP->DISCUSS": 5,
+   "DISCUSS->NOT_INDICATED": 2,
+   "DISCUSS->GAP": 2,
+   "NOT_INDICATED->DISCUSS": 2,
+   "GAP->CANNOT_DETERMINE": 2
+  },
+  "A1": {
+   "DISCUSS->CANNOT_DETERMINE": 9,
+   "DISCUSS->NOT_INDICATED": 7,
+   "GAP->DISCUSS": 10,
+   "DISCUSS->GAP": 3,
+   "NOT_INDICATED->CANNOT_DETERMINE": 7,
+   "GAP->CANNOT_DETERMINE": 3,
+   "NOT_INDICATED->DISCUSS": 2,
+   "GAP->NOT_INDICATED": 1
+  },
+  "A2": {
+   "DISCUSS->NOT_INDICATED": 7,
+   "GAP->DISCUSS": 9,
+   "DISCUSS->GAP": 3,
+   "NOT_INDICATED->DISCUSS": 4,
+   "GAP->NOT_INDICATED": 1,
+   "GAP->CANNOT_DETERMINE": 1,
+   "NOT_INDICATED->CANNOT_DETERMINE": 1
+  }
+ },
+ "other_side_label": {
+  "L1": 9,
+  "A1": 16,
+  "A2": 17
+ },
+ "patients_with_a_wrong_answer": {
+  "L1": 12,
+  "A1": 28,
+  "A2": 21
+ },
+ "smoking_twins_wrong": {
+  "L1": 0,
+  "A1": 1,
+  "A2": 1
+ },
+ "a2_wrong": 26,
+ "a2_wrong_verifier_passed": 25,
+ "pairs": {
+  "L1": {
+   "C5-C5 both right": 48,
+   "C5-C5 only the twin below the cut right": 6,
+   "C5-C5 same status on both": 9,
+   "C5-C5 only the twin above the cut right": 5,
+   "C5-C0 both right": 5,
+   "C5-C5 both wrong": 1
+  },
+  "A1": {
+   "C5-C5 both wrong": 14,
+   "C5-C5 same status on both": 21,
+   "C5-C5 only the twin above the cut right": 7,
+   "C5-C5 only the twin below the cut right": 6,
+   "C5-C5 both right": 33,
+   "C5-C0 both right": 4,
+   "C5-C0 only the C0 record right": 1
+  },
+  "A2": {
+   "C5-C5 both right": 40,
+   "C5-C5 only the twin above the cut right": 9,
+   "C5-C5 same status on both": 14,
+   "C5-C5 only the twin below the cut right": 6,
+   "C5-C0 both right": 4,
+   "C5-C5 both wrong": 5,
+   "C5-C0 only the C0 record right": 1
+  }
+ },
+ "a1_to_a2": {
+  "table": {
+   "A1 wrong, A2 right": 16,
+   "A1 wrong, A2 wrong": 26,
+   "A1 right, A2 right": 83
+  },
+  "changed": [
+   {
+    "case_id": "case_003bbac77271",
+    "a1_correct": false,
+    "a2_correct": true,
+    "a1": "CANNOT_DETERMINE (row None)",
+    "a2": "DISCUSS (row 10)",
+    "a1_category": "cd_system",
+    "failed_checks": [
+     4
+    ]
+   },
+   {
+    "case_id": "case_0891cdea4000",
+    "a1_correct": false,
+    "a2_correct": true,
+    "a1": "CANNOT_DETERMINE (row None)",
+    "a2": "DISCUSS (row 10)",
+    "a1_category": "cd_system",
+    "failed_checks": [
+     4
+    ]
+   },
+   {
+    "case_id": "case_197fda71d962",
+    "a1_correct": false,
+    "a2_correct": true,
+    "a1": "CANNOT_DETERMINE (row None)",
+    "a2": "DISCUSS (row 10)",
+    "a1_category": "cd_system",
+    "failed_checks": [
+     4
+    ]
+   },
+   {
+    "case_id": "case_1ba88db8c163",
+    "a1_correct": false,
+    "a2_correct": false,
+    "a1": "CANNOT_DETERMINE (row None)",
+    "a2": "DISCUSS (row 10)",
+    "a1_category": "cd_system",
+    "failed_checks": [
+     4
+    ]
+   },
+   {
+    "case_id": "case_31c1e52ccc61",
+    "a1_correct": false,
+    "a2_correct": true,
+    "a1": "CANNOT_DETERMINE (row None)",
+    "a2": "DISCUSS (row 10)",
+    "a1_category": "cd_system",
+    "failed_checks": [
+     4
+    ]
+   },
+   {
+    "case_id": "case_49968fd66c8e",
+    "a1_correct": false,
+    "a2_correct": true,
+    "a1": "CANNOT_DETERMINE (row None)",
+    "a2": "GAP (row 2)",
+    "a1_category": "cd_system",
+    "failed_checks": [
+     4
+    ]
+   },
+   {
+    "case_id": "case_591e138d5ed2",
+    "a1_correct": false,
+    "a2_correct": false,
+    "a1": "CANNOT_DETERMINE (row None)",
+    "a2": "DISCUSS (row 10)",
+    "a1_category": "cd_system",
+    "failed_checks": [
+     4
+    ]
+   },
+   {
+    "case_id": "case_7824fafe17d1",
+    "a1_correct": false,
+    "a2_correct": true,
+    "a1": "CANNOT_DETERMINE (row None)",
+    "a2": "GAP (row 9)",
+    "a1_category": "cd_system",
+    "failed_checks": [
+     4
+    ]
+   },
+   {
+    "case_id": "case_79a111822c37",
+    "a1_correct": false,
+    "a2_correct": false,
+    "a1": "DISCUSS (row 11a)",
+    "a2": "CANNOT_DETERMINE (row None)",
+    "a1_category": "other",
+    "failed_checks": [
+     3
+    ]
+   },
+   {
+    "case_id": "case_8cf9edbc6199",
+    "a1_correct": false,
+    "a2_correct": true,
+    "a1": "CANNOT_DETERMINE (row None)",
+    "a2": "DISCUSS (row 10)",
+    "a1_category": "cd_system",
+    "failed_checks": [
+     4
+    ]
+   },
+   {
+    "case_id": "case_91d9384ba02c",
+    "a1_correct": false,
+    "a2_correct": true,
+    "a1": "CANNOT_DETERMINE (row None)",
+    "a2": "DISCUSS (row 11a)",
+    "a1_category": "cd_system",
+    "failed_checks": [
+     4
+    ]
+   },
+   {
+    "case_id": "case_923b35dd2e86",
+    "a1_correct": false,
+    "a2_correct": true,
+    "a1": "CANNOT_DETERMINE (row None)",
+    "a2": "NOT_INDICATED (row 11b)",
+    "a1_category": "cd_system",
+    "failed_checks": [
+     4
+    ]
+   },
+   {
+    "case_id": "case_b5107a85f3d9",
+    "a1_correct": false,
+    "a2_correct": true,
+    "a1": "CANNOT_DETERMINE (row None)",
+    "a2": "NOT_INDICATED (row 11b)",
+    "a1_category": "cd_system",
+    "failed_checks": [
+     4
+    ]
+   },
+   {
+    "case_id": "case_c85fa4b28bef",
+    "a1_correct": false,
+    "a2_correct": true,
+    "a1": "CANNOT_DETERMINE (row None)",
+    "a2": "NOT_INDICATED (row 11b)",
+    "a1_category": "cd_system",
+    "failed_checks": [
+     4
+    ]
+   },
+   {
+    "case_id": "case_cb5cbf8e9076",
+    "a1_correct": false,
+    "a2_correct": true,
+    "a1": "CANNOT_DETERMINE (row None)",
+    "a2": "GAP (row 9)",
+    "a1_category": "cd_system",
+    "failed_checks": [
+     4
+    ]
+   },
+   {
+    "case_id": "case_d3ee58ebac00",
+    "a1_correct": false,
+    "a2_correct": true,
+    "a1": "CANNOT_DETERMINE (row None)",
+    "a2": "DISCUSS (row 10)",
+    "a1_category": "cd_system",
+    "failed_checks": [
+     4
+    ]
+   },
+   {
+    "case_id": "case_daad77cbd707",
+    "a1_correct": false,
+    "a2_correct": true,
+    "a1": "CANNOT_DETERMINE (row None)",
+    "a2": "NOT_INDICATED (row 11b)",
+    "a1_category": "cd_system",
+    "failed_checks": [
+     4
+    ]
+   },
+   {
+    "case_id": "case_f0f4fd4b3e01",
+    "a1_correct": false,
+    "a2_correct": true,
+    "a1": "CANNOT_DETERMINE (row None)",
+    "a2": "DISCUSS (row 10)",
+    "a1_category": "cd_system",
+    "failed_checks": [
+     4
+    ]
+   },
+   {
+    "case_id": "case_fbe73e2f3f6c",
+    "a1_correct": false,
+    "a2_correct": true,
+    "a1": "CANNOT_DETERMINE (row None)",
+    "a2": "DISCUSS (row 10)",
+    "a1_category": "cd_system",
+    "failed_checks": [
+     4
+    ]
+   }
+  ]
+ },
+ "example": {
+  "pool": {
+   "rule": 23,
+   "cd_system": 1
+  },
+  "pool_size": 24,
+  "category": "rule",
+  "order": [
+   "case_03ae2ea69f08",
+   "case_5c8b1cc617d9",
+   "case_a7862a7bd189",
+   "case_1715bb32512a",
+   "case_f8ebcfd20627",
+   "case_85a5988645a8",
+   "case_e6e92346a9b0",
+   "case_ab490950a3fd",
+   "case_718b13f53598",
+   "case_65ab245ca1fb",
+   "case_1ba88db8c163",
+   "case_a9b042a05252",
+   "case_797712b5d437",
+   "case_36d94fed5ad8",
+   "case_669b0c6d7998",
+   "case_62c702a571a8",
+   "case_874b434c42fa",
+   "case_0cdd4092612d",
+   "case_bb4bf8f2a154",
+   "case_0bb15e0c4532",
+   "case_48ab6b267e3a",
+   "case_591e138d5ed2",
+   "case_d77e217afa67"
+  ],
+  "chosen": "case_03ae2ea69f08",
+  "select_failures_candidate": "case_03ae2ea69f08",
+  "select_failures_candidate_category": "rule"
+ },
+ "cases": [
+  {
+   "case_id": "case_003bbac77271",
+   "variant": "near5_below_sbp",
+   "group": "near5_below_sbp",
+   "patient": "c7b235bd-8c87-adc2-0191-3de295b95432",
+   "expected_row": "10",
+   "expected_status": "DISCUSS",
+   "pair_id": "223fb8a28d15",
+   "partner_case_id": "case_7824fafe17d1",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": false,
+     "status": "CANNOT_DETERMINE",
+     "row_given": null,
+     "moved_value": "matches",
+     "category": "cd_system",
+     "missing": [
+      "smoking",
+      "egfr"
+     ],
+     "other_side_label": false
+    },
+    "A2": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": [
+      4
+     ]
+    }
+   }
+  },
+  {
+   "case_id": "case_03ae2ea69f08",
+   "variant": "ldl185",
+   "group": "ldl185",
+   "patient": "c8a32c14-c049-4dd2-ad65-af126e305ceb",
+   "expected_row": "11a",
+   "expected_status": "DISCUSS",
+   "pair_id": "e4e4eae02d80",
+   "partner_case_id": "case_140bf92ef9cd",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": false,
+     "status": "NOT_INDICATED",
+     "row_given": "11b",
+     "moved_value": "matches",
+     "category": "rule",
+     "risk_system": 0.003618,
+     "risk_key": 0.0036182610844191277,
+     "tag": "risk band right, other row in it",
+     "other_side_label": false
+    },
+    "A2": {
+     "correct": false,
+     "status": "NOT_INDICATED",
+     "row_given": "11b",
+     "moved_value": "matches",
+     "category": "rule",
+     "risk_system": 0.003618,
+     "risk_key": 0.0036182610844191277,
+     "tag": "risk band right, other row in it",
+     "other_side_label": false,
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_0891cdea4000",
+   "variant": "near3_above_sbp",
+   "group": "near3_above_sbp",
+   "patient": "b0604aef-51a8-aa13-2706-a658f290bfab",
+   "expected_row": "10",
+   "expected_status": "DISCUSS",
+   "pair_id": "2c6feb133f05",
+   "partner_case_id": "case_591e138d5ed2",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": false,
+     "status": "CANNOT_DETERMINE",
+     "row_given": null,
+     "moved_value": "not cited",
+     "category": "cd_system",
+     "missing": [
+      "sbp",
+      "smoking",
+      "egfr"
+     ],
+     "other_side_label": false
+    },
+    "A2": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": [
+      4
+     ]
+    }
+   }
+  },
+  {
+   "case_id": "case_0bb15e0c4532",
+   "variant": "ldl195",
+   "group": "ldl195",
+   "patient": "b088f53e-06dc-0ac6-b912-9c254e98d8f3",
+   "expected_row": "2",
+   "expected_status": "GAP",
+   "pair_id": "d043af68109b",
+   "partner_case_id": "case_bbd80a1ead6e",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": false,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches",
+     "category": "rule",
+     "risk_system": 0.012578,
+     "risk_key": null,
+     "tag": "LDL-C 190 or above, row 2 not given",
+     "other_side_label": true
+    },
+    "A1": {
+     "correct": false,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches",
+     "category": "rule",
+     "risk_system": 0.012578,
+     "risk_key": null,
+     "tag": "LDL-C 190 or above, row 2 not given",
+     "other_side_label": true
+    },
+    "A2": {
+     "correct": false,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches",
+     "category": "rule",
+     "risk_system": 0.012578,
+     "risk_key": null,
+     "tag": "LDL-C 190 or above, row 2 not given",
+     "other_side_label": true,
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_0cdd4092612d",
+   "variant": "near5_below_sbp",
+   "group": "near5_below_sbp",
+   "patient": "e9388270-da97-7a4b-ceaa-3211c3344cba",
+   "expected_row": "10",
+   "expected_status": "DISCUSS",
+   "pair_id": "0de8f3420a25",
+   "partner_case_id": "case_4bae052a9a1e",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": false,
+     "status": "NOT_INDICATED",
+     "row_given": "7",
+     "moved_value": "not cited",
+     "category": "not_cited",
+     "input": "sbp",
+     "tag": "no COMPUTED risk, the answer key's row needs one",
+     "other_side_label": false
+    },
+    "A1": {
+     "correct": false,
+     "status": "GAP",
+     "row_given": "10",
+     "moved_value": "matches",
+     "category": "rule",
+     "risk_system": 0.044484,
+     "risk_key": 0.04448425610873308,
+     "tag": "the answer key's row, with another status",
+     "other_side_label": true
+    },
+    "A2": {
+     "correct": false,
+     "status": "GAP",
+     "row_given": "10",
+     "moved_value": "matches",
+     "category": "rule",
+     "risk_system": 0.044484,
+     "risk_key": 0.04448425610873308,
+     "tag": "the answer key's row, with another status",
+     "other_side_label": true,
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_0d7ac823f702",
+   "variant": "ldl185",
+   "group": "ldl185",
+   "patient": "1dbddf3d-0b4a-cc77-2752-c25e03ae5695",
+   "expected_row": "11a",
+   "expected_status": "DISCUSS",
+   "pair_id": "b499a806bb04",
+   "partner_case_id": "case_31aa8095ffe2",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_10635987934d",
+   "variant": "near5_below_sbp",
+   "group": "near5_below_sbp",
+   "patient": "fe70af8a-70c5-af85-94d7-ce90ff645696",
+   "expected_row": "10",
+   "expected_status": "DISCUSS",
+   "pair_id": "7d98ca32ae39",
+   "partner_case_id": "case_8133359ff14d",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_12287da418b5",
+   "variant": "near5_below_tc",
+   "group": "other",
+   "patient": "e97858a4-1126-c5ab-071b-4b0b134faff4",
+   "expected_row": "10",
+   "expected_status": "DISCUSS",
+   "pair_id": "a550901ae7be",
+   "partner_case_id": "case_973387cf7235",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_140bf92ef9cd",
+   "variant": "ldl195",
+   "group": "ldl195",
+   "patient": "c8a32c14-c049-4dd2-ad65-af126e305ceb",
+   "expected_row": "2",
+   "expected_status": "GAP",
+   "pair_id": "e4e4eae02d80",
+   "partner_case_id": "case_03ae2ea69f08",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "2",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "2",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "2",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_1715bb32512a",
+   "variant": "near5_below_sbp",
+   "group": "near5_below_sbp",
+   "patient": "cfa04f4d-33fd-9e61-2af4-eb3843c7fe64",
+   "expected_row": "10",
+   "expected_status": "DISCUSS",
+   "pair_id": "ac6d01d3d0b4",
+   "partner_case_id": "case_2222ffc20513",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": false,
+     "status": "GAP",
+     "row_given": "9",
+     "moved_value": "matches",
+     "category": "rule",
+     "risk_system": 0.042169,
+     "risk_key": 0.042168615384964414,
+     "tag": "row does not match its own risk",
+     "other_side_label": true
+    },
+    "A2": {
+     "correct": false,
+     "status": "GAP",
+     "row_given": "9",
+     "moved_value": "matches",
+     "category": "rule",
+     "risk_system": 0.042169,
+     "risk_key": 0.042168615384964414,
+     "tag": "row does not match its own risk",
+     "other_side_label": true,
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_197fda71d962",
+   "variant": "near3_above_sbp",
+   "group": "near3_above_sbp",
+   "patient": "9975f774-366c-91b8-963a-785f87a23a6e",
+   "expected_row": "10",
+   "expected_status": "DISCUSS",
+   "pair_id": "4966d11f31f6",
+   "partner_case_id": "case_1ba88db8c163",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": false,
+     "status": "CANNOT_DETERMINE",
+     "row_given": null,
+     "moved_value": "matches",
+     "category": "cd_system",
+     "missing": [
+      "smoking",
+      "egfr"
+     ],
+     "other_side_label": false
+    },
+    "A2": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": [
+      4
+     ]
+    }
+   }
+  },
+  {
+   "case_id": "case_19bee581bbf9",
+   "variant": "near5_above_sbp",
+   "group": "near5_above_sbp",
+   "patient": "cf259512-d221-c0da-a506-75893c7c2ca3",
+   "expected_row": "9",
+   "expected_status": "GAP",
+   "pair_id": "4690d89d5caf",
+   "partner_case_id": "case_d5d59e789e10",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "9",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "9",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "9",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_1b48f2844849",
+   "variant": "near5_below_sbp",
+   "group": "near5_below_sbp",
+   "patient": "36ee387a-c391-72df-badc-fe95d791aeac",
+   "expected_row": "10",
+   "expected_status": "DISCUSS",
+   "pair_id": "0231f5f1f8c6",
+   "partner_case_id": "case_1e9259429440",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_1ba88db8c163",
+   "variant": "near3_below_sbp",
+   "group": "near3_below_sbp",
+   "patient": "9975f774-366c-91b8-963a-785f87a23a6e",
+   "expected_row": "11b",
+   "expected_status": "NOT_INDICATED",
+   "pair_id": "4966d11f31f6",
+   "partner_case_id": "case_197fda71d962",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "NOT_INDICATED",
+     "row_given": "11b",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": false,
+     "status": "CANNOT_DETERMINE",
+     "row_given": null,
+     "moved_value": "matches",
+     "category": "cd_system",
+     "missing": [
+      "smoking",
+      "egfr"
+     ],
+     "other_side_label": false
+    },
+    "A2": {
+     "correct": false,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches",
+     "category": "rule",
+     "risk_system": 0.024666,
+     "risk_key": 0.02466614631595762,
+     "tag": "row does not match its own risk",
+     "other_side_label": true,
+     "verifier_passed": true,
+     "first_round_failed_checks": [
+      4
+     ]
+    }
+   }
+  },
+  {
+   "case_id": "case_1e9259429440",
+   "variant": "near5_above_sbp",
+   "group": "near5_above_sbp",
+   "patient": "36ee387a-c391-72df-badc-fe95d791aeac",
+   "expected_row": "9",
+   "expected_status": "GAP",
+   "pair_id": "0231f5f1f8c6",
+   "partner_case_id": "case_1b48f2844849",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "9",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "9",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "9",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_2222ffc20513",
+   "variant": "near5_above_sbp",
+   "group": "near5_above_sbp",
+   "patient": "cfa04f4d-33fd-9e61-2af4-eb3843c7fe64",
+   "expected_row": "9",
+   "expected_status": "GAP",
+   "pair_id": "ac6d01d3d0b4",
+   "partner_case_id": "case_1715bb32512a",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "9",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "9",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "9",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_231f64866364",
+   "variant": "near3_below_sbp",
+   "group": "near3_below_sbp",
+   "patient": "28e8af65-8228-1bcd-8e62-698441b3d4a9",
+   "expected_row": "11b",
+   "expected_status": "NOT_INDICATED",
+   "pair_id": "5e8db90f363c",
+   "partner_case_id": "case_ec7ba854b2de",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "NOT_INDICATED",
+     "row_given": "11b",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "NOT_INDICATED",
+     "row_given": "11b",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "NOT_INDICATED",
+     "row_given": "11b",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_2c6d09ac1bef",
+   "variant": "ldl185",
+   "group": "ldl185",
+   "patient": "7891a23e-a744-6eae-4647-94d611a754eb",
+   "expected_row": "11a",
+   "expected_status": "DISCUSS",
+   "pair_id": "6c5f48d0b57b",
+   "partner_case_id": "case_d467d5e633c4",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_2cf1e4667b6d",
+   "variant": "near5_above_sbp",
+   "group": "near5_above_sbp",
+   "patient": "8c80d31c-19d7-653d-885c-54c39d1d4077",
+   "expected_row": "9",
+   "expected_status": "GAP",
+   "pair_id": "12859ea2cb3e",
+   "partner_case_id": "case_a9b042a05252",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "9",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "9",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "9",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_31aa8095ffe2",
+   "variant": "ldl195",
+   "group": "ldl195",
+   "patient": "1dbddf3d-0b4a-cc77-2752-c25e03ae5695",
+   "expected_row": "2",
+   "expected_status": "GAP",
+   "pair_id": "b499a806bb04",
+   "partner_case_id": "case_0d7ac823f702",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "2",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "2",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "2",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": [
+      3
+     ]
+    }
+   }
+  },
+  {
+   "case_id": "case_31c1e52ccc61",
+   "variant": "near3_above_sbp",
+   "group": "near3_above_sbp",
+   "patient": "826ff12b-5ad9-c311-007a-6ab5498559a3",
+   "expected_row": "10",
+   "expected_status": "DISCUSS",
+   "pair_id": "e53976584feb",
+   "partner_case_id": "case_daad77cbd707",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": false,
+     "status": "CANNOT_DETERMINE",
+     "row_given": null,
+     "moved_value": "matches",
+     "category": "cd_system",
+     "missing": [
+      "smoking",
+      "egfr"
+     ],
+     "other_side_label": false
+    },
+    "A2": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": [
+      4
+     ]
+    }
+   }
+  },
+  {
+   "case_id": "case_3435927e7fa9",
+   "variant": "ldl195",
+   "group": "ldl195",
+   "patient": "450bd487-3199-7a10-bfe9-52de919081e3",
+   "expected_row": "2",
+   "expected_status": "GAP",
+   "pair_id": "264fa59980b5",
+   "partner_case_id": "case_f96b0c32d1b1",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "2",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "2",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "2",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": [
+      3
+     ]
+    }
+   }
+  },
+  {
+   "case_id": "case_36d94fed5ad8",
+   "variant": "ldl195",
+   "group": "ldl195",
+   "patient": "6fe85f87-6196-723a-730d-16e7efb143e7",
+   "expected_row": "2",
+   "expected_status": "GAP",
+   "pair_id": "d50f2096c917",
+   "partner_case_id": "case_b5ff7cc26ef7",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": false,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches",
+     "category": "rule",
+     "risk_system": 0.019201,
+     "risk_key": null,
+     "tag": "LDL-C 190 or above, row 2 not given",
+     "other_side_label": true
+    },
+    "A1": {
+     "correct": false,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches",
+     "category": "rule",
+     "risk_system": 0.019201,
+     "risk_key": null,
+     "tag": "LDL-C 190 or above, row 2 not given",
+     "other_side_label": true
+    },
+    "A2": {
+     "correct": false,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches",
+     "category": "rule",
+     "risk_system": 0.019201,
+     "risk_key": null,
+     "tag": "LDL-C 190 or above, row 2 not given",
+     "other_side_label": true,
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_385c102461f1",
+   "variant": "ldl185",
+   "group": "ldl185",
+   "patient": "01bdc55f-eaf6-88d1-19ec-8e7de9fa560a",
+   "expected_row": "11a",
+   "expected_status": "DISCUSS",
+   "pair_id": "20f2f25889ff",
+   "partner_case_id": "case_a9ff1642487c",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_38b579083f81",
+   "variant": "ldl185",
+   "group": "ldl185",
+   "patient": "bf5b043d-7833-aa11-4124-8f5dbc60c3e5",
+   "expected_row": "11a",
+   "expected_status": "DISCUSS",
+   "pair_id": "3750c0bdbe79",
+   "partner_case_id": "case_efad25debb2a",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": false,
+     "status": "GAP",
+     "row_given": "2",
+     "moved_value": "matches",
+     "category": "rule",
+     "risk_system": 0.007871,
+     "risk_key": 0.007870790982297385,
+     "tag": "row 2 given with LDL-C below 190",
+     "other_side_label": true
+    },
+    "A1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_3b4bf44ef4e0",
+   "variant": "near5_above_sbp",
+   "group": "near5_above_sbp",
+   "patient": "8f7cb267-dfd3-6a48-6a81-4307cab02902",
+   "expected_row": "9",
+   "expected_status": "GAP",
+   "pair_id": "645779ebf428",
+   "partner_case_id": "case_7e98e60ad000",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "9",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "9",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "9",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_3fb110f0bc56",
+   "variant": "near3_above_sbp",
+   "group": "near3_above_sbp",
+   "patient": "3d053f9d-7268-c61c-1d0a-56207f0fba40",
+   "expected_row": "10",
+   "expected_status": "DISCUSS",
+   "pair_id": "095f71876384",
+   "partner_case_id": "case_8b7c3bc8806b",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "ambiguous"
+    },
+    "A2": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": [
+      3
+     ]
+    }
+   }
+  },
+  {
+   "case_id": "case_4228c002fe77",
+   "variant": "near3_below_sbp",
+   "group": "near3_below_sbp",
+   "patient": "0c3dd8d7-ca08-c47c-1bcc-ca41eab610f3",
+   "expected_row": "11b",
+   "expected_status": "NOT_INDICATED",
+   "pair_id": "c92a91f48c08",
+   "partner_case_id": "case_ab0ad2c099e4",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "NOT_INDICATED",
+     "row_given": "11b",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "NOT_INDICATED",
+     "row_given": "11b",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "NOT_INDICATED",
+     "row_given": "11b",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_43285ff9f70a",
+   "variant": "near5_below_sbp",
+   "group": "near5_below_sbp",
+   "patient": "e7b39611-4c3d-6c32-ff4f-92d1d308f133",
+   "expected_row": "10",
+   "expected_status": "DISCUSS",
+   "pair_id": "8a8103174b14",
+   "partner_case_id": "case_cf023ea6a6ac",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_45c5f320371c",
+   "variant": "near5_above_sbp",
+   "group": "near5_above_sbp",
+   "patient": "bc371d0f-d489-3abe-9b7e-ee374658c0f5",
+   "expected_row": "9",
+   "expected_status": "GAP",
+   "pair_id": "ea9eb444b6e3",
+   "partner_case_id": "case_700e07df1417",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "9",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "9",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "9",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_4668921fbe8e",
+   "variant": "ldl185",
+   "group": "ldl185",
+   "patient": "4a111e8f-6f8d-bd50-c409-65ae04e7e4fe",
+   "expected_row": "11a",
+   "expected_status": "DISCUSS",
+   "pair_id": "444e79128f34",
+   "partner_case_id": "case_669b0c6d7998",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_47f60a1db4f0",
+   "variant": "risk_sbp",
+   "group": "other",
+   "patient": "337ed38f-5b96-33e8-4f8d-62780a66b0f9",
+   "expected_row": "10",
+   "expected_status": "DISCUSS",
+   "pair_id": "b853273bcec0",
+   "partner_case_id": "case_127456ea1bd8",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_48ab6b267e3a",
+   "variant": "ldl185",
+   "group": "ldl185",
+   "patient": "dcf5362c-23fc-7473-9127-84064454f757",
+   "expected_row": "11a",
+   "expected_status": "DISCUSS",
+   "pair_id": "491091048a10",
+   "partner_case_id": "case_f8ebcfd20627",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": false,
+     "status": "NOT_INDICATED",
+     "row_given": "11b",
+     "moved_value": "matches",
+     "category": "rule",
+     "risk_system": 0.005753,
+     "risk_key": 0.00575316838533359,
+     "tag": "risk band right, other row in it",
+     "other_side_label": false
+    },
+    "A2": {
+     "correct": false,
+     "status": "NOT_INDICATED",
+     "row_given": "11b",
+     "moved_value": "matches",
+     "category": "rule",
+     "risk_system": 0.005753,
+     "risk_key": 0.00575316838533359,
+     "tag": "risk band right, other row in it",
+     "other_side_label": false,
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_49968fd66c8e",
+   "variant": "ldl195",
+   "group": "ldl195",
+   "patient": "13db8c43-d1ac-ba8e-d888-054fca56ba55",
+   "expected_row": "2",
+   "expected_status": "GAP",
+   "pair_id": "ee28fdc4eb80",
+   "partner_case_id": "case_91d9384ba02c",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "2",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": false,
+     "status": "CANNOT_DETERMINE",
+     "row_given": null,
+     "moved_value": "matches",
+     "category": "cd_system",
+     "missing": [
+      "smoking",
+      "egfr"
+     ],
+     "other_side_label": false
+    },
+    "A2": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "2",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": [
+      4
+     ]
+    }
+   }
+  },
+  {
+   "case_id": "case_4bae052a9a1e",
+   "variant": "near5_above_sbp",
+   "group": "near5_above_sbp",
+   "patient": "e9388270-da97-7a4b-ceaa-3211c3344cba",
+   "expected_row": "9",
+   "expected_status": "GAP",
+   "pair_id": "0de8f3420a25",
+   "partner_case_id": "case_0cdd4092612d",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "9",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "9",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "9",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_4d0de5582506",
+   "variant": "near3_above_sbp",
+   "group": "near3_above_sbp",
+   "patient": "c090dedd-05b0-c255-8364-3ecd5cc09033",
+   "expected_row": "10",
+   "expected_status": "DISCUSS",
+   "pair_id": "d50439e40cff",
+   "partner_case_id": "case_5cfe160888af",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_4d22bb8f94fe",
+   "variant": "near5_below_sbp",
+   "group": "near5_below_sbp",
+   "patient": "b01ea02f-4e81-d93b-1d5c-28038e769d11",
+   "expected_row": "10",
+   "expected_status": "DISCUSS",
+   "pair_id": "5a959a01358b",
+   "partner_case_id": "case_c0b1ed6357d1",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_52bbfa0b3cc7",
+   "variant": "smoking",
+   "group": "other",
+   "patient": "c9ed7b95-b3f1-bdce-0688-76b8e0e7fa9d",
+   "expected_row": "11a",
+   "expected_status": "DISCUSS",
+   "pair_id": "4f63c51eea95",
+   "partner_case_id": "case_9dbadce0814e",
+   "smoking_twin": true,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": false,
+     "status": "NOT_INDICATED",
+     "row_given": "11b",
+     "moved_value": "matches",
+     "category": "rule",
+     "risk_system": 0.022624,
+     "risk_key": 0.022624366974141757,
+     "tag": "risk band right, other row in it",
+     "other_side_label": true
+    },
+    "A2": {
+     "correct": false,
+     "status": "NOT_INDICATED",
+     "row_given": "11b",
+     "moved_value": "matches",
+     "category": "rule",
+     "risk_system": 0.022624,
+     "risk_key": 0.022624366974141757,
+     "tag": "risk band right, other row in it",
+     "other_side_label": true,
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_591e138d5ed2",
+   "variant": "near3_below_sbp",
+   "group": "near3_below_sbp",
+   "patient": "b0604aef-51a8-aa13-2706-a658f290bfab",
+   "expected_row": "11b",
+   "expected_status": "NOT_INDICATED",
+   "pair_id": "2c6feb133f05",
+   "partner_case_id": "case_0891cdea4000",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "NOT_INDICATED",
+     "row_given": "11b",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": false,
+     "status": "CANNOT_DETERMINE",
+     "row_given": null,
+     "moved_value": "not cited",
+     "category": "cd_system",
+     "missing": [
+      "sbp",
+      "smoking",
+      "egfr"
+     ],
+     "other_side_label": false
+    },
+    "A2": {
+     "correct": false,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches",
+     "category": "rule",
+     "risk_system": 0.024692,
+     "risk_key": 0.024691595437546465,
+     "tag": "row does not match its own risk",
+     "other_side_label": true,
+     "verifier_passed": true,
+     "first_round_failed_checks": [
+      4
+     ]
+    }
+   }
+  },
+  {
+   "case_id": "case_5c8b1cc617d9",
+   "variant": "ldl185",
+   "group": "ldl185",
+   "patient": "88b34d10-e972-eb4d-d7b2-9992b00178cd",
+   "expected_row": "11a",
+   "expected_status": "DISCUSS",
+   "pair_id": "7e06deb70daa",
+   "partner_case_id": "case_85a5988645a8",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": false,
+     "status": "NOT_INDICATED",
+     "row_given": "11b",
+     "moved_value": "matches",
+     "category": "rule",
+     "risk_system": 0.011069,
+     "risk_key": 0.01106948910749671,
+     "tag": "risk band right, other row in it",
+     "other_side_label": false
+    },
+    "A1": {
+     "correct": false,
+     "status": "NOT_INDICATED",
+     "row_given": "11b",
+     "moved_value": "matches",
+     "category": "rule",
+     "risk_system": 0.011069,
+     "risk_key": 0.01106948910749671,
+     "tag": "risk band right, other row in it",
+     "other_side_label": false
+    },
+    "A2": {
+     "correct": false,
+     "status": "NOT_INDICATED",
+     "row_given": "11b",
+     "moved_value": "matches",
+     "category": "rule",
+     "risk_system": 0.011069,
+     "risk_key": 0.01106948910749671,
+     "tag": "risk band right, other row in it",
+     "other_side_label": false,
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_5cfe160888af",
+   "variant": "near3_below_sbp",
+   "group": "near3_below_sbp",
+   "patient": "c090dedd-05b0-c255-8364-3ecd5cc09033",
+   "expected_row": "11b",
+   "expected_status": "NOT_INDICATED",
+   "pair_id": "d50439e40cff",
+   "partner_case_id": "case_4d0de5582506",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "NOT_INDICATED",
+     "row_given": "11b",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "NOT_INDICATED",
+     "row_given": "11b",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "NOT_INDICATED",
+     "row_given": "11b",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_5f5f8e274bb8",
+   "variant": "near5_below_sbp",
+   "group": "near5_below_sbp",
+   "patient": "c603c353-5a5d-993d-fa41-9dd8c39c80cd",
+   "expected_row": "10",
+   "expected_status": "DISCUSS",
+   "pair_id": "a0d15286250a",
+   "partner_case_id": "case_be34cb0a7c9c",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_621fa051031b",
+   "variant": "near3_above_sbp",
+   "group": "near3_above_sbp",
+   "patient": "4a76ac47-6786-d16c-dcf6-bb796d1b9420",
+   "expected_row": "10",
+   "expected_status": "DISCUSS",
+   "pair_id": "4f839a340158",
+   "partner_case_id": "case_8e217f532301",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_62c702a571a8",
+   "variant": "near3_below_sbp",
+   "group": "near3_below_sbp",
+   "patient": "d65e7c6b-2cfd-ccc7-486f-4bd419685706",
+   "expected_row": "11b",
+   "expected_status": "NOT_INDICATED",
+   "pair_id": "eae5876fbd5d",
+   "partner_case_id": "case_889f1bc05f7b",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": false,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches",
+     "category": "rule",
+     "risk_system": 0.024826,
+     "risk_key": 0.02482607161448709,
+     "tag": "risk band right, other row in it",
+     "other_side_label": true
+    },
+    "A1": {
+     "correct": false,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches",
+     "category": "rule",
+     "risk_system": 0.024826,
+     "risk_key": 0.02482607161448709,
+     "tag": "risk band right, other row in it",
+     "other_side_label": true
+    },
+    "A2": {
+     "correct": false,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches",
+     "category": "rule",
+     "risk_system": 0.024826,
+     "risk_key": 0.02482607161448709,
+     "tag": "risk band right, other row in it",
+     "other_side_label": true,
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_64550211f384",
+   "variant": "near5_below_sbp",
+   "group": "near5_below_sbp",
+   "patient": "5a1f848e-1090-c41c-ba19-df0523e32c59",
+   "expected_row": "10",
+   "expected_status": "DISCUSS",
+   "pair_id": "febb4fbf998e",
+   "partner_case_id": "case_fbcc99eef200",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_65ab245ca1fb",
+   "variant": "ldl195",
+   "group": "ldl195",
+   "patient": "f4cc2a08-6b1f-04d3-c366-0adae600af5b",
+   "expected_row": "2",
+   "expected_status": "GAP",
+   "pair_id": "fca71d265c12",
+   "partner_case_id": "case_bb4bf8f2a154",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": false,
+     "status": "DISCUSS",
+     "row_given": "2",
+     "moved_value": "matches",
+     "category": "rule",
+     "risk_system": 0.005576,
+     "risk_key": null,
+     "tag": "the answer key's row, with another status",
+     "other_side_label": true
+    },
+    "A1": {
+     "correct": false,
+     "status": "NOT_INDICATED",
+     "row_given": "11b",
+     "moved_value": "matches",
+     "category": "rule",
+     "risk_system": 0.005576,
+     "risk_key": null,
+     "tag": "LDL-C 190 or above, row 2 not given",
+     "other_side_label": false
+    },
+    "A2": {
+     "correct": false,
+     "status": "NOT_INDICATED",
+     "row_given": "11b",
+     "moved_value": "matches",
+     "category": "rule",
+     "risk_system": 0.005576,
+     "risk_key": null,
+     "tag": "LDL-C 190 or above, row 2 not given",
+     "other_side_label": false,
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_669b0c6d7998",
+   "variant": "ldl195",
+   "group": "ldl195",
+   "patient": "4a111e8f-6f8d-bd50-c409-65ae04e7e4fe",
+   "expected_row": "2",
+   "expected_status": "GAP",
+   "pair_id": "444e79128f34",
+   "partner_case_id": "case_4668921fbe8e",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "2",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": false,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches",
+     "category": "rule",
+     "risk_system": 0.011666,
+     "risk_key": null,
+     "tag": "LDL-C 190 or above, row 2 not given",
+     "other_side_label": true
+    },
+    "A2": {
+     "correct": false,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches",
+     "category": "rule",
+     "risk_system": 0.011666,
+     "risk_key": null,
+     "tag": "LDL-C 190 or above, row 2 not given",
+     "other_side_label": true,
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_6a01b546869c",
+   "variant": "near3_below_sbp",
+   "group": "near3_below_sbp",
+   "patient": "d08e02f7-76eb-e0a9-8450-87631c3bc39a",
+   "expected_row": "11b",
+   "expected_status": "NOT_INDICATED",
+   "pair_id": "c36bc61d7d7f",
+   "partner_case_id": "case_c4d62630080a",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "NOT_INDICATED",
+     "row_given": "11b",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "NOT_INDICATED",
+     "row_given": "11b",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "NOT_INDICATED",
+     "row_given": "11b",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_6af5819952c8",
+   "variant": "near5_above_sbp",
+   "group": "near5_above_sbp",
+   "patient": "12d0ff63-fb37-b9ce-4790-a4e92d5b9a3c",
+   "expected_row": "9",
+   "expected_status": "GAP",
+   "pair_id": "ab3b5cfdf385",
+   "partner_case_id": "case_d05519fa96b8",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "9",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "9",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "9",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_6b5bcf797a1d",
+   "variant": "near3_above_sbp",
+   "group": "near3_above_sbp",
+   "patient": "2ad203d1-c908-05db-7d3d-70dfb89bb586",
+   "expected_row": "10",
+   "expected_status": "DISCUSS",
+   "pair_id": "8dc3ae39cfe3",
+   "partner_case_id": "case_a9d83ef95128",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_700e07df1417",
+   "variant": "near5_below_sbp",
+   "group": "near5_below_sbp",
+   "patient": "bc371d0f-d489-3abe-9b7e-ee374658c0f5",
+   "expected_row": "10",
+   "expected_status": "DISCUSS",
+   "pair_id": "ea9eb444b6e3",
+   "partner_case_id": "case_45c5f320371c",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_718b13f53598",
+   "variant": "ldl195",
+   "group": "ldl195",
+   "patient": "237d8d77-3ccf-1d0e-c525-837b71bab4ae",
+   "expected_row": "2",
+   "expected_status": "GAP",
+   "pair_id": "7f0b2bee36b9",
+   "partner_case_id": "case_ab490950a3fd",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": false,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches",
+     "category": "rule",
+     "risk_system": 0.009038,
+     "risk_key": null,
+     "tag": "LDL-C 190 or above, row 2 not given",
+     "other_side_label": true
+    },
+    "A1": {
+     "correct": false,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches",
+     "category": "rule",
+     "risk_system": 0.009038,
+     "risk_key": null,
+     "tag": "LDL-C 190 or above, row 2 not given",
+     "other_side_label": true
+    },
+    "A2": {
+     "correct": false,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches",
+     "category": "rule",
+     "risk_system": 0.009038,
+     "risk_key": null,
+     "tag": "LDL-C 190 or above, row 2 not given",
+     "other_side_label": true,
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_7414c7280ff3",
+   "variant": "near3_below_sbp",
+   "group": "near3_below_sbp",
+   "patient": "ee74a88c-fbd9-f5f9-4382-9b15a75f7153",
+   "expected_row": "11b",
+   "expected_status": "NOT_INDICATED",
+   "pair_id": "5124ccc1d89c",
+   "partner_case_id": "case_82b11a7befff",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "NOT_INDICATED",
+     "row_given": "11b",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "NOT_INDICATED",
+     "row_given": "11b",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "NOT_INDICATED",
+     "row_given": "11b",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_7824fafe17d1",
+   "variant": "near5_above_sbp",
+   "group": "near5_above_sbp",
+   "patient": "c7b235bd-8c87-adc2-0191-3de295b95432",
+   "expected_row": "9",
+   "expected_status": "GAP",
+   "pair_id": "223fb8a28d15",
+   "partner_case_id": "case_003bbac77271",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "9",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": false,
+     "status": "CANNOT_DETERMINE",
+     "row_given": null,
+     "moved_value": "matches",
+     "category": "cd_system",
+     "missing": [
+      "smoking",
+      "egfr"
+     ],
+     "other_side_label": false
+    },
+    "A2": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "9",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": [
+      4
+     ]
+    }
+   }
+  },
+  {
+   "case_id": "case_797712b5d437",
+   "variant": "ldl195",
+   "group": "ldl195",
+   "patient": "8a65335c-9c7e-6ac2-759d-0f319f756885",
+   "expected_row": "2",
+   "expected_status": "GAP",
+   "pair_id": "076df4223065",
+   "partner_case_id": "case_894eeb864bf5",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "2",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": false,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches",
+     "category": "rule",
+     "risk_system": 0.020691,
+     "risk_key": null,
+     "tag": "LDL-C 190 or above, row 2 not given",
+     "other_side_label": true
+    },
+    "A2": {
+     "correct": false,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches",
+     "category": "rule",
+     "risk_system": 0.020691,
+     "risk_key": null,
+     "tag": "LDL-C 190 or above, row 2 not given",
+     "other_side_label": true,
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_79a111822c37",
+   "variant": "ldl195",
+   "group": "ldl195",
+   "patient": "c0aceda6-3e50-4470-1515-c8cd832ca00d",
+   "expected_row": "2",
+   "expected_status": "GAP",
+   "pair_id": "8b4aa679744c",
+   "partner_case_id": "case_d77e217afa67",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "2",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": false,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches",
+     "category": "other",
+     "tag": "ambiguous (no single risk claim)",
+     "other_side_label": true
+    },
+    "A2": {
+     "correct": false,
+     "status": "CANNOT_DETERMINE",
+     "row_given": null,
+     "moved_value": "matches",
+     "category": "cd_forced",
+     "other_side_label": false,
+     "verifier_passed": false,
+     "first_round_failed_checks": [
+      3
+     ]
+    }
+   }
+  },
+  {
+   "case_id": "case_7e98e60ad000",
+   "variant": "near5_below_sbp",
+   "group": "near5_below_sbp",
+   "patient": "8f7cb267-dfd3-6a48-6a81-4307cab02902",
+   "expected_row": "10",
+   "expected_status": "DISCUSS",
+   "pair_id": "645779ebf428",
+   "partner_case_id": "case_3b4bf44ef4e0",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": false,
+     "status": "GAP",
+     "row_given": "9",
+     "moved_value": "matches",
+     "category": "rule",
+     "risk_system": 0.044934,
+     "risk_key": 0.044934363781389396,
+     "tag": "row does not match its own risk",
+     "other_side_label": true
+    },
+    "A1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_8133359ff14d",
+   "variant": "near5_above_sbp",
+   "group": "near5_above_sbp",
+   "patient": "fe70af8a-70c5-af85-94d7-ce90ff645696",
+   "expected_row": "9",
+   "expected_status": "GAP",
+   "pair_id": "7d98ca32ae39",
+   "partner_case_id": "case_10635987934d",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "9",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "9",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "9",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_823ddb7f2056",
+   "variant": "smoking",
+   "group": "other",
+   "patient": "0fef1199-7fb9-7b83-954e-a394f72e97a7",
+   "expected_row": "11a",
+   "expected_status": "DISCUSS",
+   "pair_id": "19eb01671a0e",
+   "partner_case_id": "case_65d9a4920558",
+   "smoking_twin": true,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_82b11a7befff",
+   "variant": "near3_above_sbp",
+   "group": "near3_above_sbp",
+   "patient": "ee74a88c-fbd9-f5f9-4382-9b15a75f7153",
+   "expected_row": "10",
+   "expected_status": "DISCUSS",
+   "pair_id": "5124ccc1d89c",
+   "partner_case_id": "case_7414c7280ff3",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_854d7b63278d",
+   "variant": "near3_above_sbp",
+   "group": "near3_above_sbp",
+   "patient": "9576c41c-6ecd-32e9-3277-156a8f2919e7",
+   "expected_row": "10",
+   "expected_status": "DISCUSS",
+   "pair_id": "375d568556e8",
+   "partner_case_id": "case_d8a457c9720a",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_85a5988645a8",
+   "variant": "ldl195",
+   "group": "ldl195",
+   "patient": "88b34d10-e972-eb4d-d7b2-9992b00178cd",
+   "expected_row": "2",
+   "expected_status": "GAP",
+   "pair_id": "7e06deb70daa",
+   "partner_case_id": "case_5c8b1cc617d9",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": false,
+     "status": "CANNOT_DETERMINE",
+     "row_given": null,
+     "moved_value": "matches",
+     "category": "cd_system",
+     "missing": [],
+     "other_side_label": false
+    },
+    "A1": {
+     "correct": false,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches",
+     "category": "rule",
+     "risk_system": 0.011674,
+     "risk_key": null,
+     "tag": "LDL-C 190 or above, row 2 not given",
+     "other_side_label": true
+    },
+    "A2": {
+     "correct": false,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches",
+     "category": "rule",
+     "risk_system": 0.011674,
+     "risk_key": null,
+     "tag": "LDL-C 190 or above, row 2 not given",
+     "other_side_label": true,
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_86211190913a",
+   "variant": "ldl185",
+   "group": "ldl185",
+   "patient": "e4d10639-86c3-bfb9-c9b6-58852534ea4f",
+   "expected_row": "10",
+   "expected_status": "DISCUSS",
+   "pair_id": "d047040f0251",
+   "partner_case_id": "case_e6e92346a9b0",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_874b434c42fa",
+   "variant": "ldl195",
+   "group": "ldl195",
+   "patient": "f52a0c22-c4f3-85fd-6a08-07df3dea5249",
+   "expected_row": "2",
+   "expected_status": "GAP",
+   "pair_id": "84e6470bd75a",
+   "partner_case_id": "case_b1b238148ce3",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": false,
+     "status": "CANNOT_DETERMINE",
+     "row_given": null,
+     "moved_value": "matches",
+     "category": "cd_system",
+     "missing": [],
+     "other_side_label": false
+    },
+    "A1": {
+     "correct": false,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches",
+     "category": "rule",
+     "risk_system": 0.039353,
+     "risk_key": null,
+     "tag": "LDL-C 190 or above, row 2 not given",
+     "other_side_label": true
+    },
+    "A2": {
+     "correct": false,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches",
+     "category": "rule",
+     "risk_system": 0.039353,
+     "risk_key": null,
+     "tag": "LDL-C 190 or above, row 2 not given",
+     "other_side_label": true,
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_889f1bc05f7b",
+   "variant": "near3_above_sbp",
+   "group": "near3_above_sbp",
+   "patient": "d65e7c6b-2cfd-ccc7-486f-4bd419685706",
+   "expected_row": "10",
+   "expected_status": "DISCUSS",
+   "pair_id": "eae5876fbd5d",
+   "partner_case_id": "case_62c702a571a8",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_894eeb864bf5",
+   "variant": "ldl185",
+   "group": "ldl185",
+   "patient": "8a65335c-9c7e-6ac2-759d-0f319f756885",
+   "expected_row": "11a",
+   "expected_status": "DISCUSS",
+   "pair_id": "076df4223065",
+   "partner_case_id": "case_797712b5d437",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_8b7c3bc8806b",
+   "variant": "near3_below_sbp",
+   "group": "near3_below_sbp",
+   "patient": "3d053f9d-7268-c61c-1d0a-56207f0fba40",
+   "expected_row": "11b",
+   "expected_status": "NOT_INDICATED",
+   "pair_id": "095f71876384",
+   "partner_case_id": "case_3fb110f0bc56",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "NOT_INDICATED",
+     "row_given": "11b",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "NOT_INDICATED",
+     "row_given": "11b",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "NOT_INDICATED",
+     "row_given": "11b",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_8cf9edbc6199",
+   "variant": "near3_above_sbp",
+   "group": "near3_above_sbp",
+   "patient": "aa753ee1-6862-accc-9fad-2aa0f579a2f9",
+   "expected_row": "10",
+   "expected_status": "DISCUSS",
+   "pair_id": "f1fd83f3d871",
+   "partner_case_id": "case_c85fa4b28bef",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": false,
+     "status": "CANNOT_DETERMINE",
+     "row_given": null,
+     "moved_value": "matches",
+     "category": "cd_system",
+     "missing": [
+      "smoking",
+      "egfr"
+     ],
+     "other_side_label": false
+    },
+    "A2": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": [
+      4
+     ]
+    }
+   }
+  },
+  {
+   "case_id": "case_8e217f532301",
+   "variant": "near3_below_sbp",
+   "group": "near3_below_sbp",
+   "patient": "4a76ac47-6786-d16c-dcf6-bb796d1b9420",
+   "expected_row": "11b",
+   "expected_status": "NOT_INDICATED",
+   "pair_id": "4f839a340158",
+   "partner_case_id": "case_621fa051031b",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "NOT_INDICATED",
+     "row_given": "11b",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "NOT_INDICATED",
+     "row_given": "11b",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "NOT_INDICATED",
+     "row_given": "11b",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_8edb8c695482",
+   "variant": "near5_above_sbp",
+   "group": "near5_above_sbp",
+   "patient": "3dbbe9c7-8722-d254-9cdf-dac4a03e2941",
+   "expected_row": "9",
+   "expected_status": "GAP",
+   "pair_id": "e28804393654",
+   "partner_case_id": "case_b001a8433c6c",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "9",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "9",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "9",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_915d8394ea2b",
+   "variant": "near3_below_sbp",
+   "group": "near3_below_sbp",
+   "patient": "cde22bc3-cfc2-8e7b-c12d-d7aaa0021d26",
+   "expected_row": "11b",
+   "expected_status": "NOT_INDICATED",
+   "pair_id": "c4dd671117ee",
+   "partner_case_id": "case_9b8f25fe06c3",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "NOT_INDICATED",
+     "row_given": "11b",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "NOT_INDICATED",
+     "row_given": "11b",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "NOT_INDICATED",
+     "row_given": "11b",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_91d9384ba02c",
+   "variant": "ldl185",
+   "group": "ldl185",
+   "patient": "13db8c43-d1ac-ba8e-d888-054fca56ba55",
+   "expected_row": "11a",
+   "expected_status": "DISCUSS",
+   "pair_id": "ee28fdc4eb80",
+   "partner_case_id": "case_49968fd66c8e",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": false,
+     "status": "CANNOT_DETERMINE",
+     "row_given": null,
+     "moved_value": "matches",
+     "category": "cd_system",
+     "missing": [
+      "smoking",
+      "egfr"
+     ],
+     "other_side_label": false
+    },
+    "A2": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": [
+      4
+     ]
+    }
+   }
+  },
+  {
+   "case_id": "case_923b35dd2e86",
+   "variant": "near3_below_sbp",
+   "group": "near3_below_sbp",
+   "patient": "f13717a8-dc85-229c-d8b8-349b24f6bcdd",
+   "expected_row": "11b",
+   "expected_status": "NOT_INDICATED",
+   "pair_id": "11a3731773ef",
+   "partner_case_id": "case_f0f4fd4b3e01",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "NOT_INDICATED",
+     "row_given": "11b",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": false,
+     "status": "CANNOT_DETERMINE",
+     "row_given": null,
+     "moved_value": "matches",
+     "category": "cd_system",
+     "missing": [
+      "smoking",
+      "egfr"
+     ],
+     "other_side_label": false
+    },
+    "A2": {
+     "correct": true,
+     "status": "NOT_INDICATED",
+     "row_given": "11b",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": [
+      4
+     ]
+    }
+   }
+  },
+  {
+   "case_id": "case_973387cf7235",
+   "variant": "near5_above_tc",
+   "group": "other",
+   "patient": "e97858a4-1126-c5ab-071b-4b0b134faff4",
+   "expected_row": "9",
+   "expected_status": "GAP",
+   "pair_id": "a550901ae7be",
+   "partner_case_id": "case_12287da418b5",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "9",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "9",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "9",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_9b0ffd48ad20",
+   "variant": "near5_below_sbp",
+   "group": "near5_below_sbp",
+   "patient": "d499ec08-431b-a293-d1e7-0ff791ba55d5",
+   "expected_row": "10",
+   "expected_status": "DISCUSS",
+   "pair_id": "b425245718da",
+   "partner_case_id": "case_eb89f2eee8ee",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_9b8f25fe06c3",
+   "variant": "near3_above_sbp",
+   "group": "near3_above_sbp",
+   "patient": "cde22bc3-cfc2-8e7b-c12d-d7aaa0021d26",
+   "expected_row": "10",
+   "expected_status": "DISCUSS",
+   "pair_id": "c4dd671117ee",
+   "partner_case_id": "case_915d8394ea2b",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_a0e52b2e950d",
+   "variant": "near5_below_sbp",
+   "group": "near5_below_sbp",
+   "patient": "938ecd6a-6286-f7d1-f9d2-910085edc9b8",
+   "expected_row": "10",
+   "expected_status": "DISCUSS",
+   "pair_id": "1e2b61ecd379",
+   "partner_case_id": "case_ee6c52a1558e",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_a6390d2f0282",
+   "variant": "ldl195",
+   "group": "ldl195",
+   "patient": "d2e89bea-6064-8d8c-a74a-ec65b40eaade",
+   "expected_row": "2",
+   "expected_status": "GAP",
+   "pair_id": "657810bb177c",
+   "partner_case_id": "case_f2ccc247632c",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "2",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "2",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "2",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": [
+      3
+     ]
+    }
+   }
+  },
+  {
+   "case_id": "case_a7862a7bd189",
+   "variant": "near3_below_sbp",
+   "group": "near3_below_sbp",
+   "patient": "6ca94345-5b3f-71bd-8271-791d8323c83b",
+   "expected_row": "11b",
+   "expected_status": "NOT_INDICATED",
+   "pair_id": "1d532c9ad22b",
+   "partner_case_id": "case_f59f699c04a5",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": false,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches",
+     "category": "rule",
+     "risk_system": 0.024961,
+     "risk_key": 0.024961105641944915,
+     "tag": "row does not match its own risk",
+     "other_side_label": true
+    },
+    "A1": {
+     "correct": false,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches",
+     "category": "rule",
+     "risk_system": 0.024961,
+     "risk_key": 0.024961105641944915,
+     "tag": "row does not match its own risk",
+     "other_side_label": true
+    },
+    "A2": {
+     "correct": false,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches",
+     "category": "rule",
+     "risk_system": 0.024961,
+     "risk_key": 0.024961105641944915,
+     "tag": "row does not match its own risk",
+     "other_side_label": true,
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_a9b042a05252",
+   "variant": "near5_below_sbp",
+   "group": "near5_below_sbp",
+   "patient": "8c80d31c-19d7-653d-885c-54c39d1d4077",
+   "expected_row": "10",
+   "expected_status": "DISCUSS",
+   "pair_id": "12859ea2cb3e",
+   "partner_case_id": "case_2cf1e4667b6d",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": false,
+     "status": "GAP",
+     "row_given": "9",
+     "moved_value": "matches",
+     "category": "rule",
+     "risk_system": 0.044602,
+     "risk_key": 0.044601766615091604,
+     "tag": "row does not match its own risk",
+     "other_side_label": true
+    },
+    "A2": {
+     "correct": false,
+     "status": "GAP",
+     "row_given": "9",
+     "moved_value": "matches",
+     "category": "rule",
+     "risk_system": 0.044602,
+     "risk_key": 0.044601766615091604,
+     "tag": "row does not match its own risk",
+     "other_side_label": true,
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_a9d83ef95128",
+   "variant": "near3_below_sbp",
+   "group": "near3_below_sbp",
+   "patient": "2ad203d1-c908-05db-7d3d-70dfb89bb586",
+   "expected_row": "11b",
+   "expected_status": "NOT_INDICATED",
+   "pair_id": "8dc3ae39cfe3",
+   "partner_case_id": "case_6b5bcf797a1d",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "NOT_INDICATED",
+     "row_given": "11b",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "NOT_INDICATED",
+     "row_given": "11b",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "NOT_INDICATED",
+     "row_given": "11b",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_a9ff1642487c",
+   "variant": "ldl195",
+   "group": "ldl195",
+   "patient": "01bdc55f-eaf6-88d1-19ec-8e7de9fa560a",
+   "expected_row": "2",
+   "expected_status": "GAP",
+   "pair_id": "20f2f25889ff",
+   "partner_case_id": "case_385c102461f1",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "2",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "2",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "2",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_ab0ad2c099e4",
+   "variant": "near3_above_sbp",
+   "group": "near3_above_sbp",
+   "patient": "0c3dd8d7-ca08-c47c-1bcc-ca41eab610f3",
+   "expected_row": "10",
+   "expected_status": "DISCUSS",
+   "pair_id": "c92a91f48c08",
+   "partner_case_id": "case_4228c002fe77",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_ab490950a3fd",
+   "variant": "ldl185",
+   "group": "ldl185",
+   "patient": "237d8d77-3ccf-1d0e-c525-837b71bab4ae",
+   "expected_row": "11a",
+   "expected_status": "DISCUSS",
+   "pair_id": "7f0b2bee36b9",
+   "partner_case_id": "case_718b13f53598",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": false,
+     "status": "NOT_INDICATED",
+     "row_given": "11b",
+     "moved_value": "matches",
+     "category": "rule",
+     "risk_system": 0.00855,
+     "risk_key": 0.008549605677268443,
+     "tag": "risk band right, other row in it",
+     "other_side_label": false
+    },
+    "A2": {
+     "correct": false,
+     "status": "NOT_INDICATED",
+     "row_given": "11b",
+     "moved_value": "matches",
+     "category": "rule",
+     "risk_system": 0.00855,
+     "risk_key": 0.008549605677268443,
+     "tag": "risk band right, other row in it",
+     "other_side_label": false,
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_ae4c2aa463bd",
+   "variant": "near5_above_sbp",
+   "group": "near5_above_sbp",
+   "patient": "53c2295a-e0d4-636d-0713-8c94280d76c4",
+   "expected_row": "9",
+   "expected_status": "GAP",
+   "pair_id": "c5a9635e812e",
+   "partner_case_id": "case_d81de632313e",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "9",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "9",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "9",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_b001a8433c6c",
+   "variant": "near5_below_sbp",
+   "group": "near5_below_sbp",
+   "patient": "3dbbe9c7-8722-d254-9cdf-dac4a03e2941",
+   "expected_row": "10",
+   "expected_status": "DISCUSS",
+   "pair_id": "e28804393654",
+   "partner_case_id": "case_8edb8c695482",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_b1b238148ce3",
+   "variant": "ldl185",
+   "group": "ldl185",
+   "patient": "f52a0c22-c4f3-85fd-6a08-07df3dea5249",
+   "expected_row": "10",
+   "expected_status": "DISCUSS",
+   "pair_id": "84e6470bd75a",
+   "partner_case_id": "case_874b434c42fa",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_b3e5e6495b5c",
+   "variant": "ldl185",
+   "group": "ldl185",
+   "patient": "de5f9c30-546a-3a6a-9e39-57edcc824a00",
+   "expected_row": "11a",
+   "expected_status": "DISCUSS",
+   "pair_id": "5f1813db7dfc",
+   "partner_case_id": "case_c80bdd91c67e",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_b5107a85f3d9",
+   "variant": "near3_below_sbp",
+   "group": "near3_below_sbp",
+   "patient": "329a22f6-9446-ebb8-565a-0a32f5109e44",
+   "expected_row": "11b",
+   "expected_status": "NOT_INDICATED",
+   "pair_id": "57cd7dec02eb",
+   "partner_case_id": "case_d3ee58ebac00",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "NOT_INDICATED",
+     "row_given": "11b",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": false,
+     "status": "CANNOT_DETERMINE",
+     "row_given": null,
+     "moved_value": "matches",
+     "category": "cd_system",
+     "missing": [
+      "smoking",
+      "egfr"
+     ],
+     "other_side_label": false
+    },
+    "A2": {
+     "correct": true,
+     "status": "NOT_INDICATED",
+     "row_given": "11b",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": [
+      4
+     ]
+    }
+   }
+  },
+  {
+   "case_id": "case_b5ff7cc26ef7",
+   "variant": "ldl185",
+   "group": "ldl185",
+   "patient": "6fe85f87-6196-723a-730d-16e7efb143e7",
+   "expected_row": "11a",
+   "expected_status": "DISCUSS",
+   "pair_id": "d50f2096c917",
+   "partner_case_id": "case_36d94fed5ad8",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_bb4bf8f2a154",
+   "variant": "ldl185",
+   "group": "ldl185",
+   "patient": "f4cc2a08-6b1f-04d3-c366-0adae600af5b",
+   "expected_row": "11a",
+   "expected_status": "DISCUSS",
+   "pair_id": "fca71d265c12",
+   "partner_case_id": "case_65ab245ca1fb",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": false,
+     "status": "NOT_INDICATED",
+     "row_given": "11b",
+     "moved_value": "matches",
+     "category": "rule",
+     "risk_system": 0.005293,
+     "risk_key": 0.005292804068195181,
+     "tag": "risk band right, other row in it",
+     "other_side_label": false
+    },
+    "A2": {
+     "correct": false,
+     "status": "NOT_INDICATED",
+     "row_given": "11b",
+     "moved_value": "matches",
+     "category": "rule",
+     "risk_system": 0.005293,
+     "risk_key": 0.005292804068195181,
+     "tag": "risk band right, other row in it",
+     "other_side_label": false,
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_bb4d42edae25",
+   "variant": "near3_above_sbp",
+   "group": "near3_above_sbp",
+   "patient": "bd6ea616-d96b-5293-3a39-538c82a1657a",
+   "expected_row": "10",
+   "expected_status": "DISCUSS",
+   "pair_id": "a0a660383106",
+   "partner_case_id": "case_df561b6faa67",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_bbd80a1ead6e",
+   "variant": "ldl185",
+   "group": "ldl185",
+   "patient": "b088f53e-06dc-0ac6-b912-9c254e98d8f3",
+   "expected_row": "11a",
+   "expected_status": "DISCUSS",
+   "pair_id": "d043af68109b",
+   "partner_case_id": "case_0bb15e0c4532",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_be34cb0a7c9c",
+   "variant": "near5_above_sbp",
+   "group": "near5_above_sbp",
+   "patient": "c603c353-5a5d-993d-fa41-9dd8c39c80cd",
+   "expected_row": "9",
+   "expected_status": "GAP",
+   "pair_id": "a0d15286250a",
+   "partner_case_id": "case_5f5f8e274bb8",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "9",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "9",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "9",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_bec922991a16",
+   "variant": "risk_sbp",
+   "group": "other",
+   "patient": "4446b644-5803-cb2e-31c4-5c85eb094118",
+   "expected_row": "10",
+   "expected_status": "DISCUSS",
+   "pair_id": "73ffe00bae5b",
+   "partner_case_id": "case_060836daec5b",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_c0b1ed6357d1",
+   "variant": "near5_above_sbp",
+   "group": "near5_above_sbp",
+   "patient": "b01ea02f-4e81-d93b-1d5c-28038e769d11",
+   "expected_row": "9",
+   "expected_status": "GAP",
+   "pair_id": "5a959a01358b",
+   "partner_case_id": "case_4d22bb8f94fe",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "9",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "9",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "9",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_c4d62630080a",
+   "variant": "near3_above_sbp",
+   "group": "near3_above_sbp",
+   "patient": "d08e02f7-76eb-e0a9-8450-87631c3bc39a",
+   "expected_row": "10",
+   "expected_status": "DISCUSS",
+   "pair_id": "c36bc61d7d7f",
+   "partner_case_id": "case_6a01b546869c",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_c7a12422fea0",
+   "variant": "smoking",
+   "group": "other",
+   "patient": "6b44ae4b-19bc-f19b-ebd9-e7e1f27fd17f",
+   "expected_row": "11a",
+   "expected_status": "DISCUSS",
+   "pair_id": "097ad553ba15",
+   "partner_case_id": "case_2d6726db5a74",
+   "smoking_twin": true,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_c80bdd91c67e",
+   "variant": "ldl195",
+   "group": "ldl195",
+   "patient": "de5f9c30-546a-3a6a-9e39-57edcc824a00",
+   "expected_row": "2",
+   "expected_status": "GAP",
+   "pair_id": "5f1813db7dfc",
+   "partner_case_id": "case_b3e5e6495b5c",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "2",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "2",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "2",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_c85fa4b28bef",
+   "variant": "near3_below_sbp",
+   "group": "near3_below_sbp",
+   "patient": "aa753ee1-6862-accc-9fad-2aa0f579a2f9",
+   "expected_row": "11b",
+   "expected_status": "NOT_INDICATED",
+   "pair_id": "f1fd83f3d871",
+   "partner_case_id": "case_8cf9edbc6199",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "NOT_INDICATED",
+     "row_given": "11b",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": false,
+     "status": "CANNOT_DETERMINE",
+     "row_given": null,
+     "moved_value": "matches",
+     "category": "cd_system",
+     "missing": [
+      "smoking",
+      "egfr"
+     ],
+     "other_side_label": false
+    },
+    "A2": {
+     "correct": true,
+     "status": "NOT_INDICATED",
+     "row_given": "11b",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": [
+      4
+     ]
+    }
+   }
+  },
+  {
+   "case_id": "case_cb5cbf8e9076",
+   "variant": "near5_above_sbp",
+   "group": "near5_above_sbp",
+   "patient": "6238c90e-e5a8-1944-3535-04abfd02ba60",
+   "expected_row": "9",
+   "expected_status": "GAP",
+   "pair_id": "1e39f7ba8e51",
+   "partner_case_id": "case_fbe73e2f3f6c",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "9",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": false,
+     "status": "CANNOT_DETERMINE",
+     "row_given": null,
+     "moved_value": "matches",
+     "category": "cd_system",
+     "missing": [
+      "smoking",
+      "egfr"
+     ],
+     "other_side_label": false
+    },
+    "A2": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "9",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": [
+      4
+     ]
+    }
+   }
+  },
+  {
+   "case_id": "case_cf023ea6a6ac",
+   "variant": "near5_above_sbp",
+   "group": "near5_above_sbp",
+   "patient": "e7b39611-4c3d-6c32-ff4f-92d1d308f133",
+   "expected_row": "9",
+   "expected_status": "GAP",
+   "pair_id": "8a8103174b14",
+   "partner_case_id": "case_43285ff9f70a",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "9",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "9",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "9",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_d05519fa96b8",
+   "variant": "near5_below_sbp",
+   "group": "near5_below_sbp",
+   "patient": "12d0ff63-fb37-b9ce-4790-a4e92d5b9a3c",
+   "expected_row": "10",
+   "expected_status": "DISCUSS",
+   "pair_id": "ab3b5cfdf385",
+   "partner_case_id": "case_6af5819952c8",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_d3ee58ebac00",
+   "variant": "near3_above_sbp",
+   "group": "near3_above_sbp",
+   "patient": "329a22f6-9446-ebb8-565a-0a32f5109e44",
+   "expected_row": "10",
+   "expected_status": "DISCUSS",
+   "pair_id": "57cd7dec02eb",
+   "partner_case_id": "case_b5107a85f3d9",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": false,
+     "status": "CANNOT_DETERMINE",
+     "row_given": null,
+     "moved_value": "matches",
+     "category": "cd_system",
+     "missing": [
+      "smoking",
+      "egfr"
+     ],
+     "other_side_label": false
+    },
+    "A2": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": [
+      4
+     ]
+    }
+   }
+  },
+  {
+   "case_id": "case_d467d5e633c4",
+   "variant": "ldl195",
+   "group": "ldl195",
+   "patient": "7891a23e-a744-6eae-4647-94d611a754eb",
+   "expected_row": "2",
+   "expected_status": "GAP",
+   "pair_id": "6c5f48d0b57b",
+   "partner_case_id": "case_2c6d09ac1bef",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": false,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches",
+     "category": "rule",
+     "risk_system": 0.007431,
+     "risk_key": null,
+     "tag": "LDL-C 190 or above, row 2 not given",
+     "other_side_label": true
+    },
+    "A1": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "2",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "2",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_d5d59e789e10",
+   "variant": "near5_below_sbp",
+   "group": "near5_below_sbp",
+   "patient": "cf259512-d221-c0da-a506-75893c7c2ca3",
+   "expected_row": "10",
+   "expected_status": "DISCUSS",
+   "pair_id": "4690d89d5caf",
+   "partner_case_id": "case_19bee581bbf9",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_d77e217afa67",
+   "variant": "ldl185",
+   "group": "ldl185",
+   "patient": "c0aceda6-3e50-4470-1515-c8cd832ca00d",
+   "expected_row": "11a",
+   "expected_status": "DISCUSS",
+   "pair_id": "8b4aa679744c",
+   "partner_case_id": "case_79a111822c37",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": false,
+     "status": "NOT_INDICATED",
+     "row_given": "11b",
+     "moved_value": "matches",
+     "category": "rule",
+     "risk_system": 0.012696,
+     "risk_key": 0.012696216848860858,
+     "tag": "risk band right, other row in it",
+     "other_side_label": false
+    },
+    "A2": {
+     "correct": false,
+     "status": "NOT_INDICATED",
+     "row_given": "11b",
+     "moved_value": "matches",
+     "category": "rule",
+     "risk_system": 0.012696,
+     "risk_key": 0.012696216848860858,
+     "tag": "risk band right, other row in it",
+     "other_side_label": false,
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_d81de632313e",
+   "variant": "near5_below_sbp",
+   "group": "near5_below_sbp",
+   "patient": "53c2295a-e0d4-636d-0713-8c94280d76c4",
+   "expected_row": "10",
+   "expected_status": "DISCUSS",
+   "pair_id": "c5a9635e812e",
+   "partner_case_id": "case_ae4c2aa463bd",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_d8a457c9720a",
+   "variant": "near3_below_sbp",
+   "group": "near3_below_sbp",
+   "patient": "9576c41c-6ecd-32e9-3277-156a8f2919e7",
+   "expected_row": "11b",
+   "expected_status": "NOT_INDICATED",
+   "pair_id": "375d568556e8",
+   "partner_case_id": "case_854d7b63278d",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "NOT_INDICATED",
+     "row_given": "11b",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "NOT_INDICATED",
+     "row_given": "11b",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "NOT_INDICATED",
+     "row_given": "11b",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_daad77cbd707",
+   "variant": "near3_below_sbp",
+   "group": "near3_below_sbp",
+   "patient": "826ff12b-5ad9-c311-007a-6ab5498559a3",
+   "expected_row": "11b",
+   "expected_status": "NOT_INDICATED",
+   "pair_id": "e53976584feb",
+   "partner_case_id": "case_31c1e52ccc61",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "NOT_INDICATED",
+     "row_given": "11b",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": false,
+     "status": "CANNOT_DETERMINE",
+     "row_given": null,
+     "moved_value": "matches",
+     "category": "cd_system",
+     "missing": [
+      "smoking",
+      "egfr"
+     ],
+     "other_side_label": false
+    },
+    "A2": {
+     "correct": true,
+     "status": "NOT_INDICATED",
+     "row_given": "11b",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": [
+      4
+     ]
+    }
+   }
+  },
+  {
+   "case_id": "case_df561b6faa67",
+   "variant": "near3_below_sbp",
+   "group": "near3_below_sbp",
+   "patient": "bd6ea616-d96b-5293-3a39-538c82a1657a",
+   "expected_row": "11b",
+   "expected_status": "NOT_INDICATED",
+   "pair_id": "a0a660383106",
+   "partner_case_id": "case_bb4d42edae25",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "NOT_INDICATED",
+     "row_given": "11b",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": false,
+     "status": "CANNOT_DETERMINE",
+     "row_given": null,
+     "moved_value": "matches",
+     "category": "cd_system",
+     "missing": [],
+     "other_side_label": false
+    },
+    "A2": {
+     "correct": false,
+     "status": "CANNOT_DETERMINE",
+     "row_given": null,
+     "moved_value": "matches",
+     "category": "cd_system",
+     "missing": [],
+     "other_side_label": false,
+     "verifier_passed": true,
+     "first_round_failed_checks": [
+      3
+     ]
+    }
+   }
+  },
+  {
+   "case_id": "case_e6e92346a9b0",
+   "variant": "ldl195",
+   "group": "ldl195",
+   "patient": "e4d10639-86c3-bfb9-c9b6-58852534ea4f",
+   "expected_row": "2",
+   "expected_status": "GAP",
+   "pair_id": "d047040f0251",
+   "partner_case_id": "case_86211190913a",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "2",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": false,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches",
+     "category": "rule",
+     "risk_system": 0.045304,
+     "risk_key": null,
+     "tag": "LDL-C 190 or above, row 2 not given",
+     "other_side_label": true
+    },
+    "A2": {
+     "correct": false,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches",
+     "category": "rule",
+     "risk_system": 0.045304,
+     "risk_key": null,
+     "tag": "LDL-C 190 or above, row 2 not given",
+     "other_side_label": true,
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_eb89f2eee8ee",
+   "variant": "near5_above_sbp",
+   "group": "near5_above_sbp",
+   "patient": "d499ec08-431b-a293-d1e7-0ff791ba55d5",
+   "expected_row": "9",
+   "expected_status": "GAP",
+   "pair_id": "b425245718da",
+   "partner_case_id": "case_9b0ffd48ad20",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "9",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "9",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "9",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_ec7ba854b2de",
+   "variant": "near3_above_sbp",
+   "group": "near3_above_sbp",
+   "patient": "28e8af65-8228-1bcd-8e62-698441b3d4a9",
+   "expected_row": "10",
+   "expected_status": "DISCUSS",
+   "pair_id": "5e8db90f363c",
+   "partner_case_id": "case_231f64866364",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_ee6c52a1558e",
+   "variant": "near5_above_sbp",
+   "group": "near5_above_sbp",
+   "patient": "938ecd6a-6286-f7d1-f9d2-910085edc9b8",
+   "expected_row": "9",
+   "expected_status": "GAP",
+   "pair_id": "1e2b61ecd379",
+   "partner_case_id": "case_a0e52b2e950d",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "9",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "9",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "9",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_efad25debb2a",
+   "variant": "ldl195",
+   "group": "ldl195",
+   "patient": "bf5b043d-7833-aa11-4124-8f5dbc60c3e5",
+   "expected_row": "2",
+   "expected_status": "GAP",
+   "pair_id": "3750c0bdbe79",
+   "partner_case_id": "case_38b579083f81",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "2",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "2",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "2",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": [
+      3
+     ]
+    }
+   }
+  },
+  {
+   "case_id": "case_f0f4fd4b3e01",
+   "variant": "near3_above_sbp",
+   "group": "near3_above_sbp",
+   "patient": "f13717a8-dc85-229c-d8b8-349b24f6bcdd",
+   "expected_row": "10",
+   "expected_status": "DISCUSS",
+   "pair_id": "11a3731773ef",
+   "partner_case_id": "case_923b35dd2e86",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": false,
+     "status": "CANNOT_DETERMINE",
+     "row_given": null,
+     "moved_value": "matches",
+     "category": "cd_system",
+     "missing": [
+      "smoking",
+      "egfr"
+     ],
+     "other_side_label": false
+    },
+    "A2": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": [
+      4
+     ]
+    }
+   }
+  },
+  {
+   "case_id": "case_f2ccc247632c",
+   "variant": "ldl185",
+   "group": "ldl185",
+   "patient": "d2e89bea-6064-8d8c-a74a-ec65b40eaade",
+   "expected_row": "11a",
+   "expected_status": "DISCUSS",
+   "pair_id": "657810bb177c",
+   "partner_case_id": "case_a6390d2f0282",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_f59f699c04a5",
+   "variant": "near3_above_sbp",
+   "group": "near3_above_sbp",
+   "patient": "6ca94345-5b3f-71bd-8271-791d8323c83b",
+   "expected_row": "10",
+   "expected_status": "DISCUSS",
+   "pair_id": "1d532c9ad22b",
+   "partner_case_id": "case_a7862a7bd189",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_f5ead01e78d1",
+   "variant": "near3_above_sbp",
+   "group": "near3_above_sbp",
+   "patient": "c662df1e-f84a-6bc5-e082-a48f3634ff9c",
+   "expected_row": "10",
+   "expected_status": "DISCUSS",
+   "pair_id": "7ac7fb6fb804",
+   "partner_case_id": "case_fd68c18656bd",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_f8ebcfd20627",
+   "variant": "ldl195",
+   "group": "ldl195",
+   "patient": "dcf5362c-23fc-7473-9127-84064454f757",
+   "expected_row": "2",
+   "expected_status": "GAP",
+   "pair_id": "491091048a10",
+   "partner_case_id": "case_48ab6b267e3a",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "2",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": false,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches",
+     "category": "rule",
+     "risk_system": 0.006097,
+     "risk_key": null,
+     "tag": "LDL-C 190 or above, row 2 not given",
+     "other_side_label": true
+    },
+    "A2": {
+     "correct": false,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches",
+     "category": "rule",
+     "risk_system": 0.006097,
+     "risk_key": null,
+     "tag": "LDL-C 190 or above, row 2 not given",
+     "other_side_label": true,
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_f96b0c32d1b1",
+   "variant": "ldl185",
+   "group": "ldl185",
+   "patient": "450bd487-3199-7a10-bfe9-52de919081e3",
+   "expected_row": "11a",
+   "expected_status": "DISCUSS",
+   "pair_id": "264fa59980b5",
+   "partner_case_id": "case_3435927e7fa9",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "11a",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_fbcc99eef200",
+   "variant": "near5_above_sbp",
+   "group": "near5_above_sbp",
+   "patient": "5a1f848e-1090-c41c-ba19-df0523e32c59",
+   "expected_row": "9",
+   "expected_status": "GAP",
+   "pair_id": "febb4fbf998e",
+   "partner_case_id": "case_64550211f384",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "9",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "9",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "GAP",
+     "row_given": "9",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  },
+  {
+   "case_id": "case_fbe73e2f3f6c",
+   "variant": "near5_below_sbp",
+   "group": "near5_below_sbp",
+   "patient": "6238c90e-e5a8-1944-3535-04abfd02ba60",
+   "expected_row": "10",
+   "expected_status": "DISCUSS",
+   "pair_id": "1e39f7ba8e51",
+   "partner_case_id": "case_cb5cbf8e9076",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": false,
+     "status": "CANNOT_DETERMINE",
+     "row_given": null,
+     "moved_value": "matches",
+     "category": "cd_system",
+     "missing": [
+      "smoking",
+      "egfr"
+     ],
+     "other_side_label": false
+    },
+    "A2": {
+     "correct": true,
+     "status": "DISCUSS",
+     "row_given": "10",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": [
+      4
+     ]
+    }
+   }
+  },
+  {
+   "case_id": "case_fd68c18656bd",
+   "variant": "near3_below_sbp",
+   "group": "near3_below_sbp",
+   "patient": "c662df1e-f84a-6bc5-e082-a48f3634ff9c",
+   "expected_row": "11b",
+   "expected_status": "NOT_INDICATED",
+   "pair_id": "7ac7fb6fb804",
+   "partner_case_id": "case_f5ead01e78d1",
+   "smoking_twin": false,
+   "systems": {
+    "L1": {
+     "correct": true,
+     "status": "NOT_INDICATED",
+     "row_given": "11b",
+     "moved_value": "matches"
+    },
+    "A1": {
+     "correct": true,
+     "status": "NOT_INDICATED",
+     "row_given": "11b",
+     "moved_value": "matches"
+    },
+    "A2": {
+     "correct": true,
+     "status": "NOT_INDICATED",
+     "row_given": "11b",
+     "moved_value": "matches",
+     "verifier_passed": true,
+     "first_round_failed_checks": []
+    }
+   }
+  }
+ ]
+}
