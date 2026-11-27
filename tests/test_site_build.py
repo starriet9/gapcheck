@@ -84,14 +84,15 @@ def test_rows_weakest_and_checks():
     assert m.BY_CONSTRUCTION in rows[0] and m.BY_CONSTRUCTION in rows[2] and m.BY_CONSTRUCTION not in rows[1]
     assert "Rule on structured data: 0 of 10" in rows[1] and "Keyword rule: 10 of 10" in rows[1]
     assert "correct: the answer-key label" in rows[0]
-    assert ">8 of 10 (80.0%)</td>" in rows[2] and "9 of 10 (90.0%)</strong>" in rows[2]
+    assert ">8 of 10 (80.0%, 95% CI 50.0 to 90.0)</td>" in rows[2]
+    assert "9 of 10 (90.0%, 95% CI 50.0 to 90.0)</strong>" in rows[2]
     assert "2 forced fallbacks" in rows[2] and "0 forced fallbacks" in rows[0]
     w = m.weakest_text(res, conds)
     assert "C2a (non-deciding fact deleted), 6 of 10 (60.0%, 95% CI 50.0 to 90.0), 1 forced fallback;" in w
-    assert "before the verifier, 9 of 10 (90.0%)." in w
+    assert "before the verifier, 9 of 10 (90.0%, 95% CI 50.0 to 90.0)." in w
     c = m.checks_text(res)
-    assert ("single model call 30 of 40 (75.0%), agent before the verifier 28 of 40 (70.0%) and "
-            "agent with a code verifier 40 of 40 (100.0%)") in c
+    assert ("whole record in one prompt 30 of 40 (75.0%, 95% CI 0.0 to 100.0), agent before the verifier "
+            "28 of 40 (70.0%, 95% CI 0.0 to 100.0) and agent with a code verifier 40 of 40 (100.0%, 95% CI 0.0 to 100.0)") in c
     assert "not that the answer is correct" in c
     assert m.checks_text({"secondary": {}}) == ""
 
@@ -114,3 +115,11 @@ def test_public_leaves_out_unwritten_author_text():
         assert m.user_block(secs, "author") == "<p>Jane Doe, MD.</p>"
     finally:
         m.PUBLIC, m.HIDDEN[:] = False, []
+
+
+def test_rounding_halves_away_from_zero():
+    """Rates and differences round halves away from zero, as a reader checking k of n by hand would."""
+    m = _mod()
+    assert m.pct1(65 / 80) == "81.3" and m.pct1(71 / 80) == "88.8" and m.pct1(73 / 80) == "91.3"
+    assert m.pct1(0.0) == "0.0" and m.pct1(1.0) == "100.0"
+    assert m.signed(-0.0125) == "−1.3" and m.signed(0.0125) == "+1.3" and m.signed(0.0) == "0"

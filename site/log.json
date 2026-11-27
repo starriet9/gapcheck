@@ -10,8 +10,8 @@
   {"date": "2026-11-20", "text": "Second upstream fix.",
    "links": [{"label": "PR #1795", "event": "pr1795"}]},
   {"runs_field": "published_at", "text": "Protocol released. Test seed drawn from a public randomness beacon.",
-   "links": [{"label": "run log", "path": "RUNS.md"}]},
-  {"run_row": "1", "text": "One test run on a rented GPU. Results above.",
+   "links": [{"label": "release", "url": "https://github.com/starriet9/gapcheck/releases/tag/protocol-v1"}, {"label": "run log", "path": "RUNS.md"}]},
+  {"run_row": "1", "text": "One test run on a rented GPU: 12.9 GPU-hours, USD 22.08. Results above. The pod's own log files were not collected.",
    "links": [{"label": "run log", "path": "RUNS.md"}]}
  ]
 }

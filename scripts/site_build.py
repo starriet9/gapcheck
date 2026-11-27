@@ -38,6 +38,7 @@ import shutil
 import subprocess
 import sys
 from datetime import date, datetime, timezone
+from decimal import ROUND_HALF_UP, Decimal
 from html import escape
 from pathlib import Path
 
@@ -99,15 +100,24 @@ def read(rel: str) -> str | None:
     return p.read_text() if p.exists() else None
 
 
+def round1(v: float) -> Decimal:
+    """One decimal, halves rounded away from zero (88.75 -> 88.8, 81.25 -> 81.3), as a reader
+    checking k of n by hand would round."""
+    return Decimal(repr(v)).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP)
+
+
 def pct1(x: float | None) -> str:
     if x is None:
         return "n/a"
-    s = f"{100 * x:.1f}"
+    s = f"{round1(100 * x)}"
     return "0.0" if s in ("-0.0", "0.0") else s.replace("-", "−")
 
 
 def signed(x: float) -> str:
-    s = f"{100 * x:+.1f}"
+    v = round1(100 * x)
+    if v == 0 and x != 0:  # a limit just off 0 keeps its sign: -0.04, not 0
+        v = Decimal(repr(100 * x)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+    s = "0" if v == 0 else (f"+{v}" if v > 0 else f"{v}")
     return s.replace("-", "−")
 
 
@@ -743,7 +753,9 @@ def conditions_html(conds: dict) -> str:
 def files_html(cfg: dict, repo: Repo) -> str:
     lis = []
     for f in cfg["files"]:
-        if tracked(f["path"]):
+        if f.get("url"):
+            lis.append(f'<li><a href="{e(f["url"])}">{e(f["label"])}</a></li>')
+        elif tracked(f["path"]):
             lis.append(f'<li><a href="{e(repo.blob(f["path"]))}">{e(f["label"])}</a></li>')
         else:
             if not f.get("pending_text"):
@@ -752,7 +764,7 @@ def files_html(cfg: dict, repo: Repo) -> str:
     return f'<ul class="plain">{"".join(lis)}</ul>'
 
 
-SYS_LABEL = {"R0": "Rule on structured data", "R1": "Keyword rule", "L1": "Single model call",
+SYS_LABEL = {"R0": "Rule on structured data", "R1": "Keyword rule", "L1": "Whole record in one prompt",
              "A1": "Agent before the verifier", "A2": "Agent with a code verifier"}
 # PROTOCOL sec. 10 "Display": one example patient's edits, in this order
 RESULT_ROWS = (("C0", "Record as is"), ("C3a", "One sentence added to a note"),
@@ -817,7 +829,7 @@ def rows_table(res: dict, conds: dict) -> str:
     acc = (res.get("accuracy_main") or {}).get("systems") or {}
 
     def cell(s, c):
-        return k_of_n(((acc.get(s) or {}).get("by_condition") or {}).get(c), with_ci=False)
+        return k_of_n(((acc.get(s) or {}).get("by_condition") or {}).get(c))
 
     body = []
     for c, label in RESULT_ROWS:
@@ -859,12 +871,12 @@ def weakest_text(res: dict, conds: dict) -> str:
     return (f'<p class="weak"><strong>Weakest condition for the agent with a code verifier:</strong> '
             f'{e(c)} ({e(name)}), {e(k_of_n(w))}'
             + ("" if f is None else f', {plural(f, "forced fallback")}')
-            + (f'; before the verifier, {e(k_of_n(a1, with_ci=False))}' if a1 else "") + '.</p>')
+            + (f'; before the verifier, {e(k_of_n(a1))}' if a1 else "") + '.</p>')
 
 
 def checks_text(res: dict) -> str:
     sec = res.get("secondary") or {}
-    parts = [f'{SYS_LABEL[s].lower()} {k_of_n(sec[s]["passes_all_checks"], with_ci=False)}'
+    parts = [f'{SYS_LABEL[s].lower()} {k_of_n(sec[s]["passes_all_checks"])}'
              for s in ("L1", "A1", "A2") if (sec.get(s) or {}).get("passes_all_checks")]
     if not parts:
         return ""
@@ -873,17 +885,57 @@ def checks_text(res: dict) -> str:
             f'passing means the evidence was re-checked, not that the answer is correct.</p>')
 
 
+def macro_text(m: dict | None) -> str:
+    if not m or m.get("est") is None:
+        return "n/a"
+    ci = m.get("ci") or [None, None]
+    return f'{pct1(m["est"])}% (95% CI {pct1(ci[0])} to {pct1(ci[1])})'
+
+
 def results_block(res: dict, user: dict, fig_svg: str, cfg: dict, fields: dict,
-                  run_date: date | None, fails_html: str, conds: dict) -> str:
+                  run_date: date | None, fails_html: str, conds: dict,
+                  results_url: str | None = None) -> str:
     head = res.get("headline") or {}
     p = head.get("primary")
+    hy = res.get("hypotheses") or {}
+    am = (res.get("accuracy_main") or {}).get("systems") or {}
     prim = ""
     if p:
-        prim = (f'<p class="primary"><strong>Primary outcome (pre-registered):</strong> exact-status accuracy '
-                f'averaged over the eight test conditions, agent with a code verifier {pct1(p["A2"]["est"])}% '
-                f'against single model call {pct1(p["L1"]["est"])}%, difference {diff_text(p["difference"])}. '
-                f'Tools alone (A1 − L1): {diff_text(p.get("A1-L1"))}. '
-                f'The verifier and its one repair (A2 − A1): {diff_text(p.get("A2-A1"))}.</p>')
+        v1 = (hy.get("H1") or {}).get("verdict") or "n/a"
+        h2, h3 = hy.get("H2") or {}, hy.get("H3") or {}
+        more = (f'<a href="{e(results_url)}">RESULTS.md</a>' if results_url else "RESULTS.md")
+        if not results_url:
+            problem("results: RESULTS.md is not in the repository yet")
+        h2_t = (f'H2 (notes: A2 against the keyword rule R1, which contains the answer key): '
+                f'{e(h2.get("verdict", "n/a"))}; A2 − R1 = {diff_text(h2)}. ' if h2 else "")
+        sec = res.get("secondary") or {}
+
+        def kn(s, key):
+            v = (sec.get(s) or {}).get(key) or {}
+            return f'{v.get("k", "?")} of {v.get("n", "?")}'
+        p1, p2 = h3.get("part1") or {}, h3.get("part2") or {}
+        same = (p1.get("ci") == [0.0, 0.0] or p1.get("ci") == [0, 0])
+        h3_t = (f'H3 (A2 against A1 on C1 and C2): {e(h3.get("verdict", "n/a"))}. Part 1, fabricated certainty '
+                f'on C1: {e(p1.get("verdict", "n/a"))}; A2 {kn("A2", "c1_fabricated_certainty")}, '
+                f'A1 {kn("A1", "c1_fabricated_certainty")}' + (", no discordant case" if same else "")
+                + f'. Part 2, over-abstention within a 5-point margin: {e(p2.get("verdict", "n/a"))}; '
+                f'C2a A2 {kn("A2", "c2a_over_abstention")}, A1 {kn("A1", "c2a_over_abstention")}, '
+                f'A2 − A1 = {diff_text(p2.get("C2a"))}; C2b A2 {kn("A2", "c2b_over_abstention")}, '
+                f'A1 {kn("A1", "c2b_over_abstention")}. ' if h3 else "")
+        unres = any(v == "unresolved" for v in (v1, h2.get("verdict"), h3.get("verdict")))
+        prim = (f'<div class="primary"><p><strong>Primary outcome (pre-registered):</strong> exact-status '
+                f'accuracy averaged over the eight test conditions. {e(SYS_LABEL["A2"])} (A2) '
+                f'{macro_text(p["A2"])}; {e(SYS_LABEL["L1"].lower())} (L1) {macro_text(p["L1"])}; '
+                f'{e(SYS_LABEL["A1"].lower())} (A1) {macro_text(am.get("A1", {}).get("macro"))}.</p>'
+                f'<p class="verdict"><strong>H1 (A2 more accurate than L1): {e(v1)}</strong>; '
+                f'A2 − L1 = {diff_text(p["difference"])}. A1 − L1 = {diff_text(p.get("A1-L1"))}. '
+                f'A2 − A1 = {diff_text(p.get("A2-A1"))}.</p>'
+                f'<p class="small">{h2_t}{h3_t}'
+                + ("Unresolved means the interval includes 0; it does not show that the systems are equal. "
+                   if unres else "")
+                + f'L1’s prompt holds every row the answer key uses, so these comparisons do not test '
+                f'retrieval from a record too long to show in full. Each hypothesis with its counts, every '
+                f'condition, the other outcomes and the limits: {more}.</p></div>')
         if p.get("A2-A1") is None:
             problem("results: no A2 − A1 difference in the score file")
     else:
@@ -912,10 +964,14 @@ def results_block(res: dict, user: dict, fig_svg: str, cfg: dict, fields: dict,
                     + (f" on {gpu.split(',')[0].strip('` ')}" if gpu and not is_pending(gpu) else ""))
     if run_date:
         bits.append(nice_date(run_date, year=True))
-    fig = (f'<details class="sub"><summary>Accuracy by condition (Figure 1)</summary>'
+    fig = (f'<details class="sub" open><summary>Accuracy by condition (Figure 1)</summary>'
            f'<figure>{fig_svg}<figcaption>Figure 1. Percent correct by condition and system, 95% cluster-'
-           f'bootstrap intervals. R0 and R1 contain the answer key, so they are correct by construction on '
-           f'C0, C1, C2a, C2b and C5 (open squares).</figcaption></figure></details>')
+           f'bootstrap intervals. R0 and R1 contain the answer key: on C0, C1, C2a, C2b and C5 the answer '
+           f'key alone decides (open squares), and R1 falls below it only where its keyword rules misread a '
+           f'note. R0 is not drawn; it is correct by construction everywhere except C3a.</figcaption>'
+           f'</figure></details>'
+           f'<p class="small muted">This results display was revised after the results were seen, to follow '
+           f'the protocol\'s reporting rules; no number changed (DEVIATIONS.md D-3).</p>')
     return (f'<p>{e(cfg["test_post"].format(n=res["n_cases"], p=res.get("n_patients") or "?"))}</p>'
             + rows_table(res, conds) + weakest_text(res, conds) + prim
             + f'<ul class="tiles">{"".join(tiles)}</ul>' + checks_text(res)
@@ -962,7 +1018,7 @@ def build(out_dir: Path, res_p: Path | None = None) -> Path:
         end = run_end.date()
         span = (f"{nice_date(f0)}–{end.day}" if end.month == f0.month else
                 f"{nice_date(f0)}–{nice_date(end)}")
-        eyebrow = cfg["eyebrow_post"].format(span=span, year=end.year)
+        eyebrow = cfg["eyebrow_post"].format(span=span, year=end.year, end=nice_date(end))
     else:
         eyebrow = cfg["eyebrow_pre"].format(first=nice_date(f0, year=True))
     nav = [f'<a href="{e(repo.url)}">Code</a>', f'<a href="{e(repo.blob("PROTOCOL.md"))}">Protocol</a>']
@@ -972,7 +1028,8 @@ def build(out_dir: Path, res_p: Path | None = None) -> Path:
             f'<p class="eyebrow">{" · ".join(f"<span>{e(x)}</span>" for x in eyebrow.split(" · "))}</p>'
             f'<h1 id="h-title">{no_break_hyphens(e(cfg["title"]))}</h1>'
             f'<p class="sub">{e(cfg["subtitle"])}</p>'
-            f'<p class="hero-links"><a href="#how">How it works</a> · <a href="#test">The test</a> · '
+            f'<p class="hero-links"><a href="#how">How it works</a> · '
+            f'<a href="#test">{"Test results" if results else "The test"}</a> · '
             f'<a href="#upstream">Fixes sent upstream</a></p></div>'
             f'<div class="hero-card">{card_html(card, spec_p1)}</div></section>')
 
@@ -989,7 +1046,8 @@ def build(out_dir: Path, res_p: Path | None = None) -> Path:
         fail_fold = (f'<details class="sub"><summary>Where it failed: {len(fails)} record{"s" if len(fails) != 1 else ""}</summary>'
                      f'{fails_body}</details>' if fails else "")
         test_body = results_block(results, user, svg, cfg, fields, run_end.date() if run_end else None,
-                                  fail_fold, spec_conditions(spec))
+                                  fail_fold, spec_conditions(spec),
+                                  results_url=repo.blob("RESULTS.md") if tracked("RESULTS.md") else None)
     else:
         n = planned_cases(spec)
         test_body = (f'<p class="lead">{e(cfg["test_lead"])}</p>'
@@ -1002,8 +1060,9 @@ def build(out_dir: Path, res_p: Path | None = None) -> Path:
     # 4. timeline
     rows = timeline_html(log, events, repo, fields, runs)
     if results and run_end:
-        n_days = (run_end.date() - f0).days + 1
-        tl_title = f"First commit to tested result: {n_days} days"
+        n_days = (run_end.date() - f0).days
+        tl_title = (f"First commit to scored test run: {n_days} days "
+                    f"({nice_date(f0)} to {nice_date(run_end.date())})")
     else:
         tl_title = f"Started {nice_date(f0)}"
     tl = "".join(f'<li><time datetime="{w.date().isoformat()}">{nice_date(w.date())}</time>'
@@ -1056,6 +1115,9 @@ def build(out_dir: Path, res_p: Path | None = None) -> Path:
     m = re.search(r"Ground truth comes from [^.]+\. No LLM grades any output\.", spec)
     if not m:
         raise SystemExit("SPEC.md sec. 1: ground-truth sentence not found")
+    # L1 is a conversation (it may call the risk calculator), as PROTOCOL sec. 5 says; SPEC's "One model
+    # call" is kept in SPEC.md but not repeated here (DEVIATIONS D-3)
+    systems = [(s, re.sub(r"^One model call\b", "One conversation", t) if s == "L1" else t) for s, t in systems]
     sys_html = "".join(f"<li><strong>{s}</strong> {inline_md(t)}</li>" for s, t in systems)
     tested = (f'<p>{inline_md(m.group(0))} <a href="{e(repo.blob("reports/oracle_rules.md"))}">'
               f'The decision table, with guideline quotes</a>.</p>{conditions_html(conds)}'

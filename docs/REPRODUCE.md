@@ -104,6 +104,14 @@ make run-llm BACKEND=configs/<file>.json RUN_ID=<id> [LLM_SYSTEMS=L1,A1,A2]
 
 `run-llm` needs a backend config; `configs/vllm_example.json` (an OpenAI-compatible server, model pinned by revision) and `configs/anthropic_example.json` show the fields. The case set is the dev set unless `CASE_SET` is given. Test-set runs follow `PROTOCOL.md` and are logged in `RUNS.md`; the test set's sha256 is recorded there before any model is run.
 
+## 5a. Run 1 from its released outputs (no GPU, no model call)
+
+```
+make rescore-run1
+```
+
+downloads the two archives of the `results-run1` GitHub Release (run 1's outputs, traces and manifests; the test set with its edit ledger), checks their sha256, unpacks them into `data/`, scores the saved outputs with the frozen scorer and checks that the score file has the sha256 recorded in `RUNS.md` sec. 7. The same files give `results/run1_exploratory.json` and `results/run1_c1_by_input.json` with `results/exploratory.py` and `results/c1_by_input.py`, and `RESULTS.md` with `scripts/results_md.py`. Checked on 2026-11-28 in a clean clone of the run commit `2e65cd3` with this target added and local copies of the archives: the score file came out byte for byte, and so did the two `results/run1_*.json` files when their scripts were run by hand.
+
 ## 6. Clean-clone check
 
 ```

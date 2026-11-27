@@ -60,8 +60,18 @@ FIGURE_OUT ?= $(RUN)/figures
 
 PYTEST_ARGS ?= -q
 
+# Run 1 re-scored from its released outputs (PROTOCOL sec. 15): the two archives of the GitHub Release
+# below, sha256-checked, unpacked into data/, scored with the frozen scorer, and the score file compared
+# with the sha256 in RUNS.md sec. 7. RUN1_URL can point to a local copy (file://...).
+RUN1_URL ?= https://github.com/starriet9/gapcheck/releases/download/results-run1
+RUN1_OUTPUTS := gapcheck-run1-outputs.tar.gz
+RUN1_OUTPUTS_SHA256 := fffe7313064454ab0c8508537fffd6f6a963045e88680c1a928d9ba766703218
+RUN1_TESTSET := gapcheck-run1-testset.tar.gz
+RUN1_TESTSET_SHA256 := 3df80b68d5f6cfb6ece39f623e37929f5500939a1143cb72e9ba63899ed4ed5c
+RUN1_SCORE_SHA256 := 572ae4a2f7852f785cd66fa1704209b1ad2bddf97c8c98aaafbc2201eba4c2ba
+
 .PHONY: help setup test oracle-sheet tools check-tools synthea db gate cases mock-run \
-        score run-llm figure reproduce verify leak-check export-public clean-clone-test
+        score run-llm figure reproduce verify leak-check export-public clean-clone-test rescore-run1
 
 help:
 	@echo "setup         uv sync (Python 3.12 and locked packages into .venv)"
@@ -78,6 +88,7 @@ help:
 	@echo "figure        Figure 1 from a scored run: make figure RUN=data/runs/<id>"
 	@echo "reproduce     synthea -> db -> gate -> cases -> mock-run (scored) -> figure"
 	@echo "verify        compare reproduced files with docs/REPRODUCE.sha256 and git"
+	@echo "rescore-run1  fetch run 1's released outputs and test set, re-score, compare with RUNS.md"
 	@echo "leak-check    scan tracked files and every commit for private strings"
 	@echo "export-public history-preserving public export: make export-public OUT=<dir>"
 
@@ -190,3 +201,18 @@ clean-clone-test:
 	git clone -q --no-local . data/clean_clone_test/gapcheck
 	env -i HOME="$$HOME" PATH="$$PATH" LANG=C.UTF-8 \
 	  $(MAKE) -C data/clean_clone_test/gapcheck setup test
+
+# ---------------------------------------------------------------- run 1 from its release
+rescore-run1:
+	@test ! -e data/runs/run1 || { echo "data/runs/run1 exists: run this in a clean clone"; exit 1; }
+	mkdir -p tools/dl
+	curl -fL --retry 3 -o tools/dl/$(RUN1_OUTPUTS) '$(RUN1_URL)/$(RUN1_OUTPUTS)'
+	curl -fL --retry 3 -o tools/dl/$(RUN1_TESTSET) '$(RUN1_URL)/$(RUN1_TESTSET)'
+	echo "$(RUN1_OUTPUTS_SHA256)  tools/dl/$(RUN1_OUTPUTS)" | sha256sum -c -
+	echo "$(RUN1_TESTSET_SHA256)  tools/dl/$(RUN1_TESTSET)" | sha256sum -c -
+	tar -xzf tools/dl/$(RUN1_OUTPUTS)
+	tar -xzf tools/dl/$(RUN1_TESTSET)
+	cp data/runs/run1/run1/merged/score.json data/runs/run1/run1/merged/score.released.json
+	$(PY) scripts/score_runs.py --cases data/cases/test_s1314604188_n40 --run data/runs/run1/run1/merged \
+	    --gpu-hours 12.9061 --usd-per-hour 1.7105
+	echo "$(RUN1_SCORE_SHA256)  data/runs/run1/run1/merged/score.json" | sha256sum -c -

@@ -4,7 +4,7 @@
  "branch": "main",
  "pages_url": "https://starriet9.github.io/gapcheck/",
  "eyebrow_pre": "Research prototype · first commit {first}",
- "eyebrow_post": "Research prototype · built {span}, {year} · open source",
+ "eyebrow_post": "Research prototype · built {span}, {year} · pre-registered test run {end}",
  "title": "A care-gap agent. No alert until code re-checks the evidence.",
  "subtitle": "Flags a missing statin under the 2026 ACC/AHA guideline. Every claim cites a record row, a risk calculation or a “not on record” query.",
  "how_it_works": [
@@ -26,7 +26,7 @@
  "test_steps_note_released": "Each step is logged with its time stamp in",
  "result_tiles": {
   "kept": "Kept its answer when an irrelevant detail changed.",
-  "verifier": "First drafts rejected by the verifier; {repaired} repaired in one round, {forced} withheld."
+  "verifier": "First drafts rejected by the verifier; {repaired} passed the checks on the second draft, {forced} withheld."
  },
  "upstream_title": "Bugs found in the data source, fixes sent upstream",
  "upstream_intro": "Synthea is the open-source generator behind the synthetic patients. Building on it meant reading it closely.",
@@ -44,6 +44,7 @@
  "ai_disclosure": "**How it was built:** I came up with the idea and the design, and developed them in discussion with several AI agents. The code was written by AI coding agents under my direction.",
  "limits_folded": ["test-case mix is designed", "notes are templated", "generator values"],
  "files": [
+  {"label": "All results of the test run (every pre-specified number)", "path": "RESULTS.md"},
   {"label": "Protocol", "path": "PROTOCOL.md"},
   {"label": "Run log (release, seed, test set, runs)", "path": "RUNS.md"},
   {"label": "Deviations from the protocol", "path": "DEVIATIONS.md"},
@@ -51,7 +52,7 @@
   {"label": "Answer key: decision table with guideline quotes", "path": "reports/oracle_rules.md"},
   {"label": "Design specification", "path": "SPEC.md"},
   {"label": "How to reproduce", "path": "docs/REPRODUCE.md"},
-  {"label": "Test set and model outputs", "path": "results/", "pending_text": "released with the results"}
+  {"label": "Test set and model outputs", "path": "release/run1", "pending_text": "released with the results as a GitHub Release"}
  ],
  "make_targets": ["reproduce", "verify"],
  "summary_pdf": "summary.pdf"

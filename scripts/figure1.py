@@ -36,7 +36,7 @@ GROUPS = (("", ("C0",)),
           ("Edits that must not change it", ("C2a", "C2b", "C3b", "C4")))
 BY_CONSTRUCTION = {"R0": {"C0", "C1", "C2a", "C2b", "C5"}, "R1": {"C0", "C1", "C2a", "C2b", "C5"}}
 SYSTEM_NAME = {"R0": "R0 rules, structured data", "R1": "R1 rules + keywords",
-               "L1": "L1 one model call", "A1": "A1 agent", "A2": "A2 agent + verifier"}
+               "L1": "L1 whole record in one prompt", "A1": "A1 agent", "A2": "A2 agent + verifier"}
 # Light colors (validated: dataviz reference palette slots 1-3, all-pairs PASS;
 # aqua is below 3:1 on white, so shapes, legend and the table carry it too).
 LIGHT = {"bg": "#ffffff", "ink": "#111111", "ink2": "#4a4a4a", "rule": "#d9d9d6",
@@ -91,7 +91,9 @@ def marker(system: str, x: float, y: float, hollow: bool, cls: bool) -> str:
 
 
 def pct(v: float) -> str:
-    return f"{100 * v:.0f}"
+    """One decimal, halves away from zero (as on the page and in RESULTS.md)."""
+    from decimal import ROUND_HALF_UP, Decimal
+    return f"{Decimal(repr(100 * v)).quantize(Decimal('0.1'), rounding=ROUND_HALF_UP)}"
 
 
 def render(score: dict | None, inline: bool = False, systems=SYSTEMS) -> str:
@@ -138,7 +140,9 @@ def render(score: dict | None, inline: bool = False, systems=SYSTEMS) -> str:
                     k = round(v["est"] * n) if n else None
                     tip = (f"{SYSTEM_NAME[s]}, {cond}: {k} of {n} ({pct(v['est'])}%, "
                            f"95% CI {pct(lo)} to {pct(hi)})"
-                           + (", correct by construction" if hollow else ""))
+                           + ((", correct by construction" if k == n else
+                               ", the answer key decides here; the misses come from keyword rules on notes")
+                              if hollow else ""))
                     sc = c(s)
                     whisker = (f'<line x1="{x_of(lo):.1f}" x2="{x_of(hi):.1f}" y1="{cy:.1f}" '
                                f'y2="{cy:.1f}" stroke="{sc}" stroke-width="2" stroke-linecap="round"/>'
