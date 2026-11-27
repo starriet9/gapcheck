@@ -2,7 +2,7 @@
 
 Departures from `PROTOCOL.md` after the protocol tag (policy: `PROTOCOL.md` sec. 12).
 
-**3 entries as of 2026-11-28. D-1 adds three exploratory measures and D-2 is a runner fix, both made before any model output; D-3 is reporting and release code changed after the results were seen, outside the paths sec. 12 allows for a code change after the tag (no number changes). No entry changes a result the protocol specifies. Two record-keeping lapses in run 1 that are not departures from the protocol (the model table of `RUNS.md` sec. 4 was filled after the run; the pod's own log files were not collected) are in `RUNS.md` secs. 4 and 6.** This line is re-dated every time results or this file are updated. Records made after the tag and before any model output are in `RUNS.md` sec. 3a.
+**4 entries as of 2026-11-28. D-1 adds three exploratory measures and D-2 is a runner fix, both made before any model output; D-3 is reporting and release code changed after the results were seen, outside the paths sec. 12 allows for a code change after the tag (no number changes); D-4 is a post hoc description of the wrong answers on C5 and an example on the page from the test run, chosen by a rule fixed before any C5 answer was read. No entry changes a result the protocol specifies. Two record-keeping lapses in run 1 that are not departures from the protocol (the model table of `RUNS.md` sec. 4 was filled after the run; the pod's own log files were not collected) are in `RUNS.md` secs. 4 and 6.** This line is re-dated every time results or this file are updated. Records made after the tag and before any model output are in `RUNS.md` sec. 3a.
 
 ## What counts
 
@@ -54,3 +54,13 @@ Entries are numbered in the order they are written and are never removed. A devi
 - Affects: reporting (how the page shows the numbers; no scoring code changes)
 - Effect on results: none. No number, interval or verdict is computed differently; `src/gapcheck/score.py` and the score file are unchanged. The only numeric change on the page is the rounding of exact halves in the last decimal.
 - Commit: `b2369df` (the code); `RESULTS.md`, Figure 1 and the rebuilt page that this code wrote: `e3c6f03`
+
+### D-4: Post hoc description of the wrong answers on C5, and the page's example from the test run (2026-11-28)
+- Protocol says: sec. 10, "Examples shown with the results are chosen by the author and labelled as such"; the outcomes and analyses are those of secs. 7 to 9, and none of them describes why answers are wrong. Sec. 12 limits a code change after the tag to `gpu/`, `tests/gpu/`, `docs/`, `RUNS.md`, `DEVIATIONS.md` and `results/`.
+- Done instead: the wrong answers of L1, A1 and A2 on C5, A2's weakest condition, are counted by category in `results/run1_c5_posthoc/`. The categories, the tables and the rule for the example are fixed in `PLAN.md`, committed with the script `analyze.py` (tried on development runs only) before the script read any model answer on C5; `REPORT.md` and `c5_posthoc.json` are its output, labelled post hoc. The page's "Where it failed" entry shows one wrong A2 answer on C5 from run 1, in place of a development example. It is not chosen by hand: it is the first, in an order set by the test seed, of the most common category among A2's wrong answers that passed the verifier (`PLAN.md`). `scripts/select_failures.py`, written before the tag, lists cases for the author to read; it is not used for the example, and the report gives the category of its C5 candidate. The analysis files are in `results/`. The page change (`site/card_pick.json`, `site/config.json`, `scripts/site_card.py`, `scripts/site_build.py`) is outside the paths of sec. 12, like D-3.
+- Test phrasings: the three C5 smoking twins each hold a planted test sentence. They are counted by code but not read by hand, and they cannot be the example. No person or agent opens `deltas.jsonl`, `edit_ledger.csv` or the phrase files (`PLAN.md`).
+- Reason: the pre-specified outcomes show where the agent is weakest, not what its wrong answers there look like; and a test-run example chosen by a fixed rule says more than a development example.
+- Decided: after model outputs were seen (the aggregate C5 rates and the D-1 measures). No model answer on a C5 case had been read, and `scripts/select_failures.py` had not been run on run 1.
+- Affects: reporting only (a labelled post hoc section, and the page's example).
+- Effect on results: none. No pre-specified number, interval or verdict changes.
+- Commits: plan and script <to be filled>; output <to be filled>; page <to be filled>
