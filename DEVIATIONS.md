@@ -65,4 +65,4 @@ Entries are numbered in the order they are written and are never removed. A devi
 - Decided: after model outputs were seen (the aggregate C5 rates and the D-1 measures). No model answer on a C5 case had been read, and `scripts/select_failures.py` had not been run on run 1.
 - Affects: reporting only (a labelled post hoc section; the page's example; one sentence in `README.md`; `RESULTS.md` sec. 8).
 - Effect on results: none. No pre-specified number, interval or verdict changes.
-- Commits: plan and script `bd0381f`; output <to be filled>; page <to be filled>
+- Commits: plan and script `bd0381f`; output `dbadac1`; page and reports `053dea6`
