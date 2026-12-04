@@ -79,4 +79,4 @@ Entries are numbered in the order they are written and are never removed. A devi
 - Decided: after model outputs were seen.
 - Affects: reporting only (`scripts/results_md.py` and the generated `RESULTS.md`, outside the paths of sec. 12, like D-3 and D-4; `RUNS.md` sec. 4 and `results/run1_thinking_check/`, allowed paths).
 - Effect on results: none. No pre-specified number, interval or verdict changes; `src/gapcheck/score.py` and the score file are unchanged. Passages 1 and 4 restate counts already on the page; passage 3 restates a table of the D-4 report.
-- Commit: `PENDING`
+- Commit: `85f0d15`
