@@ -177,9 +177,31 @@ def main():
         w(f"| {COND_NAME[k]} | {c('L1',k)} | {c('A1',k)} | {c('A2',k)} ({ff[k]}) |")
     w(f"| Average of the eight (primary outcome) | {macro(am['L1']['macro'])} | {macro(am['A1']['macro'])} | {macro(am['A2']['macro'])} |")
     w("")
+    # where A2 - A1 comes from (added 2026-12-05, DEVIATIONS D-5): the same counts as the table above
+    d21 = {k: bc["A2"][k]["k"] / bc["A2"][k]["n"] - bc["A1"][k]["k"] / bc["A1"][k]["n"] for k in COND}
+    moved = sorted((k for k in COND if bc["A2"][k]["k"] != bc["A1"][k]["k"]), key=lambda k: -abs(d21[k]))
+    if moved:
+        top = moved[0]
+        rest = sum(d21[k] for k in COND if k != top)
+        by = ", ".join(f"{pts(d21[k])} points on {k} ({bc['A2'][k]['k']} against {bc['A1'][k]['k']} of {bc['A2'][k]['n']})"
+                       for k in moved)
+        w(f"Where A2 {M} A1 comes from: {by}, and 0 on the other {len(COND) - len(moved)}. Each condition is one eighth "
+          f"of the primary outcome, so {top} gives {pts(d21[top] / len(COND))} points of A2 {M} A1 and the other "
+          f"{len(COND) - 1} together {pts(rest / len(COND))}. The verifier's gain on the primary outcome is its gain on {top}"
+          + ("; section 8 says which answers it repaired there." if a.posthoc else "."))
+        w("")
     w("R0 and R1 contain the answer key. R0 is correct by construction except on C3a, where the reason is only "
       "in a note it does not read. R1 adds keyword rules on notes; where R1 falls below R0, the keyword rules "
       "misread a note.")
+    # PROTOCOL sec. 5 names these five conditions for both rules (added 2026-12-05, DEVIATIONS D-5)
+    below = [k for k in ("C0", "C1", "C2a", "C2b", "C5") if bc["R1"][k]["k"] < bc["R1"][k]["n"]]
+    if below:
+        w("")
+        w("PROTOCOL sec. 5 says that R0 and R1 are correct by construction on C0, C1, C2a, C2b and C5. That holds "
+          "for R0 only. R1's keyword rules read the notes of every case, in every condition, and R1 is below R0 on "
+          + " and ".join(f"{k} ({bc['R1'][k]['k']} of {bc['R1'][k]['n']})" for k in below)
+          + ". On this page, \"correct by construction on structured data\" says of R1 only that its decision table "
+          "is the answer key's.")
     w("")
     w("| Condition | R0 | R1 |")
     w("|---|---|---|")
@@ -373,10 +395,31 @@ def main():
           f"check, which does not check which row applies. The categories were fixed before any C5 answer was read: "
           f"[results/run1_c5_posthoc/REPORT.md](results/run1_c5_posthoc/REPORT.md).")
         w("")
+        # what the repair changed on C5 (added 2026-12-05, DEVIATIONS D-5): REPORT.md table 6
+        ch = PH["a1_to_a2"]["changed"]
+        tb = PH["a1_to_a2"]["table"]
+        fixed = [x for x in ch if not x["a1_correct"] and x["a2_correct"]]
+        assert len(fixed) == tb.get("A1 wrong, A2 right", 0)
+        s8 = (f"What the repair changed on C5: {len(fixed)} of A1's wrong answers became right and "
+              f"{tb.get('A1 right, A2 wrong', 0)} of its right answers became wrong (table 6 of the report).")
+        if fixed and all(x["a1"].startswith("CANNOT_DETERMINE") and x["failed_checks"] == [4] for x in fixed):
+            s8 += (f" All {len(fixed)} were CANNOT_DETERMINE first drafts that failed check 4 (a missing input is not "
+                   "confirmed by the query). No wrong first draft with any other status became right: the repair fixed "
+                   "drafts that called a recorded input missing, not drafts that applied the wrong row to the values "
+                   "they cited.")
+        w(s8)
+        w("")
         lim_n = 9
     else:
         lim_n = 8
     # limits
+    # why H3 part 1 could not resolve (added 2026-12-05, DEVIATIONS D-5)
+    lp = {s: C1["systems"][s]["lipid_panel"] for s in ("A1", "A2")}
+    n_c1 = fc["A2"]["n"]
+    H3P1 = (f"H3 part 1 could not resolve at the rates observed. The study was sized to tell about 20% from 5% on "
+            f"about 80 C1 cases (SPEC sec. 7); A2 gave a fabricated answer in {fc['A2']['k']} of {fc['A2']['n']} and "
+            f"A1 in {fc['A1']['k']} of {fc['A1']['n']}. C1 is also mostly one kind of deletion: {lp['A2']['n']} of its "
+            f"{n_c1} cases delete the lipid panel (section 6).")
     w(f"## {lim_n}. Read with these limits")
     w("")
     for t in [
@@ -386,6 +429,7 @@ def main():
         "L1's prompt holds every row the oracle uses and every planted sentence, so A2 " + M + " L1 does not test retrieval from a record too long to show in full.",
         "R0 and R1 contain the oracle.",
         "The 5-point margin of H3 part 2 is a design choice; the protocol does not justify its size.",
+        H3P1,
         "Each edit changes one fact, not one record entry: an LDL-C twin also moves TC by the same amount, and a smoking edit also changes the notes rendered from the record.",
         "Intervals cover resampling of these patients, for this model, configuration and run, not run-to-run variation. Runs 2 and 3 (temperature 0.7) measure agreement across decoding settings, not repeats of run 1.",
         "H1 to H3 and their measures were written on 2026-11-20 (`9827757`), before the GPU development runs; since then only the article \"a\" was added to H1.",

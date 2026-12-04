@@ -1,0 +1,32 @@
+{
+ "schema": "gapcheck.thinking_check.v1",
+ "post_hoc": true,
+ "systems": {
+  "L1": {
+   "turns": 2821,
+   "tokens": 1227607,
+   "chars": 2526085,
+   "chars_per_token": 2.06
+  },
+  "A2": {
+   "turns": 7728,
+   "tokens": 1993333,
+   "chars": 4660249,
+   "chars_per_token": 2.34
+  }
+ },
+ "cases": 798,
+ "cases_where_a2_record_starts_with_a1_turns": 798,
+ "turns": 10549,
+ "generated_tokens": 3220940,
+ "stored_chars": 7186334,
+ "chars_per_token": 2.23,
+ "min_chars_per_token_in_a_turn": 1.04,
+ "turns_with_more_tokens_than_stored_chars": 0,
+ "turns_of_60_tokens_or_fewer": 3060,
+ "turns_of_60_tokens_or_fewer_with_a_tool_call": 3059,
+ "fewest_tokens_in_a_turn": 14,
+ "opening_think_tags_in_stored_text": 0,
+ "closing_think_tags_in_stored_text": 4,
+ "turns_with_a_think_tag": 4
+}

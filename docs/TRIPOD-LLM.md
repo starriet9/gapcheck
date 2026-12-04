@@ -101,4 +101,4 @@ Run 1 was scored on 2026-11-27. The items below changed status or are still open
 | 17 | `RESULTS.md` (every pre-specified outcome), README section Results, the project page, Figure 1, `site/score.json` | Answered |
 | 19a | The primary outcome is reported with its verdict and interval wherever results are (`RESULTS.md`, README, page). Post hoc analyses are labelled as post hoc (`DEVIATIONS.md` D-4, `results/run1_c5_posthoc/`). The author's interpretation and the one-page summary are not written yet | Partly answered |
 | 1, 2 and abstract items 2a–2k | The one-page summary is not made yet | Open |
-| Departures from the protocol (not a TRIPOD-LLM item) | `DEVIATIONS.md` D-1 to D-4; exploratory and post hoc analyses are labelled wherever they are shown | 4 entries |
+| Departures from the protocol (not a TRIPOD-LLM item) | `DEVIATIONS.md` D-1 to D-5; exploratory and post hoc analyses are labelled wherever they are shown | 5 entries |

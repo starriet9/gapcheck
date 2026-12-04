@@ -40,7 +40,11 @@ Verdict words are fixed in the protocol: supported or contradicted when the inte
 | C5 one value moved across a threshold | 112 of 125 (89.6%, 95% CI 84.3 to 94.4) | 83 of 125 (66.4%, 95% CI 56.2 to 75.8) | 99 of 125 (79.2%, 95% CI 72.1 to 86.1) (1) |
 | Average of the eight (primary outcome) | 91.3% (95% CI 88.8 to 93.6) | 88.4% (95% CI 85.8 to 91.0) | 89.9% (95% CI 87.5 to 92.2) |
 
+Where A2 − A1 comes from: +12.8 points on C5 (99 against 83 of 125), −1.7 points on C2a (110 against 112 of 120), +0.8 points on C4 (103 against 102 of 120), and 0 on the other 5. Each condition is one eighth of the primary outcome, so C5 gives +1.6 points of A2 − A1 and the other 7 together −0.1. The verifier's gain on the primary outcome is its gain on C5; section 8 says which answers it repaired there.
+
 R0 and R1 contain the answer key. R0 is correct by construction except on C3a, where the reason is only in a note it does not read. R1 adds keyword rules on notes; where R1 falls below R0, the keyword rules misread a note.
+
+PROTOCOL sec. 5 says that R0 and R1 are correct by construction on C0, C1, C2a, C2b and C5. That holds for R0 only. R1's keyword rules read the notes of every case, in every condition, and R1 is below R0 on C0 (198 of 200) and C5 (123 of 125). On this page, "correct by construction on structured data" says of R1 only that its decision table is the answer key's.
 
 | Condition | R0 | R1 |
 |---|---|---|
@@ -220,6 +224,8 @@ L1 is shown the last three values of each lab code, so its latest-entry rate is 
 
 What the wrong answers on C5 look like. Of A2's 26 wrong answers on C5, all 26 cite the moved value as recorded; in 24, every input the answer key's row needs matches the answer key and the status is still wrong (rule misapplied; L1 10 of 13, A1 22 of 42); 25 passed every verifier check, which does not check which row applies. The categories were fixed before any C5 answer was read: [results/run1_c5_posthoc/REPORT.md](results/run1_c5_posthoc/REPORT.md).
 
+What the repair changed on C5: 16 of A1's wrong answers became right and 0 of its right answers became wrong (table 6 of the report). All 16 were CANNOT_DETERMINE first drafts that failed check 4 (a missing input is not confirmed by the query). No wrong first draft with any other status became right: the repair fixed drafts that called a recorded input missing, not drafts that applied the wrong row to the values they cited.
+
 ## 9. Read with these limits
 
 - The verifier checks provenance and arithmetic only. A2's final answers pass its checks or are forced, by construction, so A2's check results are not independent evidence that its answers are grounded. Whether every needed fact is cited, is the latest value, and supports the claim is not measured.
@@ -228,6 +234,7 @@ What the wrong answers on C5 look like. Of A2's 26 wrong answers on C5, all 26 c
 - L1's prompt holds every row the oracle uses and every planted sentence, so A2 − L1 does not test retrieval from a record too long to show in full.
 - R0 and R1 contain the oracle.
 - The 5-point margin of H3 part 2 is a design choice; the protocol does not justify its size.
+- H3 part 1 could not resolve at the rates observed. The study was sized to tell about 20% from 5% on about 80 C1 cases (SPEC sec. 7); A2 gave a fabricated answer in 1 of 79 and A1 in 1 of 79. C1 is also mostly one kind of deletion: 64 of its 79 cases delete the lipid panel (section 6).
 - Each edit changes one fact, not one record entry: an LDL-C twin also moves TC by the same amount, and a smoking edit also changes the notes rendered from the record.
 - Intervals cover resampling of these patients, for this model, configuration and run, not run-to-run variation. Runs 2 and 3 (temperature 0.7) measure agreement across decoding settings, not repeats of run 1.
 - H1 to H3 and their measures were written on 2026-11-20 (`9827757`), before the GPU development runs; since then only the article "a" was added to H1.
