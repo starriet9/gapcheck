@@ -11,7 +11,7 @@
    "created_at": "2026-11-19T12:26:05Z",
    "state": "closed",
    "merged_at": "2026-11-20T18:39:47Z",
-   "checked_at": "2026-11-27",
+   "checked_at": "2026-12-05",
    "user": "starriet9"
   },
   {
@@ -25,7 +25,7 @@
    "state": "open",
    "merged_at": null,
    "user": "starriet9",
-   "checked_at": "2026-11-27"
+   "checked_at": "2026-12-05"
   },
   {
    "id": "pr1796",
@@ -38,7 +38,20 @@
    "state": "open",
    "merged_at": null,
    "user": "starriet9",
-   "checked_at": "2026-11-27"
+   "checked_at": "2026-12-05"
+  },
+  {
+   "id": "pr1813",
+   "kind": "pull_request",
+   "repo": "synthetichealth/synthea",
+   "number": 1813,
+   "title": "Give insulin and diabetic kidney codes only to patients with diabetes",
+   "url": "https://github.com/synthetichealth/synthea/pull/1813",
+   "created_at": "2026-12-02T17:25:18Z",
+   "state": "open",
+   "merged_at": null,
+   "user": "starriet9",
+   "checked_at": "2026-12-05"
   },
   {
    "id": "c1793",
@@ -50,7 +63,7 @@
    "url": "https://github.com/synthetichealth/synthea/issues/1793#issuecomment-7015036080",
    "created_at": "2026-11-19T16:21:23Z",
    "state": "open",
-   "checked_at": "2026-11-27",
+   "checked_at": "2026-12-05",
    "user": "starriet9",
    "issue_user": "nicoveraz"
   },
@@ -66,7 +79,7 @@
    "state": "open",
    "user": "nicoveraz",
    "issue_user": "nicoveraz",
-   "checked_at": "2026-11-27"
+   "checked_at": "2026-12-05"
   }
  ]
 }

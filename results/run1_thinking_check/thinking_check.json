@@ -28,5 +28,9 @@
  "fewest_tokens_in_a_turn": 14,
  "opening_think_tags_in_stored_text": 0,
  "closing_think_tags_in_stored_text": 4,
+ "closing_think_tags_by_system": {
+  "A2": 3,
+  "L1": 1
+ },
  "turns_with_a_think_tag": 4
 }

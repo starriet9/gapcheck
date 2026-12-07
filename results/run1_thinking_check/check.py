@@ -1,8 +1,8 @@
-"""Was thinking off in run 1? A check by token count (written 2026-12-05, after the results).
+"""Was thinking off in run 1? A check by token count (written 2026-12-04 UTC, after the results).
 
 The server was started with --chat-template-kwargs '{"reasoning_effort": "medium"}' and every
 request sent chat_template_kwargs {"enable_thinking": false} (configs/run1.json; docs/SERVING.md
-sec. 3). The harness stores a model turn's text and tool calls and no reasoning field, and the
+sec. 5). The harness stores a model turn's text and tool calls and no reasoning field, and the
 server log was not collected (RUNS.md sec. 6). The server's count of generated tokens
 (usage.server_predicted_n) includes reasoning tokens; the stored text and tool calls do not.
 If a reasoning block had been generated before each answer, turns would hold more tokens than
@@ -61,10 +61,12 @@ def main():
     tok = sum(r[1] for r in rows)
     chars = sum(r[2] for r in rows)
     opening = closing = 0
+    closing_by = {}
     for r in rows:
         for m in TAG.finditer(r[4]):
             if m.group(0).startswith("</"):
                 closing += 1
+                closing_by[r[0]] = closing_by.get(r[0], 0) + 1
             else:
                 opening += 1
     out.update({
@@ -81,6 +83,7 @@ def main():
         "fewest_tokens_in_a_turn": min(r[1] for r in rows),
         "opening_think_tags_in_stored_text": opening,
         "closing_think_tags_in_stored_text": closing,
+        "closing_think_tags_by_system": closing_by,
         "turns_with_a_think_tag": sum(1 for r in rows if TAG.search(r[4])),
     })
     for d in out["systems"].values():

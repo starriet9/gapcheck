@@ -2,7 +2,16 @@
 
 A care-gap agent. No alert until code re-checks the evidence.
 
-<!-- USER: your own sentences here if you want them (what it is; after the test, the primary result) -->
+**Change one fact in a patient record. Does the agent's answer follow?**
+
+gapcheck is a statin care-gap agent that shows no alert until code has re-checked the evidence it cites, and a pre-registered test of it: 798 synthetic records, 598 of them with one fact edited. The answer should change when that fact decides and stay the same when it does not.
+
+**What the one pre-registered run found**
+
+- **The agent did not beat the whole record in one prompt.** Accuracy averaged over the eight conditions: agent with a code verifier (A2) 89.9%, the same agent before the verifier (A1) 88.4%, whole record in one prompt (L1) 91.3%. A2 − L1 = −1.3 points (95% CI −3.8 to +1.1): unresolved.
+- **The verifier added 1.5 points, all in one place.** A2 − A1 = +1.5 points (95% CI +0.2 to +2.9): +1.6 on records where one value was moved across a threshold (C5) and −0.1 on the other seven conditions together.
+- **On threshold edits, what remained were rule errors, not reading errors** (post hoc). In 24 of A2's 26 wrong answers on C5 (A2 99 of 125 correct, 1 forced fallback; A1 83), every value the answer key's row needs was right and the status was still wrong. The verifier re-checks the evidence, not which guideline row applies.
+- **Four bugs found in the data generator on the way.** Fixes sent to Synthea, one merged ([below](#bugs-found-in-the-data-source-fixes-sent-upstream)).
 
 ![A care-gap alert from a development run: the code verifier rejects the agent's first draft, then the evidence rows it checked](site/figures/card.gif)
 
@@ -14,7 +23,7 @@ A care-gap agent. No alert until code re-checks the evidence.
 
 1. **Reads.** The agent queries a patient's longitudinal record with tools (labs, diagnoses, medications, notes) and computes 10-year risk with the PREVENT equations.
 2. **Claims.** It answers with a status and a list of claims. Each claim cites a record row, a risk calculation, or a "not on record" query.
-3. **Gets checked.** Code re-reads every cited row, recomputes every risk and re-runs every "not on record" query. A failed claim sends the draft back once; if it fails again, no alert is shown. The verifier never sees the answer key. It re-checks the cited evidence and the arithmetic, not the guideline decision.
+3. **Gets checked.** Code runs four checks: it re-reads every cited row, recomputes every risk, re-runs every "not on record" query, and checks that every input the named guideline row needs is cited. A failed claim sends the draft back once; if it fails again, no alert is shown. The verifier never sees the expected answer for a record; it knows which inputs each guideline row needs, not which row is right. It re-checks the cited evidence and the arithmetic, not the guideline decision.
 
 ## How it is tested
 
@@ -32,11 +41,11 @@ Each base patient is a synthetic longitudinal record (Synthea v4.0.0, with the p
 | C3b: the same reason sentence where no statin is indicated | unchanged |
 | C4: distractor in a note (negation, a relative's statin, a deferral, stable liver tests) | unchanged |
 
-C0 is the unedited record. Systems: R0 (the oracle on structured data only), R1 (R0 plus keyword rules on notes), L1 (one conversation on the serialized record, with the risk calculator as its only tool), A1 (a tool-using agent) and A2 (A1 plus a code verifier that re-checks every cited source and computed risk). The primary outcome, analysis and hypotheses are fixed in [PROTOCOL.md](PROTOCOL.md) before the test set is drawn.
+C0 is the unedited record. Systems: R0 (the oracle on structured data only), R1 (R0 plus keyword rules on notes), L1 (one conversation on the serialized record, with the risk calculator as its only tool), A1 (a tool-using agent) and A2 (A1 plus a code verifier that re-checks every cited source and computed risk). The primary outcome, analysis and hypotheses were fixed in [PROTOCOL.md](PROTOCOL.md) before the test set was drawn.
 
 ## Results (run 1)
 
-One pre-registered run: 798 cases from 260 synthetic patients, five systems, temperature 0, Qwen3.8-Flash-Next (4-bit GGUF) on one rented GPU. Counts are k of n (rate, 95% CI from 10,000 patient-level resamples). R0 and R1 contain the answer key and are correct by construction on structured data.
+One pre-registered run: 798 cases from 260 synthetic patients, five systems, temperature 0, Qwen3.8-Flash-Next (4-bit GGUF) on one rented GPU. Counts are k of n (rate, 95% CI from 10,000 patient-level resamples). R0 and R1 contain the answer key. R0 is correct by construction on structured data; R1 falls below it only where its keyword rules misread a note (198 of 200 on C0, 123 of 125 on C5).
 
 | Edit to the record | Rules | Agent before the verifier (A1) | Agent with a code verifier (A2) |
 |---|---|---|---|
@@ -52,7 +61,7 @@ Weakest condition for the agent with a code verifier (A2): C5 one value moved ac
 - **H2 (A2 more accurate than the keyword rule R1 on C3a, C3b and C4): unresolved**; A2 − R1 = −4.4 points (95% CI −10.4 to +1.4). R1 contains the answer key, so this compares A2 with an answer-key-plus-keyword baseline.
 - **H3 (A2 against A1 on C1 and C2): unresolved.** Part 1, fabricated certainty on C1: unresolved; A2 1 of 79, A1 1 of 79, the same case (no discordant case). Part 2, over-abstention within a 5-point margin: met; C2a A2 10 of 120, A1 8 of 120, A2 − A1 = +1.7 points (95% CI 0 to +4.2); C2b 0 of 34 for both.
 
-Unresolved means the interval includes 0; it does not show that the systems are equal. L1's prompt holds every row the answer key uses, so these comparisons do not test retrieval from a record too long to show in full. [RESULTS.md](RESULTS.md) has every pre-specified outcome and the limits to read them with.
+Unresolved means the interval includes 0; it does not show that the systems are equal. L1's prompt held everything the answer key uses, so these comparisons do not cover records where one prompt cannot hold what the answer needs. [RESULTS.md](RESULTS.md) has every pre-specified outcome and the limits to read them with.
 
 <details><summary>Accuracy by condition (the eight conditions of the primary outcome)</summary>
 
@@ -76,14 +85,16 @@ Synthea is the open-source generator behind the synthetic patients (status at th
 - [synthetichealth/synthea#1794](https://github.com/synthetichealth/synthea/pull/1794) (merged): patients with hypertension never got a kidney-function result; the wellness check tested a diagnosis code that no module has created since 2019.
 - [synthetichealth/synthea#1795](https://github.com/synthetichealth/synthea/pull/1795): kidney function was one CKD stage off, and end-stage patients got normal values (from the discussion in [#1793](https://github.com/synthetichealth/synthea/issues/1793)).
 - [synthetichealth/synthea#1796](https://github.com/synthetichealth/synthea/pull/1796): the same seed produced different patients in different time zones.
+- [synthetichealth/synthea#1813](https://github.com/synthetichealth/synthea/pull/1813): people with hypertension and no diabetes were coded with diabetic kidney disease and given insulin (reported in 2023, issue [#1343](https://github.com/synthetichealth/synthea/issues/1343), still open). A development run found this one: a model and the answer key put one patient in different guideline rows, and the record turned out to contradict itself; 826 of 9,883 adults in the development set had such a record.
 
-<!-- USER: 1-2 sentences -->
+The first of these came from a count made before any model ran: 81% of adults had no usable kidney-function result. Tracing one cause led to a diagnosis code that the generator had not created since 2019, so patients with hypertension were never tested. I sent each fix to Synthea because a patch kept in my own repository helps only me; the test here still runs on the released v4.0.0, with every patch listed in [SPEC sec. 4.1](SPEC.md#41-known-synthea-limits-measured-at-day-0-9862-adults-aged-3079-and-patches).
 
 ## Limits
 
 - Synthetic patients (Synthea v4.0.0) with disclosed patches. The mix of test cases is designed, so no count is a prevalence.
 - Ground truth is the guideline as encoded in a decision table, not clinical judgment. GAP is a prompt for review, not a finding of poor care.
 - Notes are templated and favor keyword rules; lipid and eGFR values are generator values. Research prototype, not medical advice.
+- This test: one open-weights model in one 4-bit quantization; one run at temperature 0 (two repeat runs pending); an answer key encoded and checked by one author, who is not a physician.
 
 The full list is in [SPEC sec. 11](SPEC.md#11-limits-fixed-text-for-readme-dashboard-and-write-up).
 
@@ -117,7 +128,7 @@ Synthetic records only (Synthea): no human participants and no patient data, so 
 
 ## How it was built
 
-I came up with the idea and the design, and developed them in discussion with several AI agents. The code was written by AI coding agents under my direction.
+I came up with the idea and the design, and developed them in discussion with several AI agents. I decided the protocol, checked all 28 items of the answer key against the guideline text and labeled 30 development cases by hand. The code was written by AI coding agents under my direction.
 
 ## License and data
 
@@ -126,6 +137,13 @@ Generated data is synthetic (Synthea, whose output is public domain per the Synt
 
 ## Author
 
-Jun-Young Cha, DDS, PhD ([github.com/starriet9](https://github.com/starriet9))
+Jun-Young Cha, DDS, PhD. I study whether a model's output follows the evidence in front of it, or falls back on what is typical or on what it is told. Four public tests ask this:
 
-<!-- USER: one line, contact -->
+- **[follow-the-heart](https://github.com/starriet9/follow-the-heart)**: does a fine-tuned vision-language model's box follow each patient's own heart motion on echocardiograms, or the average motion?
+- **[between-the-cuffs](https://github.com/starriet9/between-the-cuffs)**: does a blood-pressure forecast after spinal anesthesia gain from the patient's own heart rate and pulse-oximeter waveform, or do as well with another patient's?
+- **[if-you-say-so](https://github.com/starriet9/if-you-say-so)**: does a tool-using agent correct a user's wrong figure, or go along with it?
+- **gapcheck** (this project): does a statin care-gap agent change its answer when, and only when, a deciding fact in the patient record changes?
+
+My doctoral work at Seoul National University was on deep learning for radiographs (keypoint detection and panoptic segmentation), and I came to it from clinical practice as a dentist.
+
+Contact: starriet9@gmail.com · [Google Scholar](https://scholar.google.com/citations?user=3o4upREAAAAJ) · [github.com/starriet9](https://github.com/starriet9)

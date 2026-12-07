@@ -1,5 +1,5 @@
-/* Alert card: three examples as tabs. Without this script all three are shown
-   one under the other. Nothing moves on its own. ?tab=N (0-2) opens tab N. */
+/* Alert card: its examples as tabs. Without this script they are all shown
+   one under the other. Nothing moves on its own. ?tab=N (from 0) opens tab N. */
 (function () {
   "use strict";
   var card = document.getElementById("card");

@@ -51,6 +51,7 @@ from pathlib import Path
 ALLOWED_EMAILS = {
     "294386472+starriet9@users.noreply.github.com",  # public author identity
     "noreply@anthropic.com",                         # Co-Authored-By trailer
+    "starriet9@gmail.com",                           # the author's public contact (README, page)
 }
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
 HOME_PATH = re.compile(r"/(?:home|Users)/[A-Za-z0-9._-]+")

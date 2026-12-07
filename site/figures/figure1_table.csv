@@ -1,4 +1,4 @@
-system,condition,n,k,est,ci_lo,ci_hi,by_construction
+system,condition,n,k,est,ci_lo,ci_hi,answer_key_decides
 R0,C0,200,200,1.0,1.0,1.0,True
 R0,C1,79,79,1.0,1.0,1.0,True
 R0,C3a,80,0,0.0,0.0,0.0,False

@@ -4,9 +4,9 @@
  "tabs": [
   {"id": "gap", "label": "Gap found", "case_id": "case_3f2531b19843",
    "run_id": "local_flashnext_1119/run", "system": "A2", "chosen_by": "author"},
-  {"id": "missing", "label": "Data missing", "case_id": "case_2eed072b0c09",
+  {"id": "missing", "label": "Gap holds", "case_id": "case_2eed072b0c09",
    "run_id": "gpu_smoke/np8/p3", "system": "A2", "chosen_by": "author"},
-  {"id": "withdrawn", "label_by_status": {"CANNOT_DETERMINE": "Alert withdrawn"}, "label_otherwise": "Answered anyway",
+  {"id": "withdrawn", "label_by_status": {"CANNOT_DETERMINE": "No alert"}, "label_otherwise": "Answered anyway",
    "case_id": "case_193a624ff0d0", "run_id": "gpu_smoke/np8/p1", "system": "A2",
    "base_case_id": "case_9bb86c75ec21", "base_run_id": "gpu_smoke/np8/p4", "chosen_by": "author"}
  ],

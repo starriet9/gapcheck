@@ -9,9 +9,9 @@
    "reply": {"event": "c1793_reply", "text": "The emergency physician who had reported the kidney panel checked both findings, agreed, and said they will base their own fix on this one."}},
   {"id": "pr_timezone", "event": "pr1796",
    "finding": "The same seed produced different patients in different time zones."},
-  {"id": "pr_nephropathy", "event": null,
+  {"id": "pr_nephropathy", "event": "pr1813",
    "finding": "People with hypertension and no diabetes were coded with diabetic kidney disease and given insulin.",
-   "detail": "Open since 2023 (issue #1343).",
-   "note": "The evaluation found this one: a model disagreed with the answer key on one record, and the record turned out to contradict itself. 826 of 9,883 adults were affected."}
+   "detail": "Reported in 2023 (issue #1343, still open).",
+   "note": "A development run found this one: a model and the answer key put one patient in different guideline rows, and the record turned out to contradict itself. 826 of 9,883 adults in the development set had such a record."}
  ]
 }

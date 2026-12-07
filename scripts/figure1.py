@@ -13,9 +13,11 @@ Layout: one block per condition (C0 on top, then the edits that must change
 the answer, C1 C3a C5, then the edits that must not, C2a C2b C3b C4), the
 condition name on its own line, one sub-row per system. Marks: R1 gray square,
 L1 blue circle, A1 orange diamond, A2 aqua triangle (shape and color both carry
-identity). R1 cells that are correct by construction (C0, C1, C2a, C2b, C5;
-SPEC 6) are open squares. R0 is in the table only (SPEC 9). Numbers come only
-from the score file; nothing is typed in.
+identity). The legend, with each system's name, is above the plot. R1 cells
+where the answer key alone decides (C0, C1, C2a, C2b, C5; SPEC 6) are open
+squares: R0 is correct there by construction, and R1, which contains R0, falls
+below it only where a keyword rule misreads a note. R0 is in the table only
+(SPEC 9). Numbers come only from the score file; nothing is typed in.
 """
 from __future__ import annotations
 
@@ -34,7 +36,12 @@ TABLE_SYSTEMS = ("R0", "R1", "L1", "A1", "A2")
 GROUPS = (("", ("C0",)),
           ("Edits that must change the answer", ("C1", "C3a", "C5")),
           ("Edits that must not change it", ("C2a", "C2b", "C3b", "C4")))
+# Conditions on which the answer key (R0) alone decides. R0 is correct there by construction;
+# R1 contains R0 and can still miss where a keyword rule misreads a note.
 BY_CONSTRUCTION = {"R0": {"C0", "C1", "C2a", "C2b", "C5"}, "R1": {"C0", "C1", "C2a", "C2b", "C5"}}
+LEGEND_NAME = {"R1": "R1 keyword rule", "L1": "L1 one prompt",
+               "A1": "A1 agent before verifier", "A2": "A2 agent with verifier"}
+KEY_DECIDES = "R1 where the answer key alone decides"
 SYSTEM_NAME = {"R0": "R0 rules, structured data", "R1": "R1 rules + keywords",
                "L1": "L1 whole record in one prompt", "A1": "A1 agent", "A2": "A2 agent + verifier"}
 # Light colors (validated: dataviz reference palette slots 1-3, all-pairs PASS;
@@ -113,7 +120,19 @@ def render(score: dict | None, inline: bool = False, systems=SYSTEMS) -> str:
     y = 6
     rows.append(f'<text x="{LEFT}" y="{y + 11}" class="f1t" fill="{c("ink2")}">'
                 f'Percent correct (exact status), 95% CI</text>')
-    y += 22
+    y += 24
+    leg = []          # legend above the plot: one named entry per system, two per line
+    for i, s in enumerate(systems):
+        lx = LEFT + (186 if i % 2 else 0)
+        leg.append(marker(s, lx + 5, y + 4, False, inline))
+        leg.append(f'<text x="{lx + 15}" y="{y + 8}" class="f1a" fill="{c("ink")}">{escape(LEGEND_NAME.get(s, s))}</text>')
+        if i % 2 or i == len(systems) - 1:
+            y += 17
+    if "R1" in systems:
+        leg.append(marker("R1", LEFT + 5, y + 4, True, inline))
+        leg.append(f'<text x="{LEFT + 15}" y="{y + 8}" class="f1a" fill="{c("ink")}">{escape(KEY_DECIDES)}</text>')
+        y += 17
+    y += 6
     top = y
     marks = []
     blocks = []
@@ -140,8 +159,8 @@ def render(score: dict | None, inline: bool = False, systems=SYSTEMS) -> str:
                     k = round(v["est"] * n) if n else None
                     tip = (f"{SYSTEM_NAME[s]}, {cond}: {k} of {n} ({pct(v['est'])}%, "
                            f"95% CI {pct(lo)} to {pct(hi)})"
-                           + ((", correct by construction" if k == n else
-                               ", the answer key decides here; the misses come from keyword rules on notes")
+                           + ((", the answer key alone decides here" if k == n else
+                               ", the answer key alone decides here; the misses come from keyword rules on notes")
                               if hollow else ""))
                     sc = c(s)
                     whisker = (f'<line x1="{x_of(lo):.1f}" x2="{x_of(hi):.1f}" y1="{cy:.1f}" '
@@ -161,18 +180,7 @@ def render(score: dict | None, inline: bool = False, systems=SYSTEMS) -> str:
         anchor = "middle"
         grid.append(f'<text x="{x:.1f}" y="{bottom + 14:.1f}" text-anchor="{anchor}" class="f1a" '
                     f'fill="{c("ink2")}">{int(t * 100)}</text>')
-    y = bottom + 34
-    leg = []
-    xs = LEFT
-    for s in systems:
-        leg.append(marker(s, xs + 5, y - 4, False, inline))
-        leg.append(f'<text x="{xs + 14}" y="{y}" class="f1a" fill="{c("ink")}">{s}</text>')
-        xs += 46
-    if "R1" in systems:
-        leg.append(marker("R1", xs + 5, y - 4, True, inline))
-        leg.append(f'<text x="{xs + 14}" y="{y}" class="f1a" fill="{c("ink")}">by construction</text>')
-    y += 10
-    h = y + 4
+    h = bottom + 24
     bg = "" if inline else f'<rect width="{W}" height="{h:.0f}" fill="{LIGHT["bg"]}"/>'
     style = ("" if inline else
              "<style>text{font-family:-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,"
@@ -199,12 +207,12 @@ def table_rows(score: dict) -> list[dict]:
                 lo, hi = v["ci"]
                 out.append({"system": s, "condition": cond, "n": n, "k": round(v["est"] * n),
                             "est": round(v["est"], 4), "ci_lo": round(lo, 4), "ci_hi": round(hi, 4),
-                            "by_construction": cond in BY_CONSTRUCTION.get(s, set())})
+                            "answer_key_decides": cond in BY_CONSTRUCTION.get(s, set())})
         m = acc["systems"][s]["macro"]
         out.append({"system": s, "condition": "macro", "n": None, "k": None,
                     "est": round(m["est"], 4), "ci_lo": round(m["ci"][0], 4) if m["ci"][0] is not None else None,
                     "ci_hi": round(m["ci"][1], 4) if m["ci"][1] is not None else None,
-                    "by_construction": False})
+                    "answer_key_decides": False})
     return out
 
 

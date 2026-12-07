@@ -1071,7 +1071,7 @@
     },
     "conventions_sha256": "a6ad3ab5eebf74f989e4c6ab516f86a9d57a93cd286a58575f15b80b8395376f"
    },
-   "label": "Data missing",
+   "label": "Gap holds",
    "label_warn": false
   },
   {
@@ -1432,7 +1432,7 @@
     },
     "conventions_sha256": "a6ad3ab5eebf74f989e4c6ab516f86a9d57a93cd286a58575f15b80b8395376f"
    },
-   "label": "Alert withdrawn",
+   "label": "No alert",
    "label_warn": false,
    "base": {
     "case_id": "case_9bb86c75ec21",

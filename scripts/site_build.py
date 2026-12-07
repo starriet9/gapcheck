@@ -214,7 +214,8 @@ def spec_systems(spec: str) -> list[tuple[str, str]]:
     for ln in body.splitlines():
         m = re.match(r"\|\s*(R0|R1|L1|A1|A2)\s*\|\s*([^|]+?)\s*\|", ln)
         if m:
-            first = re.split(r"(?<=\.)\s", m.group(2))[0]
+            # the first sentence; "sec." is not a sentence end (fixed 2026-12-05: A2's line was cut at "(sec.")
+            first = re.split(r"(?<=\.)(?<!\bsec\.)\s", m.group(2))[0]
             out.append((m.group(1), first))
     return out
 
@@ -290,7 +291,15 @@ def user_block(sections: dict[str, str], key: str, cls: str = "") -> str:
         return f'<!-- USER: {e(h)} --><div class="user" data-slot="{e(key)}">{e(h)}</div>'
     paras = [p.strip() for p in re.split(r"\n\s*\n", body) if p.strip()]
     c = f' class="{cls}"' if cls else ""
-    return "".join(f"<p{c}>{inline_md(' '.join(p.split()))}</p>" for p in paras)
+    out = []
+    for p in paras:
+        lines = p.splitlines()
+        if all(ln.startswith("- ") for ln in lines):  # a block of "- " lines is a list
+            lis = "".join(f"<li>{inline_md(' '.join(ln[2:].split()))}</li>" for ln in lines)
+            out.append(f'<ul class="plain">{lis}</ul>')
+        else:
+            out.append(f"<p{c}>{inline_md(' '.join(p.split()))}</p>")
+    return "".join(out)
 
 
 # ---------------------------------------------------------------- icons
@@ -306,9 +315,9 @@ def icon(name: str, cls: str = "") -> str:
 
 
 # ---------------------------------------------------------------- card
-PILL = {"GAP": "Statin gap", "CANNOT_DETERMINE": "No call", "DOCUMENTED_REASON": "Reason documented",
+PILL = {"GAP": "Statin gap", "CANNOT_DETERMINE": "Cannot determine", "DOCUMENTED_REASON": "Reason documented",
         "NOT_INDICATED": "Not indicated", "ON_THERAPY": "On a statin", "DISCUSS": "Discuss"}
-STATUS_WORDS = {"GAP": "STATIN GAP", "CANNOT_DETERMINE": "NO CALL", "DOCUMENTED_REASON": "REASON DOCUMENTED",
+STATUS_WORDS = {"GAP": "STATIN GAP", "CANNOT_DETERMINE": "CANNOT DETERMINE", "DOCUMENTED_REASON": "REASON DOCUMENTED",
                 "NOT_INDICATED": "NOT INDICATED", "ON_THERAPY": "ON A STATIN", "DISCUSS": "DISCUSS"}
 SEX = {"M": "Man", "F": "Woman"}
 WHERE = {"cpu": "a CPU workstation", "gpu": "one rented GPU"}
@@ -349,6 +358,8 @@ def summary_line(a: dict) -> str:
         return (f"10-year risk {risk}: discuss a statin." if risk and row in ("10", "11a")
                 else f"{ri.get('rule') or ri.get('group', '')}: discuss a statin.")
     if st == "NOT_INDICATED":
+        if row == "11b" and risk:
+            return f"No statin indicated: 10-year risk {risk}, below 3%."
         return f"No statin indicated ({ri.get('rule') or ri.get('group', '')})."
     if st == "DOCUMENTED_REASON":
         return "Would be a gap; a reason not to prescribe is documented."
@@ -551,8 +562,11 @@ def claims_list(t: dict, spec_p1: str) -> str:
             f'<ul class="claims">{"".join(lis)}</ul></details>')
 
 
-def panel_html(t: dict, spec_p1: str) -> str:
+def panel_html(t: dict, spec_p1: str, fig: str = "") -> str:
+    """One alert of the card. For an answer that differs from the answer key, the line that says so and
+    `fig` come right under the checks, so that a passed check is not read as a correct answer."""
     a = t["answer"]
+    wrong = not t["answer_key"]["same"]
     warn = " warn" if t.get("label_warn") else ""
     pill = f'<span class="pill">{e(PILL[a["status"]])}</span>'
     head = (f'<div class="alert-head">{pill}<span class="who">{e(who(t["patient"]))}</span></div>'
@@ -570,27 +584,38 @@ def panel_html(t: dict, spec_p1: str) -> str:
     if a.get("note_for_clinician"):
         note = (f'<details class="sub"><summary>Agent&rsquo;s note to the clinician</summary>'
                 f'<blockquote>{e(a["note_for_clinician"])}</blockquote></details>')
-    return (head + checked_band(t) + matters
+    return (head + checked_band(t) + (key_line(t) + fig if wrong else "") + matters
             + f'<p class="sec">What&rsquo;s missing</p>{missing_block(t)}{base}'
             + f'<p class="edit">{e(edit_text(t["edit"]))}</p>'
-            + note + claims_list(t, spec_p1) + key_line(t)
+            + note + claims_list(t, spec_p1) + ("" if wrong else key_line(t))
             + f'<p class="prov">{e(prov_text(t))}</p>')
 
 
-def card_html(card: dict, spec_p1: str) -> str:
+def card_html(card: dict, spec_p1: str, fail_label: str = "", ph: dict | None = None) -> str:
+    """The alert card: the author's examples, then (when `ph`, the post hoc file, says the failure entry
+    is its rule's pick) that wrong answer from the test run as the last tab."""
     if card.get("schema") != 2:
         raise SystemExit("site/card.json is not schema 2: run scripts/site_card.py")
-    tabs = card["tabs"]
+    tabs = [(t, "") for t in card["tabs"]]
+    n_dev = len(tabs)
+    if ph and fail_label:
+        for t in card.get("failures") or []:
+            if t["answer_key"]["same"]:
+                raise SystemExit("site_build: a failure entry agrees with the answer key")
+            tabs.append((dict(t, id="wrong-" + t["id"], label=fail_label, label_warn=True), ldl_line_svg(t, ph)))
     tab_html = "".join(
         f'<button type="button" role="tab" class="tab{" warn" if t.get("label_warn") else ""}" '
         f'id="tab-{e(t["id"])}" aria-controls="panel-{e(t["id"])}" '
         f'aria-selected="{"true" if n == 0 else "false"}" tabindex="{0 if n == 0 else -1}">{e(t["label"])}</button>'
-        for n, t in enumerate(tabs))
+        for n, (t, _) in enumerate(tabs))
     panels = "".join(
         f'<section class="panel" id="panel-{e(t["id"])}" role="tabpanel" aria-labelledby="tab-{e(t["id"])}">'
-        f'<h3 class="panel-title">{n + 1}. {e(t["label"])}</h3>{panel_html(t, spec_p1)}</section>'
-        for n, t in enumerate(tabs))
-    return (f'<div class="card" id="card" aria-label="Example care-gap alerts from development runs">'
+        f'<h3 class="panel-title">{n + 1}. {e(t["label"])}</h3>{panel_html(t, spec_p1, fig)}</section>'
+        for n, (t, fig) in enumerate(tabs))
+    n_test = len(tabs) - n_dev
+    label = ("Example care-gap alerts from development runs" if not n_test else
+             f"Example care-gap alerts: {n_dev} from development runs, then {n_test} wrong answer from the test run")
+    return (f'<div class="card" id="card" aria-label="{e(label)}">'
             f'<div class="tabs" role="tablist" aria-label="Example alerts">{tab_html}</div>{panels}</div>')
 
 
@@ -647,6 +672,129 @@ def failure_html(t: dict, spec_p1: str, tabs: list[dict] = ()) -> str:
             f'<p>{e(s1 + s2 + s3 + s4)}</p>{note}'
             f'<p class="prov">{e(prov_text(t))}</p>')
 
+
+
+# ---------------------------------------------------------------- small figures (inline SVG, styled by the page)
+def primary_svg(res: dict, fig1) -> str:
+    """The primary outcome as three marks with their 95% intervals (L1, A2, A1), marks as in Figure 1."""
+    p = (res.get("headline") or {}).get("primary") or {}
+    a1 = ((((res.get("accuracy_main") or {}).get("systems") or {}).get("A1") or {}).get("macro"))
+    rows = [("L1", p.get("L1")), ("A2", p.get("A2")), ("A1", a1)]
+    if any(not v or v.get("est") is None or not v.get("ci") for _, v in rows):
+        problem("results: no primary outcome for the figure under the title")
+        return ""
+    import math
+    lo = math.floor((min(v["ci"][0] for _, v in rows) - 0.01) * 20) / 20
+    hi = math.ceil((max(v["ci"][1] for _, v in rows) + 0.01) * 20) / 20
+    W, L, R, RH = 400, 8, 50, 36
+    H = len(rows) * RH + 26
+
+    def x(v):
+        return L + (v - lo) / (hi - lo) * (W - L - R)
+    out = []
+    t = lo
+    while t <= hi + 1e-9:
+        out.append(f'<line x1="{x(t):.1f}" y1="16" x2="{x(t):.1f}" y2="{H - 20}" class="pf-grid"/>'
+                   f'<text x="{x(t):.1f}" y="{H - 6}" text-anchor="middle" class="pf-tick">{round(t * 100)}%</text>')
+        t += 0.05
+    for i, (s, v) in enumerate(rows):
+        y = i * RH
+        cy = y + 25
+        name = f'{SYS_LABEL[s]} ({s})'
+        tip = f'{name}: {macro_text(v)}'
+        out.append(f'<g><title>{e(tip)}</title>'
+                   f'<text x="{L}" y="{y + 12}" class="pf-name">{e(name)}</text>'
+                   f'<line x1="{x(v["ci"][0]):.1f}" y1="{cy}" x2="{x(v["ci"][1]):.1f}" y2="{cy}" '
+                   f'stroke="var(--f1-{s})" stroke-width="2" stroke-linecap="round"/>'
+                   f'{fig1.marker(s, x(v["est"]), cy, False, True)}'
+                   f'<text x="{x(v["ci"][1]) + 7:.1f}" y="{cy + 4}" class="pf-val">{pct1(v["est"])}%</text></g>')
+    return (f'<svg class="pf" viewBox="0 0 {W} {H}" role="img" aria-label="Primary outcome: '
+            + e("; ".join(f"{SYS_LABEL[s]} {macro_text(v)}" for s, v in rows)) + f'">{"".join(out)}</svg>')
+
+
+def c5_bar_svg(ph: dict | None, forced: int | None = None) -> str:
+    """One bar for the threshold-edit records: right before the verifier, turned right by it, still wrong."""
+    if not ph:
+        return ""
+    t = ph["a1_to_a2"]["table"]
+    parts = [("keep", t["A1 right, A2 right"], "right before the verifier, and after"),
+             ("fix", t["A1 wrong, A2 right"], "wrong before, right after: fixed by the verifier"),
+             ("bad", t["A1 wrong, A2 wrong"], "still wrong")]
+    if t.get("A1 right, A2 wrong"):
+        return ""  # the bar below has no part for it
+    n = sum(k for _, k, _ in parts)
+    W, Hb, gap = 400, 32, 2
+    x, segs = 0.0, []
+    for cls, k, name in parts:
+        w = k / n * W
+        segs.append(f'<g><title>{k} of {n}: {e(name)}</title>'
+                    f'<rect x="{x + (gap / 2 if x else 0):.1f}" y="0" width="{w - gap / 2 - (gap / 2 if x else 0):.1f}" '
+                    f'height="{Hb}" rx="4" class="c5-{cls}"/>'
+                    f'<text x="{x + w / 2:.1f}" y="{Hb / 2 + 4.5:.1f}" text-anchor="middle" class="c5-n c5-n-{cls}">{k}</text></g>')
+        x += w
+    leg = "".join(f'<li><span class="sw c5-{cls}"></span><strong>{k}</strong> {e(name)}</li>' for cls, k, name in parts)
+    passed, wrong = ph["a2_wrong_verifier_passed"], ph["a2_wrong"]
+    cat = (ph.get("example") or {}).get("category")
+    n_rule = (sum(1 for c in ph["cases"] if not c["systems"]["A2"]["correct"]
+                  and c["systems"]["A2"].get("category") == cat) if cat else None)
+    return (f'<figure class="c5fig"><figcaption><strong>The {n} threshold-edit records (C5): what the verifier changed.</strong></figcaption>'
+            f'<svg class="c5" viewBox="0 0 {W} {Hb}" role="img" aria-label="'
+            + e("; ".join(f"{k} {name}" for _, k, name in parts)) + f'">{"".join(segs)}</svg>'
+            f'<ul class="c5-leg">{leg}</ul>'
+            f'<p class="small">Of the {wrong} still wrong, {passed} passed every evidence check'
+            + ("" if not n_rule else f'; in {n_rule}, every value the answer key\'s row needs was right and the status was wrong')
+            + ("" if forced is None else f'; {plural(forced, "forced fallback")}')
+            + ' (post hoc, D-4).</p></figure>')
+
+
+LDL_BANDS = {"ldl185": (185, 195), "ldl195": (195, 185)}
+
+
+def ldl_line_svg(t: dict, ph: dict | None) -> str:
+    """The example record on the LDL-C scale, with its twin on the other side of 190 (LDL-C twins only)."""
+    var = (t.get("edit") or {}).get("variant")
+    if var not in LDL_BANDS or not ph:
+        return ""
+    cs = {c["case_id"]: c for c in ph["cases"]}
+    me = cs.get(t["case_id"])
+    tw = cs.get((me or {}).get("partner_case_id"))
+    if not me or not tw or tw.get("smoking_twin"):
+        return ""
+    W, H, L, R = 400, 150, 10, 10
+    lo, hi = 150, 205
+
+    def x(v):
+        return L + (v - lo) / (hi - lo) * (W - L - R)
+    y = 52
+    out = [f'<rect x="{x(160):.1f}" y="{y - 10}" width="{x(190) - x(160) - 2:.1f}" height="20" rx="4" class="ld-a"/>'
+           f'<rect x="{x(190):.1f}" y="{y - 10}" width="{x(hi) - x(190):.1f}" height="20" rx="4" class="ld-b"/>'
+           f'<line x1="{x(lo):.1f}" y1="{y}" x2="{x(160) - 2:.1f}" y2="{y}" class="ld-axis"/>'
+           f'<text x="{W - R}" y="{y - 32}" text-anchor="end" class="ld-band">190 or above: statin indicated (row 2)</text>'
+           f'<text x="{x(160):.1f}" y="{y - 16}" class="ld-band">160 to 189: discuss a statin (row 11a)</text>']
+    for v in (160, 190):
+        out.append(f'<text x="{x(v):.1f}" y="{y + 24}" text-anchor="middle" class="pf-tick">{v}</text>')
+    ends = {True: x(LDL_BANDS[var][0]) - 8, False: W - R}
+    for c, val in ((me, LDL_BANDS[var][0]), (tw, LDL_BANDS[var][1])):
+        a2 = c["systems"]["A2"]
+        ok = a2["correct"]
+        xe = ends[c is me] if LDL_BANDS[var][0] < LDL_BANDS[var][1] else ends[c is not me]
+        who_ = "This record" if c is me else "Its twin"
+        mark = (f'<tspan class="ld-okt">✓</tspan>' if ok else f'<tspan class="ld-not">✗</tspan>')
+        out.append(f'<g><title>{who_}: LDL-C {val} mg/dL. Answer key {STATUS_WORDS[c["expected_status"]]} (row {c["expected_row"]}); '
+                   f'agent {STATUS_WORDS[a2["status"]]} (row {a2["row_given"]})</title>'
+                   f'<line x1="{x(val):.1f}" y1="{y + 8}" x2="{x(val):.1f}" y2="{y + 38}" class="ld-lead"/>'
+                   f'<circle cx="{x(val):.1f}" cy="{y}" r="6.5" class="ld-dot {"ld-ok" if ok else "ld-no"}"/>'
+                   f'<text x="{xe:.1f}" y="{y + 54}" text-anchor="end" class="ld-t ld-b1">{who_}: {val} mg/dL</text>'
+                   f'<text x="{xe:.1f}" y="{y + 71}" text-anchor="end" class="ld-t">Answer key: {e(STATUS_WORDS[c["expected_status"]])}</text>'
+                   f'<text x="{xe:.1f}" y="{y + 88}" text-anchor="end" class="ld-t ld-b1">'
+                   f'Agent: {e(STATUS_WORDS[a2["status"]])} {mark}</text></g>')
+    note = (t.get("answer") or {}).get("note_for_clinician") or ""
+    q = "just below the 160-189 range"
+    said = (f' The agent cited {LDL_BANDS[var][0]} mg/dL correctly, then wrote that it is “{q}”.' if q in note else "")
+    passed = " Every evidence check passed." if me["systems"]["A2"].get("verifier_passed") else ""
+    return (f'<figure class="ldfig"><svg class="ld" viewBox="0 0 {W} {H}" role="img" aria-label="LDL-C scale: the record at '
+            f'{LDL_BANDS[var][0]} mg/dL and its twin at {LDL_BANDS[var][1]} mg/dL, with the answer key and the agent\'s answer for each">'
+            f'{"".join(out)}</svg><figcaption>LDL-C in mg/dL; the answer key changes at 190.{e(said)}{passed}</figcaption></figure>')
 
 # ---------------------------------------------------------------- page parts
 def steps_html(cfg: dict, repo: Repo, fields: dict, runs: dict) -> tuple[str, dict]:
@@ -777,7 +925,7 @@ def conditions_html(conds: dict) -> str:
                       for c in ids)
         out.append(f"<h3>{e(title)}</h3><ul class=\"plain\">{lis}</ul>")
     c0 = conds["C0"]
-    det = "".join(f'<li><strong>{c} {e(conds[c]["name"])}.</strong> {inline_md(conds[c]["edit"])}. '
+    det = "".join(f'<li><strong>{c} {e(conds[c]["name"])}.</strong> {inline_md(conds[c]["edit"].rstrip("."))}. '
                   f'<span class="small">Applied to: {inline_md(conds[c]["applied"])}.</span></li>'
                   for c in ("C1", "C2a", "C2b", "C3a", "C3b", "C4", "C5"))
     return (f'<p class="small"><strong>C0 {e(c0["name"])}</strong>: no edit; correct is the answer-key label.</p>'
@@ -804,7 +952,7 @@ SYS_LABEL = {"R0": "Rule on structured data", "R1": "Keyword rule", "L1": "Whole
 # PROTOCOL sec. 10 "Display": one example patient's edits, in this order
 RESULT_ROWS = (("C0", "Record as is"), ("C3a", "One sentence added to a note"),
                ("C1", "Lipid panel deleted (or another deciding input)"))
-BY_CONSTRUCTION = "answer key, correct by construction (not scored)"
+BY_CONSTRUCTION = "answer key (R0), correct by construction (not scored)"
 
 
 def k_of_n(v: dict | None, with_ci: bool = True) -> str:
@@ -814,6 +962,8 @@ def k_of_n(v: dict | None, with_ci: bool = True) -> str:
     rate = v.get("rate", v.get("est"))
     ci = v.get("ci") or [None, None]
     ci_t = f", 95% CI {pct1(ci[0])} to {pct1(ci[1])}" if with_ci and ci[0] is not None else ""
+    if ci_t and ci[0] == ci[1]:
+        ci_t += ", single-point interval"
     return f'{v["k"]} of {v["n"]}' + (f" ({pct1(rate)}%{ci_t})" if rate is not None else "")
 
 
@@ -866,18 +1016,22 @@ def rows_table(res: dict, conds: dict) -> str:
     def cell(s, c):
         return k_of_n(((acc.get(s) or {}).get("by_condition") or {}).get(c))
 
+    def two(text):  # "k of n" on one line, "(p%, 95% CI lo to hi)" under it
+        m = re.fullmatch(r"(.+? of \d+) (\(.+\))", text)
+        return f'{e(m.group(1))} <span class="ci">{e(m.group(2))}</span>' if m else e(text)
+
     body = []
     for c, label in RESULT_ROWS:
         if c not in conds:
             problem(f"results: condition {c} not in SPEC")
             continue
         if c == "C3a":
-            rules = (f'<span class="rl">{e(SYS_LABEL["R0"])}: {e(cell("R0", c))}</span>'
-                     f'<span class="rl">{e(SYS_LABEL["R1"])}: {e(cell("R1", c))}</span>')
+            rules = (f'<span class="rl">{e(SYS_LABEL["R0"])}: {two(cell("R0", c))}</span>'
+                     f'<span class="rl">{e(SYS_LABEL["R1"])}: {two(cell("R1", c))}</span>')
         else:
             rules = f'<span class="rl muted">{e(BY_CONSTRUCTION)}</span>'
         f = forced_on(res, (c,))
-        a2 = (f'<strong>{e(cell("A2", c))}</strong>'
+        a2 = (f'<strong>{two(cell("A2", c))}</strong>'
               + ("" if f is None else f'<span class="small ff">{plural(f, "forced fallback")}</span>'))
         if not acc.get("A2"):
             problem("results: no per-condition accuracy for A2")
@@ -885,12 +1039,67 @@ def rows_table(res: dict, conds: dict) -> str:
         body.append(f'<tr><th scope="row">{e(label)}<span class="small">{e(c)} · correct: '
                     f'{correct}</span></th>'
                     f'<td data-l="Rules">{rules}</td>'
-                    f'<td data-l="{e(SYS_LABEL["A1"])}">{e(cell("A1", c))}</td>'
+                    f'<td data-l="{e(SYS_LABEL["A1"])}">{two(cell("A1", c))}</td>'
                     f'<td data-l="{e(SYS_LABEL["A2"])}">{a2}</td></tr>')
-    head = (f'<thead><tr><th scope="col">Edit to the record</th><th scope="col">Rules</th>'
+    head = (f'<thead><tr><th scope="col">Edit to the record</th><th scope="col">Rules (R0, R1)</th>'
             f'<th scope="col">{e(SYS_LABEL["A1"])} (A1)</th><th scope="col">{e(SYS_LABEL["A2"])} (A2)</th>'
             f'</tr></thead>')
     return f'<table class="rows3">{head}<tbody>{"".join(body)}</tbody></table>'
+
+
+def pooled(res: dict, system: str, cs) -> tuple[int, int]:
+    by = ((((res.get("accuracy_main") or {}).get("systems") or {}).get(system) or {}).get("by_condition") or {})
+    return sum(by[c]["k"] for c in cs), sum(by[c]["n"] for c in cs)
+
+
+def answer_line(res: dict, cfg: dict) -> str:
+    """The page's question answered in counts: edits that must change the answer, and edits that must not."""
+    plain = cfg["cond_plain"]
+    g1 = [c for c, v in plain.items() if v[1] == "must change"]
+    g2 = [c for c, v in plain.items() if v[1] == "must not change"]
+    try:
+        v = {f"{s.lower()}_{i}": pooled(res, s, g)[0] for s in ("L1", "A1", "A2") for i, g in ((1, g1), (2, g2))}
+        n1, n2 = pooled(res, "A2", g1)[1], pooled(res, "A2", g2)[1]
+    except KeyError:
+        problem("results: a condition is missing for the answer line")
+        return ""
+    f1, f2 = forced_on(res, g1), forced_on(res, g2)
+    return ('<div class="primary"><p>' + inline_md(cfg["answer_line"].format(
+        n1=n1, n2=n2, f1=plural(f1 or 0, "forced fallback"), f2=plural(f2 or 0, "forced fallback"), **v)) + '</p></div>')
+
+
+def all_conditions_table(res: dict, cfg: dict) -> str:
+    """Every condition with the whole record in one prompt beside the agent (k of n and the rate)."""
+    acc = (res.get("accuracy_main") or {}).get("systems") or {}
+    body = []
+    for c, (name, must) in cfg["cond_plain"].items():
+        def cell(s):
+            return k_of_n(((acc.get(s) or {}).get("by_condition") or {}).get(c), with_ci=False)
+        f = forced_on(res, (c,))
+        a2 = f'<strong>{e(cell("A2"))}</strong>' + ("" if not f else f'<span class="small ff">{plural(f, "forced fallback")}</span>')
+        body.append(f'<tr><th scope="row">{e(name)}<span class="small">{e(c)}{" · answer " + e(must) if must else ""}</span></th>'
+                    f'<td data-l="{e(SYS_LABEL["L1"])}">{e(cell("L1"))}</td>'
+                    f'<td data-l="{e(SYS_LABEL["A1"])}">{e(cell("A1"))}</td>'
+                    f'<td data-l="{e(SYS_LABEL["A2"])}">{a2}</td></tr>')
+    head = (f'<thead><tr><th scope="col">Edit to the record</th><th scope="col">{e(SYS_LABEL["L1"])} (L1)</th>'
+            f'<th scope="col">{e(SYS_LABEL["A1"])} (A1)</th><th scope="col">{e(SYS_LABEL["A2"])} (A2)</th></tr></thead>')
+    return (f'<p class="small all8-t"><strong>{e(cfg["all8_title"])}</strong></p>'
+            f'<table class="rows3 rows8">{head}<tbody>{"".join(body)}</tbody></table>')
+
+
+def gap_line(res: dict, cfg: dict) -> str:
+    sec = res.get("secondary") or {}
+    try:
+        se = {s: sec[s]["gap_sensitivity"] for s in ("L1", "A1", "A2")}
+        sp = {s: sec[s]["gap_specificity"] for s in ("L1", "A1", "A2")}
+    except KeyError:
+        problem("results: no GAP sensitivity and specificity")
+        return ""
+    def false_alerts(v):
+        return f'{v["n"] - v["k"]}'
+    return '<p class="small">' + inline_md(cfg["gap_line"].format(
+        n=se["A2"]["n"], m=sp["A2"]["n"], l1=k_of_n(se["L1"]), a2=k_of_n(se["A2"]), a1=k_of_n(se["A1"]),
+        fl1=false_alerts(sp["L1"]), fa2=false_alerts(sp["A2"]), fa1=false_alerts(sp["A1"]))) + '</p>'
 
 
 def weakest_text(res: dict, conds: dict) -> str:
@@ -899,14 +1108,16 @@ def weakest_text(res: dict, conds: dict) -> str:
         problem("results: no weakest condition for A2")
         return ""
     c = w["condition"]
-    a1 = ((((res.get("accuracy_main") or {}).get("systems") or {}).get("A1") or {})
-          .get("by_condition") or {}).get(c)
+    sysm = (res.get("accuracy_main") or {}).get("systems") or {}
+    a1 = ((sysm.get("A1") or {}).get("by_condition") or {}).get(c)
+    l1 = ((sysm.get("L1") or {}).get("by_condition") or {}).get(c)
     f = forced_on(res, (c,))
     name = conds.get(c, {}).get("name", "")
     return (f'<p class="weak"><strong>Weakest condition for the agent with a code verifier:</strong> '
             f'{e(c)} ({e(name)}), {e(k_of_n(w))}'
             + ("" if f is None else f', {plural(f, "forced fallback")}')
-            + (f'; before the verifier, {e(k_of_n(a1))}' if a1 else "") + '.</p>')
+            + (f'; before the verifier, {e(k_of_n(a1))}' if a1 else "")
+            + (f'; the whole record in one prompt, {e(k_of_n(l1))}' if l1 else "") + '.</p>')
 
 
 def checks_text(res: dict) -> str:
@@ -915,8 +1126,11 @@ def checks_text(res: dict) -> str:
              for s in ("L1", "A1", "A2") if (sec.get(s) or {}).get("passes_all_checks")]
     if not parts:
         return ""
-    return (f'<p class="small">Final answers whose evidence passes all four checks: '
-            f'{e(join_and(parts))}. The verifier\'s answers pass or are withheld by construction; '
+    n_ok = {s: sec[s]["passes_all_checks"]["n"] for s in ("L1", "A2") if (sec.get(s) or {}).get("passes_all_checks")}
+    return (f'<p class="small">Final answers whose evidence passes all four checks, of the answers with a valid '
+            f'output ({n_ok.get("L1")} of {res.get("n_cases", "?")} for the whole record in one prompt, {n_ok.get("A2")} for the agent): '
+            f'{e(join_and(parts))}. A record with no valid output is scored as incorrect. '
+            f'The verifier\'s answers pass or are withheld by construction; '
             f'passing means the evidence was re-checked, not that the answer is correct.</p>')
 
 
@@ -929,7 +1143,7 @@ def macro_text(m: dict | None) -> str:
 
 def results_block(res: dict, user: dict, fig_svg: str, cfg: dict, fields: dict,
                   run_date: date | None, fails_html: str, conds: dict,
-                  results_url: str | None = None) -> str:
+                  results_url: str | None = None, posthoc_data: dict | None = None) -> str:
     head = res.get("headline") or {}
     p = head.get("primary")
     hy = res.get("hypotheses") or {}
@@ -964,12 +1178,12 @@ def results_block(res: dict, user: dict, fig_svg: str, cfg: dict, fields: dict,
                 f'{e(SYS_LABEL["A1"].lower())} (A1) {macro_text(am.get("A1", {}).get("macro"))}.</p>'
                 f'<p class="verdict"><strong>H1 (A2 more accurate than L1): {e(v1)}</strong>; '
                 f'A2 − L1 = {diff_text(p["difference"])}. A1 − L1 = {diff_text(p.get("A1-L1"))}. '
-                f'A2 − A1 = {diff_text(p.get("A2-A1"))}.</p>'
-                f'<p class="small">{h2_t}{h3_t}'
+                f'A2 − A1 = {diff_text(p.get("A2-A1"))}.</p></div>')
+        others = (f'<div class="primary"><p class="small"><strong>The other two pre-registered hypotheses.</strong> {h2_t}{h3_t}'
                 + ("Unresolved means the interval includes 0; it does not show that the systems are equal. "
                    if unres else "")
-                + f'L1’s prompt holds every row the answer key uses, so these comparisons do not test '
-                f'retrieval from a record too long to show in full. Each hypothesis with its counts, every '
+                + f'L1’s prompt held everything the answer key uses, so these comparisons do not cover '
+                f'records where one prompt cannot hold what the answer needs. Each hypothesis with its counts, every '
                 f'condition, the other outcomes and the limits: {more}.</p></div>')
         if p.get("A2-A1") is None:
             problem("results: no A2 − A1 difference in the score file")
@@ -1005,13 +1219,21 @@ def results_block(res: dict, user: dict, fig_svg: str, cfg: dict, fields: dict,
            f'key alone decides (open squares), and R1 falls below it only where its keyword rules misread a '
            f'note. R0 is not drawn; it is correct by construction everywhere except C3a.</figcaption>'
            f'</figure></details>'
-           f'<p class="small muted">This results display was revised after the results were seen, to follow '
-           f'the protocol\'s reporting rules; no number changed (DEVIATIONS.md D-3).</p>')
-    return (f'<p>{e(cfg["test_post"].format(n=res["n_cases"], p=res.get("n_patients") or "?"))}</p>'
-            + rows_table(res, conds) + weakest_text(res, conds) + prim
+           f'<p class="small muted">This results display was revised after the results were seen: to follow '
+           f'the protocol\'s reporting rules (DEVIATIONS.md D-3) and for order and readability (D-6, D-7). '
+           f'No number changed.</p>')
+    c0 = pooled(res, "A2", ("C0",))[1] if (am.get("A2") or {}).get("by_condition", {}).get("C0") else None
+    p_n = res.get("n_patients")
+    return (f'<p>{e(cfg["test_post"].format(n=res["n_cases"], p=p_n or "?", c0=c0 or "?", rest=(p_n - c0) if p_n and c0 else "?"))}</p>'
+            + f'<p class="small">{inline_md(cfg["prereg"])}</p>'
+            + answer_line(res, cfg)
+            + f'<p class="small muted">{e(cfg["rows_why"])}</p>'
+            + rows_table(res, conds) + f'<p class="small muted">{e(cfg["forced_def"])}</p>'
+            + weakest_text(res, conds) + c5_bar_svg(posthoc_data, forced_on(res, ("C5",)))
+            + all_conditions_table(res, cfg) + gap_line(res, cfg) + prim
+            + user_block(user, "result") + fails_html + others
             + f'<ul class="tiles">{"".join(tiles)}</ul>' + checks_text(res)
-            + user_block(user, "result")
-            + f'<p class="small muted">{e(" · ".join(bits))}</p>{fig}{fails_html}')
+            + f'<p class="small muted">{e(" · ".join(bits))}</p>{fig}')
 
 
 def load_figure1():
@@ -1056,17 +1278,39 @@ def build(out_dir: Path, res_p: Path | None = None) -> Path:
         eyebrow = cfg["eyebrow_post"].format(span=span, year=end.year, end=nice_date(end))
     else:
         eyebrow = cfg["eyebrow_pre"].format(first=nice_date(f0, year=True))
-    nav = [f'<a href="{e(repo.url)}">Code</a>', f'<a href="{e(repo.blob("PROTOCOL.md"))}">Protocol</a>']
+    nav = [f'<a href="{e(repo.url)}">Code</a>', f'<a href="{e(repo.blob("PROTOCOL.md"))}">Protocol</a>',
+           f'<a href="{e(repo.blob("RESULTS.md"))}">Results</a>', f'<a href="{e(repo.blob("DEVIATIONS.md"))}">Deviations</a>']
     if tracked(cfg["summary_pdf"]):
         nav.append(f'<a href="{e(repo.blob(cfg["summary_pdf"]))}">Summary (PDF)</a>')
+    facts, ph0 = "", None
+    if results and run_end:
+        posted = [events[it["event"]] for it in upstream["items"] if events.get(it.get("event") or "")]
+        hf = cfg["hero_facts"]
+        pr = (results.get("headline") or {}).get("primary") or {}
+        a1m = ((((results.get("accuracy_main") or {}).get("systems") or {}).get("A1") or {}).get("macro") or {})
+        ph0 = posthoc(card.get("failures") or [])
+        w = results.get("weakest_A2") or {}
+        a1w = ((((results.get("accuracy_main") or {}).get("systems") or {}).get("A1") or {})
+               .get("by_condition") or {}).get(w.get("condition")) or {}
+        fw = forced_on(results, (w.get("condition"),))
+        hero_fig = (f'<div class="hero-fig"><p class="hero-fig-t"><strong>{e(hf["fig_title"])}</strong> '
+                    f'{e(hf["fig_text"].format(d=diff_text(pr["difference"]), v=diff_text(pr["A2-A1"])))}</p>{primary_svg(results, fig1)}</div>')
+        rows_f = [(f'{a1w.get("k")} → {w.get("k")}', hf["verifier"].format(
+                      n=w.get("n"), f=plural(fw, "forced fallback"))),
+                  (f'{ph0["a2_wrong_verifier_passed"]} of {ph0["a2_wrong"]}', hf["passed"]),
+                  (plural(len(posted), "fix", "fixes"),
+                   hf["upstream"].format(merged=sum(1 for ev in posted if ev.get("merged_at"))))]
+        facts = (hero_fig + '<ul class="facts">' + "".join(f"<li><strong>{e(a)}</strong><span>{e(b)}</span></li>"
+                                                for a, b in rows_f) + "</ul>")
     hero = (f'<section class="hero" aria-labelledby="h-title"><div class="hero-text">'
             f'<p class="eyebrow">{" · ".join(f"<span>{e(x)}</span>" for x in eyebrow.split(" · "))}</p>'
-            f'<h1 id="h-title">{no_break_hyphens(e(cfg["title"]))}</h1>'
-            f'<p class="sub">{e(cfg["subtitle"])}</p>'
+            f'<h1 id="h-title">{e(cfg["title_question"])}</h1>'
+            f'<p class="sub">{e(cfg["subtitle_b"].format(n=results["n_cases"] if results else "?"))}</p>'
+            f'<p class="byline">{inline_md(cfg["byline"])}</p>'
             f'<p class="hero-links"><a href="#how">How it works</a> · '
             f'<a href="#test">{"Test results" if results else "The test"}</a> · '
-            f'<a href="#upstream">Fixes sent upstream</a></p></div>'
-            f'<div class="hero-card">{card_html(card, spec_p1)}</div></section>')
+            f'<a href="#upstream">Fixes sent upstream</a></p>{facts}</div>'
+            f'<div class="hero-card">{card_html(card, spec_p1, cfg["card_fail_tab"], ph0)}</div></section>')
 
     # 2. how it works
     how = "".join(f'<li><strong>{e(h)}</strong> {inline_md(t)}</li>' for h, t in cfg["how_it_works"])
@@ -1096,11 +1340,13 @@ def build(out_dir: Path, res_p: Path | None = None) -> Path:
             summ = cfg["failed_rule_summary"].format(**n)
         else:
             line, summ = "", f'Where it failed: {len(fails)} record{"s" if len(fails) != 1 else ""}'
-        fail_fold = (f'<details class="sub"><summary>{e(summ)}</summary>{line}{fails_body}</details>'
+        ldl = ldl_line_svg(fails[0], ph) if fails else ""
+        fail_fold = (f'<details class="sub" open><summary>{e(summ)}</summary>{line}{ldl}{fails_body}</details>'
                      if fails else "")
         test_body = results_block(results, user, svg, cfg, fields, run_end.date() if run_end else None,
                                   fail_fold, spec_conditions(spec),
-                                  results_url=repo.blob("RESULTS.md") if tracked("RESULTS.md") else None)
+                                  results_url=repo.blob("RESULTS.md") if tracked("RESULTS.md") else None,
+                                  posthoc_data=ph)
     else:
         n = planned_cases(spec)
         test_body = (f'<p class="lead">{e(cfg["test_lead"])}</p>'
@@ -1114,8 +1360,7 @@ def build(out_dir: Path, res_p: Path | None = None) -> Path:
     rows = timeline_html(log, events, repo, fields, runs)
     if results and run_end:
         n_days = (run_end.date() - f0).days
-        tl_title = (f"First commit to scored test run: {n_days} days "
-                    f"({nice_date(f0)} to {nice_date(run_end.date())})")
+        tl_title = f"From first commit to scored test run: {nice_date(f0)} to {nice_date(run_end.date())}"
     else:
         tl_title = f"Started {nice_date(f0)}"
     tl = "".join(f'<li><time datetime="{w.date().isoformat()}">{nice_date(w.date())}</time>'
@@ -1141,7 +1386,7 @@ def build(out_dir: Path, res_p: Path | None = None) -> Path:
         dep += (f'<p class="dep">{e(cfg["deploy_post"].format(s=round(c["gpu_seconds_per_case"]), c=f"{c['usd_per_case']:.3f}"))}</p>')
     elif cfg.get("deploy_dev_timing"):
         dep += f'<p class="dep">{e(cfg["deploy_dev_timing"])}</p>'
-    dep_sec = (f'<section class="s" id="deploy" aria-labelledby="h-dep"><h2 id="h-dep">Runs where the data lives</h2>'
+    dep_sec = (f'<section class="s" id="deploy" aria-labelledby="h-dep"><h2 id="h-dep">Open-weights model, no model API</h2>'
                f'{dep}</section>')
 
     # 7. rigor line
@@ -1180,6 +1425,7 @@ def build(out_dir: Path, res_p: Path | None = None) -> Path:
     cmd_html = (f'<pre><code>{e(chr(10).join(f"make {t}" for t in cmds))}</code></pre>' if cmds else "")
     limits, lim_anchor = spec_limits(spec, cfg["limits_folded"])
     lim = (f'<ul class="plain">{"".join(f"<li>{inline_md(x)}</li>" for x in limits)}</ul>'
+           f'<p class="small">{e(cfg["limits_test"])}</p>'
            f'<p class="small"><a href="{e(repo.blob("SPEC.md", lim_anchor))}">All limits (SPEC sec. 11)</a></p>')
     refs, prior, prior_anchor = prior_work(spec)
     refs_html = "".join(f"<li>{autolink_refs(inline_md(r))}</li>" for r in refs)
@@ -1230,8 +1476,8 @@ def build(out_dir: Path, res_p: Path | None = None) -> Path:
 <div class="body">
 {how_sec}
 {test_sec}
-{tl_sec}
 {up_sec}
+{tl_sec}
 {dep_sec}
 {rigor}
 {next_sec}

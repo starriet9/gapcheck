@@ -112,7 +112,7 @@ def main():
       f"(sha256 `{hashlib.sha256(raw).hexdigest()}`), `results/run1_exploratory.json` and `results/run1_c1_by_input.json`.")
     w("")
     w("This page was written after the results were seen, and so was the revised results display of the project page "
-      "(DEVIATIONS D-3); every number comes from the files above.")
+      "(DEVIATIONS D-3, D-6 and D-7); every number comes from the files above.")
     w("")
     w("Counts are k of n (rate, 95% CI). Intervals are the 2.5th and 97.5th percentiles of 10,000 resamples of "
       "patients, stratified as the cases were drawn. R0 and R1 contain the oracle, so they are correct by "
@@ -188,7 +188,7 @@ def main():
         w(f"Where A2 {M} A1 comes from: {by}, and 0 on the other {len(COND) - len(moved)}. Each condition is one eighth "
           f"of the primary outcome, so {top} gives {pts(d21[top] / len(COND))} points of A2 {M} A1 and the other "
           f"{len(COND) - 1} together {pts(rest / len(COND))}. The verifier's gain on the primary outcome is its gain on {top}"
-          + ("; section 8 says which answers it repaired there." if a.posthoc else "."))
+          + ("; section 8 says which answers changed there." if a.posthoc else "."))
         w("")
     w("R0 and R1 contain the answer key. R0 is correct by construction except on C3a, where the reason is only "
       "in a note it does not read. R1 adds keyword rules on notes; where R1 falls below R0, the keyword rules "
@@ -403,10 +403,10 @@ def main():
         s8 = (f"What the repair changed on C5: {len(fixed)} of A1's wrong answers became right and "
               f"{tb.get('A1 right, A2 wrong', 0)} of its right answers became wrong (table 6 of the report).")
         if fixed and all(x["a1"].startswith("CANNOT_DETERMINE") and x["failed_checks"] == [4] for x in fixed):
-            s8 += (f" All {len(fixed)} were CANNOT_DETERMINE first drafts that failed check 4 (a missing input is not "
-                   "confirmed by the query). No wrong first draft with any other status became right: the repair fixed "
-                   "drafts that called a recorded input missing, not drafts that applied the wrong row to the values "
-                   "they cited.")
+            s8 += (f" All {len(fixed)} were CANNOT_DETERMINE first drafts that failed check 4 (an absence or a missing "
+                   "input is not confirmed by the query). No wrong first draft with any other status became right: the "
+                   "answers that became right were drafts that called a recorded input missing, not drafts that applied "
+                   "the wrong row to the values they cited.")
         w(s8)
         w("")
         lim_n = 9
@@ -416,8 +416,9 @@ def main():
     # why H3 part 1 could not resolve (added 2026-12-05, DEVIATIONS D-5)
     lp = {s: C1["systems"][s]["lipid_panel"] for s in ("A1", "A2")}
     n_c1 = fc["A2"]["n"]
-    H3P1 = (f"H3 part 1 could not resolve at the rates observed. The study was sized to tell about 20% from 5% on "
-            f"about 80 C1 cases (SPEC sec. 7); A2 gave a fabricated answer in {fc['A2']['k']} of {fc['A2']['n']} and "
+    H3P1 = (f"H3 part 1 could not resolve at the rates observed. SPEC sec. 7 sized the study for "
+            f"estimation, not for a formal test, and gave about 20% against 5% on 80 C1 cases as the difference H3 "
+            f"could detect; A2 gave a fabricated answer in {fc['A2']['k']} of {fc['A2']['n']} and "
             f"A1 in {fc['A1']['k']} of {fc['A1']['n']}. C1 is also mostly one kind of deletion: {lp['A2']['n']} of its "
             f"{n_c1} cases delete the lipid panel (section 6).")
     w(f"## {lim_n}. Read with these limits")
@@ -426,7 +427,7 @@ def main():
         "The verifier checks provenance and arithmetic only. A2's final answers pass its checks or are forced, by construction, so A2's check results are not independent evidence that its answers are grounded. Whether every needed fact is cited, is the latest value, and supports the claim is not measured.",
         "H1 to H3 compare designs. None sets an absolute level a system must reach.",
         "The primary outcome averages edits that must change the answer (C1, C3a, C5) and edits that must not (C2a, C2b, C3b, C4); section 3 shows them apart.",
-        "L1's prompt holds every row the oracle uses and every planted sentence, so A2 " + M + " L1 does not test retrieval from a record too long to show in full.",
+        "L1's prompt held everything the oracle uses and every planted sentence, so A2 " + M + " L1 does not cover records where one prompt cannot hold what the answer needs.",
         "R0 and R1 contain the oracle.",
         "The 5-point margin of H3 part 2 is a design choice; the protocol does not justify its size.",
         H3P1,
