@@ -98,7 +98,7 @@ Entries are numbered in the order they are written and are never removed. A devi
 - Decided: after model outputs were seen.
 - Affects: reporting only (`README.md`, `site/user_text.md`, `site/config.json`, `site/upstream.json`, `site/events.json`, `scripts/site_build.py`, `scripts/results_md.py`, `scripts/leak_check.py`, `site/style.css`, `tests/test_site_build.py` and the generated `pages/index.html` and `RESULTS.md`, outside the paths of sec. 12, like D-3 to D-5; `RUNS.md`, `docs/TRIPOD-LLM.md` and `results/run1_thinking_check/`, allowed paths).
 - Effect on results: none. No pre-specified number, interval or verdict changes; `src/gapcheck/score.py` and the score file are unchanged, and the thinking check gives the same counts.
-- Commit: pending
+- Commit: `3832f6d`
 
 ### D-7: The page states the primary outcome on its first screen, before the three rows (2026-12-08)
 - Protocol says: sec. 10, "Results are shown first as three rows that follow one example patient's edits: record as is (C0), one sentence added to a note (C3a) and lipid panel deleted (C1, any deciding input)."
@@ -107,4 +107,4 @@ Entries are numbered in the order they are written and are never removed. A devi
 - Decided: after model outputs were seen.
 - Affects: reporting only (`scripts/site_build.py`, `site/config.json`, `site/user_text.md`, `site/style.css`, `site/card.js` (a comment), `scripts/results_md.py` and the generated `RESULTS.md` (one sentence), `scripts/figure1.py` with `site/figures/figure1.svg`, `figure1.png` and `figure1_table.csv`, `site/figures/card.gif` (regenerated for the tab names) and `site/figures/og.png` (the link preview, taken again from the new first screen), `site/log.json`, `site/card_pick.json` and `site/card.json` (two tab labels only; the fourth tab is the existing failure entry), `tests/test_site_build.py`, `README.md` and the generated `pages/` (`index.html` and its copies of the figures), outside the paths of sec. 12, like D-3 to D-6).
 - Effect on results: none. No pre-specified number, interval or verdict changes; every number on the first screen and in the three displays is one the page already showed.
-- Commit: pending
+- Commit: `3832f6d`
