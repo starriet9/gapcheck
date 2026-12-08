@@ -675,8 +675,12 @@ def failure_html(t: dict, spec_p1: str, tabs: list[dict] = ()) -> str:
 
 
 # ---------------------------------------------------------------- small figures (inline SVG, styled by the page)
-def primary_svg(res: dict, fig1) -> str:
-    """The primary outcome as three marks with their 95% intervals (L1, A2, A1), marks as in Figure 1."""
+def primary_svg(res: dict, fig1, standalone: bool = False) -> str:
+    """The primary outcome as three marks with their 95% intervals (L1, A2, A1), marks as in Figure 1.
+
+    standalone=True gives the same figure as a file for the README (site/figures/primary.svg):
+    narrower, so its text is larger at the README's width; light colours and a white ground,
+    because a file does not see the page's stylesheet."""
     p = (res.get("headline") or {}).get("primary") or {}
     a1 = ((((res.get("accuracy_main") or {}).get("systems") or {}).get("A1") or {}).get("macro"))
     rows = [("L1", p.get("L1")), ("A2", p.get("A2")), ("A1", a1)]
@@ -686,7 +690,7 @@ def primary_svg(res: dict, fig1) -> str:
     import math
     lo = math.floor((min(v["ci"][0] for _, v in rows) - 0.01) * 20) / 20
     hi = math.ceil((max(v["ci"][1] for _, v in rows) + 0.01) * 20) / 20
-    W, L, R, RH = 400, 8, 50, 36
+    W, L, R, RH = (330 if standalone else 400), 8, 50, 36
     H = len(rows) * RH + 26
 
     def x(v):
@@ -708,8 +712,18 @@ def primary_svg(res: dict, fig1) -> str:
                    f'stroke="var(--f1-{s})" stroke-width="2" stroke-linecap="round"/>'
                    f'{fig1.marker(s, x(v["est"]), cy, False, True)}'
                    f'<text x="{x(v["ci"][1]) + 7:.1f}" y="{cy + 4}" class="pf-val">{pct1(v["est"])}%</text></g>')
-    return (f'<svg class="pf" viewBox="0 0 {W} {H}" role="img" aria-label="Primary outcome: '
-            + e("; ".join(f"{SYS_LABEL[s]} {macro_text(v)}" for s, v in rows)) + f'">{"".join(out)}</svg>')
+    label = "Primary outcome: " + e("; ".join(f"{SYS_LABEL[s]} {macro_text(v)}" for s, v in rows))
+    body = "".join(out)
+    if not standalone:
+        return f'<svg class="pf" viewBox="0 0 {W} {H}" role="img" aria-label="{label}">{body}</svg>'
+    for s, _ in rows:
+        body = body.replace(f"var(--f1-{s})", fig1.LIGHT[s])
+    pad = 14                       # room for the first tick label, which is centred on the left edge
+    style = ("<style>text{font-family:-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}"
+             ".pf-grid{stroke:#ecedea;stroke-width:1}.pf-tick{font-size:9.5px;fill:#636b67}"
+             ".pf-name{font-size:11px;fill:#3d4441}.pf-val{font-size:12px;font-weight:700;fill:#0e1110}</style>")
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{-pad} 0 {W + pad} {H}" role="img" aria-label="{label}">'
+            f'{style}<rect x="{-pad}" width="{W + pad}" height="{H}" fill="#ffffff"/>{body}</svg>\n')
 
 
 def c5_bar_svg(ph: dict | None, forced: int | None = None) -> str:
@@ -1256,6 +1270,7 @@ def build(out_dir: Path, res_p: Path | None = None) -> Path:
     events = {x["id"]: x for x in json.loads((SITE / "events.json").read_text())["events"]}
     upstream = json.loads((SITE / "upstream.json").read_text())
     user = user_sections((SITE / "user_text.md").read_text())
+    own_score = res_p is None        # a mock score file (--results) must not reach the README's figure
     res_p = res_p or SITE / "score.json"
     results = json.loads(res_p.read_text()) if res_p.exists() else None
     spec, protocol, runs_text = read("SPEC.md"), read("PROTOCOL.md"), read("RUNS.md")
@@ -1494,6 +1509,11 @@ def build(out_dir: Path, res_p: Path | None = None) -> Path:
     out_dir.mkdir(parents=True, exist_ok=True)
     page = out_dir / "index.html"
     page.write_text(html)
+    if results and own_score:      # the figure under the title, as a file for the README
+        fig = primary_svg(results, fig1, standalone=True)
+        dst = SITE / "figures" / "primary.svg"
+        if fig and (not dst.exists() or dst.read_text(encoding="utf-8") != fig):
+            dst.write_text(fig, encoding="utf-8")
     for name in ("og.png", "card.gif", "figure1.svg", "figure1.png"):
         src = SITE / "figures" / name
         if src.exists():

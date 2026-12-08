@@ -4,7 +4,7 @@ Run 1 is the test fixed in [PROTOCOL.md](PROTOCOL.md): 798 cases from 260 synthe
 
 This page was written after the results were seen, and so was the revised results display of the project page (DEVIATIONS D-3, D-6 and D-7); every number comes from the files above.
 
-Counts are k of n (rate, 95% CI). Intervals are the 2.5th and 97.5th percentiles of 10,000 resamples of patients, stratified as the cases were drawn. R0 and R1 contain the oracle, so they are correct by construction on structured data; they are shown for reference, not as competitors.
+Counts are k of n (rate, 95% CI). Intervals are the 2.5th and 97.5th percentiles of 10,000 resamples of patients, stratified as the cases were drawn. Differences are computed before rounding. R0 and R1 contain the oracle, so they are correct by construction on structured data; they are shown for reference, not as competitors.
 
 ## 1. Three rows that follow one patient's edits
 

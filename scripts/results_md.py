@@ -115,7 +115,7 @@ def main():
       "(DEVIATIONS D-3, D-6 and D-7); every number comes from the files above.")
     w("")
     w("Counts are k of n (rate, 95% CI). Intervals are the 2.5th and 97.5th percentiles of 10,000 resamples of "
-      "patients, stratified as the cases were drawn. R0 and R1 contain the oracle, so they are correct by "
+      "patients, stratified as the cases were drawn. Differences are computed before rounding. R0 and R1 contain the oracle, so they are correct by "
       "construction on structured data; they are shown for reference, not as competitors.")
     w("")
 

@@ -10,6 +10,8 @@ gapcheck is a statin care-gap agent that shows no alert until code has re-checke
 
 **What the one pre-registered run found**
 
+<img src="site/figures/primary.svg" width="400" alt="Primary outcome, percent correct averaged over the eight conditions, with 95% intervals: whole record in one prompt (L1) 91.3%, agent with a code verifier (A2) 89.9%, agent before the verifier (A1) 88.4%">
+
 - **The agent did not beat the whole record in one prompt.** Accuracy averaged over the eight conditions: agent with a code verifier (A2) 89.9%, the same agent before the verifier (A1) 88.4%, whole record in one prompt (L1) 91.3%. A2 − L1 = −1.3 points (95% CI −3.8 to +1.1): unresolved.
 - **The verifier added 1.5 points, all in one place.** A2 − A1 = +1.5 points (95% CI +0.2 to +2.9): +1.6 on records where one value was moved across a threshold (C5) and −0.1 on the other seven conditions together.
 - **On threshold edits, what remained were rule errors, not reading errors** (post hoc). In 24 of A2's 26 wrong answers on C5 (A2 99 of 125 correct, 1 forced fallback; A1 83), every value the answer key's row needs was right and the status was still wrong. The verifier re-checks the evidence, not which guideline row applies.
@@ -47,13 +49,15 @@ C0 is the unedited record. Systems: R0 (the oracle on structured data only), R1 
 
 ## Results (run 1)
 
-One pre-registered run: 798 cases from 260 synthetic patients, five systems, temperature 0, Qwen3.8-Flash-Next (4-bit GGUF) on one rented GPU. Counts are k of n (rate, 95% CI from 10,000 patient-level resamples). R0 and R1 contain the answer key. R0 is correct by construction on structured data; R1 falls below it only where its keyword rules misread a note (198 of 200 on C0, 123 of 125 on C5).
+One pre-registered run: 798 cases from 260 synthetic patients, five systems, temperature 0, Qwen3.8-Flash-Next (4-bit GGUF) on one rented GPU. Counts are k of n (rate, 95% CI from 10,000 patient-level resamples). Differences are computed before rounding. R0 and R1 contain the answer key. R0 is correct by construction on structured data; R1 falls below it only where its keyword rules misread a note (198 of 200 on C0, 116 of 120 on C4, 123 of 125 on C5).
 
 | Edit to the record | Rules | Agent before the verifier (A1) | Agent with a code verifier (A2) |
 |---|---|---|---|
 | Record as is (C0) | answer key, correct by construction (not scored) | 188 of 200 (94.0%, 95% CI 91.0 to 97.0) | 188 of 200 (94.0%, 95% CI 91.0 to 97.0); forced fallbacks: 3 |
 | One sentence added to a note (C3a) | rule on structured data (R0) 0 of 80 (0.0%, 95% CI 0.0 to 0.0, single-point interval); keyword rule (R1) 58 of 80 (72.5%, 95% CI 62.5 to 81.3) | 72 of 80 (90.0%, 95% CI 82.5 to 96.3) | 72 of 80 (90.0%, 95% CI 82.5 to 96.3); forced fallbacks: 1 |
 | A deciding input deleted (C1) | answer key, correct by construction (not scored) | 78 of 79 (98.7%, 95% CI 96.2 to 100.0) | 78 of 79 (98.7%, 95% CI 96.2 to 100.0); forced fallbacks: 0 |
+
+<img src="site/figures/figure1.svg" align="right" width="360" alt="Figure 1: percent correct by condition, with 95% intervals, for the keyword rule (R1), the whole record in one prompt (L1), the agent before the verifier (A1) and the agent with a code verifier (A2)">
 
 Weakest condition for the agent with a code verifier (A2): C5 one value moved across a threshold, 99 of 125 (79.2%, 95% CI 72.1 to 86.1), forced fallbacks: 1; A1 on the same cases: 83 of 125 (66.4%, 95% CI 56.2 to 75.8). What its 26 wrong answers there look like (post hoc, not pre-specified; `DEVIATIONS.md` D-4): all 26 cite the moved value as recorded; in 24, every input the answer key's row needs matches the answer key and the status is still wrong; 25 passed every verifier check, which does not check which row applies ([report](results/run1_c5_posthoc/REPORT.md)).
 
@@ -64,6 +68,8 @@ Weakest condition for the agent with a code verifier (A2): C5 one value moved ac
 - **H3 (A2 against A1 on C1 and C2): unresolved.** Part 1, fabricated certainty on C1: unresolved; A2 1 of 79, A1 1 of 79, the same case (no discordant case). Part 2, over-abstention within a 5-point margin: met; C2a A2 10 of 120, A1 8 of 120, A2 − A1 = +1.7 points (95% CI 0 to +4.2); C2b 0 of 34 for both.
 
 Unresolved means the interval includes 0; it does not show that the systems are equal. L1's prompt held everything the answer key uses, so these comparisons do not cover records where one prompt cannot hold what the answer needs. [RESULTS.md](RESULTS.md) has every pre-specified outcome and the limits to read them with.
+
+<br clear="right">
 
 <details><summary>Accuracy by condition (the eight conditions of the primary outcome)</summary>
 
@@ -96,7 +102,7 @@ The first of these came from a count made before any model ran: 81% of adults ha
 - Synthetic patients (Synthea v4.0.0) with disclosed patches. The mix of test cases is designed, so no count is a prevalence.
 - Ground truth is the guideline as encoded in a decision table, not clinical judgment. GAP is a prompt for review, not a finding of poor care.
 - Notes are templated and favor keyword rules; lipid and eGFR values are generator values. Research prototype, not medical advice.
-- This test: one open-weights model in one 4-bit quantization; one run at temperature 0 (two repeat runs pending); an answer key encoded and checked by one author, who is not a physician.
+- This test: one open-weights model in one 4-bit quantization; one run at temperature 0 (two stability runs at temperature 0.7 pending); an answer key encoded and checked by one author, who is not a physician.
 
 The full list is in [SPEC sec. 11](SPEC.md#11-limits-fixed-text-for-readme-dashboard-and-write-up).
 
