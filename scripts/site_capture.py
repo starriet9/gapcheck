@@ -13,7 +13,7 @@ Nothing outside this machine is contacted. One named browser session is
 opened and closed again; other sessions are left alone.
 
 GIF: the alert card at phone width (360 CSS px, device scale 2, so 720 px
-wide), one beat per tab (3 s each), reduced motion, same frame size for every
+wide), one beat per tab (3 s each, 4 s for the last), reduced motion, same frame size for every
 beat, looping. Target < 2 MB. og: the first screen at 1200 x 630.
 shots: phone 375 and 360 px (light and dark), desktop 1280 px: the first
 screen, the full page, each card tab, and the full page with JavaScript off;
@@ -34,7 +34,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SESSION = "claude-gapcheck-v2"
-BEATS_MS = (3000, 3000, 3000)
+BEATS_MS = (3000, 3000, 3000, 4000)  # one beat per tab of the card; the last tab has more to read
 
 
 def serve(directory: Path) -> tuple[socketserver.TCPServer, int]:

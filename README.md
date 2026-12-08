@@ -6,14 +6,14 @@ A care-gap agent. No alert until code re-checks the evidence.
 
 gapcheck is a statin care-gap agent that shows no alert until code has re-checked the evidence it cites, and a pre-registered test of it: 798 synthetic records, 598 of them with one fact edited. The answer should change when that fact decides and stay the same when it does not.
 
+<img src="site/figures/card.gif" align="right" width="360" alt="The alert card on four records. Three from development runs: a gap found after the code verifier rejects the agent's first draft, a gap that holds after an edit, and no alert. One from the test run: a wrong answer whose evidence passed every check">
+
 **What the one pre-registered run found**
 
 - **The agent did not beat the whole record in one prompt.** Accuracy averaged over the eight conditions: agent with a code verifier (A2) 89.9%, the same agent before the verifier (A1) 88.4%, whole record in one prompt (L1) 91.3%. A2 − L1 = −1.3 points (95% CI −3.8 to +1.1): unresolved.
 - **The verifier added 1.5 points, all in one place.** A2 − A1 = +1.5 points (95% CI +0.2 to +2.9): +1.6 on records where one value was moved across a threshold (C5) and −0.1 on the other seven conditions together.
 - **On threshold edits, what remained were rule errors, not reading errors** (post hoc). In 24 of A2's 26 wrong answers on C5 (A2 99 of 125 correct, 1 forced fallback; A1 83), every value the answer key's row needs was right and the status was still wrong. The verifier re-checks the evidence, not which guideline row applies.
 - **Four bugs found in the data generator on the way.** Fixes sent to Synthea, one merged ([below](#bugs-found-in-the-data-source-fixes-sent-upstream)).
-
-![A care-gap alert from a development run: the code verifier rejects the agent's first draft, then the evidence rows it checked](site/figures/card.gif)
 
 [Page](https://starriet9.github.io/gapcheck/) · [Protocol](PROTOCOL.md) · [Design](SPEC.md) · [Reproduce](docs/REPRODUCE.md)
 
@@ -24,6 +24,8 @@ gapcheck is a statin care-gap agent that shows no alert until code has re-checke
 1. **Reads.** The agent queries a patient's longitudinal record with tools (labs, diagnoses, medications, notes) and computes 10-year risk with the PREVENT equations.
 2. **Claims.** It answers with a status and a list of claims. Each claim cites a record row, a risk calculation, or a "not on record" query.
 3. **Gets checked.** Code runs four checks: it re-reads every cited row, recomputes every risk, re-runs every "not on record" query, and checks that every input the named guideline row needs is cited. A failed claim sends the draft back once; if it fails again, no alert is shown. The verifier never sees the expected answer for a record; it knows which inputs each guideline row needs, not which row is right. It re-checks the cited evidence and the arithmetic, not the guideline decision.
+
+<br clear="right">
 
 ## How it is tested
 
