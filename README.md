@@ -2,11 +2,11 @@
 
 A care-gap agent. No alert until code re-checks the evidence.
 
+<img src="site/figures/card.gif" align="right" width="320" alt="The alert card on four records. Three from development runs: a gap found after the code verifier rejects the agent's first draft, a gap that holds after an edit, and no alert. One from the test run: a wrong answer whose evidence passed every check">
+
 **Change one fact in a patient record. Does the agent's answer follow?**
 
 gapcheck is a statin care-gap agent that shows no alert until code has re-checked the evidence it cites, and a pre-registered test of it: 798 synthetic records, 598 of them with one fact edited. The answer should change when that fact decides and stay the same when it does not.
-
-<img src="site/figures/card.gif" align="right" width="360" alt="The alert card on four records. Three from development runs: a gap found after the code verifier rejects the agent's first draft, a gap that holds after an edit, and no alert. One from the test run: a wrong answer whose evidence passed every check">
 
 **What the one pre-registered run found**
 
@@ -19,13 +19,13 @@ gapcheck is a statin care-gap agent that shows no alert until code has re-checke
 
 **Status:** the protocol was frozen at tag [`protocol-v1`](https://github.com/starriet9/gapcheck/releases/tag/protocol-v1) (2026-11-23) before the test set existed. Run 1, the pre-registered test on 798 cases, ran on 2026-11-26 and 27; its results are [below](#results-run-1) and in [RESULTS.md](RESULTS.md), and every model output and the test set are in the [`results-run1` release](https://github.com/starriet9/gapcheck/releases/tag/results-run1). Runs 2 and 3 (stability only) are pending. [RUNS.md](RUNS.md) logs each step when it happens.
 
+<br clear="right">
+
 ## How it works
 
 1. **Reads.** The agent queries a patient's longitudinal record with tools (labs, diagnoses, medications, notes) and computes 10-year risk with the PREVENT equations.
 2. **Claims.** It answers with a status and a list of claims. Each claim cites a record row, a risk calculation, or a "not on record" query.
 3. **Gets checked.** Code runs four checks: it re-reads every cited row, recomputes every risk, re-runs every "not on record" query, and checks that every input the named guideline row needs is cited. A failed claim sends the draft back once; if it fails again, no alert is shown. The verifier never sees the expected answer for a record; it knows which inputs each guideline row needs, not which row is right. It re-checks the cited evidence and the arithmetic, not the guideline decision.
-
-<br clear="right">
 
 ## How it is tested
 
