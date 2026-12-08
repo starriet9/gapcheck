@@ -93,8 +93,8 @@ Run 1 was scored on 2026-11-27. The items below changed status or are still open
 | 7a | `RESULTS.md` sec. 4: unsupported-claim rate and C3a citation overlap | Answered |
 | 7c (dates) | `RUNS.md` sec. 5: run 1 started 2026-11-26T17:30:29Z and finished 2026-11-27T05:54:15Z | Answered |
 | 12 | `RUNS.md` sec. 5 (GPU-hours, cost); `RESULTS.md` sec. 4 (model calls, tool calls, seconds and tokens per case; cost per case) | Answered |
-| 14e | GitHub Release `results-run1`: the test set with its edit ledger, the augmentation ledger, and every model output and trace, each with its sha256 in `RUNS.md` sec. 7 | Answered when the Release is published (pending) |
-| 14f | `make rescore-run1` downloads the released outputs, checks their sha256, re-scores them and checks the sha256 of `score.json` (`docs/REPRODUCE.md` sec. 5a). The table above names `make reproduce`, which rebuilds the pipeline on a mock run; re-scoring the saved test outputs is this separate target | Answered when the Release is published (pending) |
+| 14e | GitHub Release `results-run1`: the test set with its edit ledger, the augmentation ledger, and every model output and trace, each with its sha256 in `RUNS.md` sec. 7 | Answered (Release published 2026-12-08) |
+| 14f | `make rescore-run1` downloads the released outputs, checks their sha256, re-scores them and checks the sha256 of `score.json` (`docs/REPRODUCE.md` sec. 5a). The table above names `make reproduce`, which rebuilds the pipeline on a mock run; re-scoring the saved test outputs is this separate target | Answered (Release published 2026-12-08) |
 | 16a | `RUNS.md` sec. 3 (clusters and cases per condition); the gate report `results/gate_test_s1314604188_p40000_utc.md` | Answered |
 | 16b, 16c | The characteristics table (development and test side by side) is not made yet | Open |
 | 16d | `site/score.json` (`n` per condition and system); every rate in `RESULTS.md` is written as k of n | Answered |

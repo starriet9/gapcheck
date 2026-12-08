@@ -17,7 +17,7 @@ gapcheck is a statin care-gap agent that shows no alert until code has re-checke
 
 [Page](https://starriet9.github.io/gapcheck/) · [Protocol](PROTOCOL.md) · [Design](SPEC.md) · [Reproduce](docs/REPRODUCE.md)
 
-**Status:** the protocol was frozen at tag [`protocol-v1`](https://github.com/starriet9/gapcheck/releases/tag/protocol-v1) (2026-11-23) before the test set existed. Run 1, the pre-registered test on 798 cases, ran on 2026-11-26 and 27; its results are [below](#results-run-1) and in [RESULTS.md](RESULTS.md). Runs 2 and 3 (stability only) are pending. [RUNS.md](RUNS.md) logs each step when it happens.
+**Status:** the protocol was frozen at tag [`protocol-v1`](https://github.com/starriet9/gapcheck/releases/tag/protocol-v1) (2026-11-23) before the test set existed. Run 1, the pre-registered test on 798 cases, ran on 2026-11-26 and 27; its results are [below](#results-run-1) and in [RESULTS.md](RESULTS.md), and every model output and the test set are in the [`results-run1` release](https://github.com/starriet9/gapcheck/releases/tag/results-run1). Runs 2 and 3 (stability only) are pending. [RUNS.md](RUNS.md) logs each step when it happens.
 
 ## How it works
 

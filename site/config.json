@@ -67,7 +67,7 @@
   {"label": "Answer key: decision table with guideline quotes", "path": "reports/oracle_rules.md"},
   {"label": "Design specification", "path": "SPEC.md"},
   {"label": "How to reproduce", "path": "docs/REPRODUCE.md"},
-  {"label": "Test set and model outputs", "path": "release/run1", "pending_text": "released with the results as a GitHub Release"}
+  {"label": "Test set and model outputs (GitHub Release)", "path": "release/run1", "url": "https://github.com/starriet9/gapcheck/releases/tag/results-run1"}
  ],
  "make_targets": ["reproduce", "verify"],
  "summary_pdf": "summary.pdf"

@@ -240,4 +240,4 @@ What the repair changed on C5: 16 of A1's wrong answers became right and 0 of it
 - H1 to H3 and their measures were written on 2026-11-20 (`9827757`), before the GPU development runs; since then only the article "a" was added to H1.
 - Synthetic patients; ground truth is the guideline as encoded, not clinical judgment. The mix of cases is designed, so no count is a prevalence.
 
-All model outputs and traces, the run manifests and the test set are released with these results (PROTOCOL sec. 15).
+All model outputs and traces, the run manifests and the test set are released with these results (PROTOCOL sec. 15): GitHub Release [`results-run1`](https://github.com/starriet9/gapcheck/releases/tag/results-run1); `make rescore-run1` re-scores them.

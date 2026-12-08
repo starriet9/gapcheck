@@ -438,7 +438,9 @@ def main():
     ]:
         w(f"- {t}")
     w("")
-    w("All model outputs and traces, the run manifests and the test set are released with these results (PROTOCOL sec. 15).")
+    w("All model outputs and traces, the run manifests and the test set are released with these results "
+      "(PROTOCOL sec. 15): GitHub Release [`results-run1`](https://github.com/starriet9/gapcheck/releases/tag/results-run1); "
+      "`make rescore-run1` re-scores them.")
     open(a.out, "w").write("\n".join(out) + "\n")
     print("wrote", a.out, len(out), "lines")
 
